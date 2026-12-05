@@ -82,7 +82,9 @@ def national_table(fits, terms):
                         len(rows), 'result-rule' if i == 0 else ''))
     columns = [f'{fit["model"]} · {fit["cutoff_km"]} km' for fit in fits]
     return table('National ordinary least squares', ['Term', *columns], rows) + note(
-        'Outcome is the percent of the cell irrigated in 2023/24. Coefficients are in percentage points. '
+        'The outcome is mapped irrigated pixels as a percentage of all land pixels in the cell in 2023/24. '
+        'A cell with no irrigation estimate has zero mapped irrigation in the model. '
+        'Coefficients are in percentage points. '
         'Arid means an aridity index below 0.20. Far means beyond the stated cutoff. '
         'M2 adds the interaction. Clustered standard errors by province in parentheses (CR1 correction). '
         '* p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001.'
@@ -98,9 +100,9 @@ def interaction_table(tests):
         preferred = model_key(test) == ('all', 'river_or_canal', '5', 'M2')
         label = f'{distance} · {model}' + (' (preferred)' if preferred else '')
         interval = f'[{number(test["ci95_low"])}, {number(test["ci95_high"])}]'
-        rows.append(row(label, [number(test[key]) for key in ('estimate', 'se_cluster', 't_cluster')]
-                        + [p_value(test['p_cluster']), interval],
-                        len(rows), 'result-preferred' if preferred else ''))
+        cells = [number(test['estimate'], '+.2f'), number(test['se_cluster']),
+                 number(test['t_cluster']), p_value(test['p_cluster']), interval]
+        rows.append(row(label, cells, len(rows), 'result-preferred' if preferred else ''))
     return table('Two-tailed tests of the interaction term',
                  ['Specification', 'Estimate', 'Clustered SE', 't', 'p', '95% CI'], rows) + note(
         'Cutoff models test Arid × Far. Continuous models test aridity index × natural log of distance in km. '
