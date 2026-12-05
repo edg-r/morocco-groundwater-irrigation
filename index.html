@@ -865,8 +865,9 @@ const QS=[
  ["Python steps","The grid was rebuilt in QGIS and the regressions in R, matching the Python run. Only the 10 m land-cover counts (about 2.8 billion pixels) stayed in Python. Acceptable if documented?"],
  ["Page budget","Eight figures and three tables in 10 pages. Does an appendix count toward the limit? Which figure would you cut first?"],
  ["GRACE","Gravity Recovery and Climate Experiment data are out because of their ~300 km resolution. Is one future-work paragraph enough?"],
- ["Framing","A 2023/24 cross-section after the restrictions, with no causal claim about solar pumps or the bans. Does the two-tailed hypothesis framing read right?"]];
-const agenda=[0,1,4];
+ ["Framing","A 2023/24 cross-section after the restrictions, with no causal claim about solar pumps or the bans. Does the two-tailed hypothesis framing read right?"],
+ ["Is the regression conservative?","Missing GMIA-NEXT cells count as zero, and the proxy puts much of that farmland far from water. Oases near the Drâa and the weaker low-coverage run cut the other way. Claim \"likely conservative,\" or test it by filling gaps with the proxy?"]];
+const agenda=[0,1,4,9];
 function question(i){
  const [heading,prompt]=QS[i];
  return `<div class="q"><h3 id="question-${i}">${i+1}. ${heading}</h3><p>${prompt}</p><textarea data-i="${i}" aria-labelledby="question-${i}" placeholder="Notes"></textarea></div>`;
