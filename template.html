@@ -829,7 +829,7 @@ svg.chart text,.chart-key{font-weight:500}
 .well-chart{margin:0;min-width:0;padding:12px 16px 10px;border:1px solid #c9c5b6;border-radius:5px;background:var(--paper);color:var(--ink)}
 .well-chart h4{margin:0;font:500 21px/1.1 var(--serif)}
 .well-unit{margin:4px 0 0;font:500 14px/1 var(--cond);color:var(--ink-soft)}
-.well-plot{position:relative;margin:18px 38px 54px 45px;height:144px;isolation:isolate;--shaft-width:min(32px,5.4%)}
+.well-plot{position:relative;margin:18px 38px 54px 45px;height:144px;isolation:isolate;--shaft-width:min(28px,4.4%)}
 .well-strata{position:absolute;inset:0;z-index:-1;border-bottom:1px solid #827a66;background:
  linear-gradient(177deg,transparent 61%,#d9c7a226 61.5%,#d9c7a226 78%,transparent 78.5%),
  linear-gradient(183deg,transparent 77%,#d0b88625 77.5%,transparent 92%),
@@ -1557,7 +1557,7 @@ let wellFrame=0;
 
 function watermelonChart(){
  const first=watermelonArea[0].year,last=watermelonArea.at(-1).year;
- const x=year=>100*(year-first)/(last-first)+'%';
+ const x=year=>100*(year-first+1)/(last-first+2)+'%'; /* one year of padding on each side */
  const level=hectares=>100*hectares/areaScale+'%';
  const grid=[0,1000,2000].map(tick=>`<div class="well-grid" style="--level:${level(tick)}"><span>${areaFormat.format(tick)}</span></div>`).join('');
  const ticks=Array.from({length:last-first+1},(_,i)=>`<i class="well-tick" style="--x:${x(first+i)}"></i>`).join('');
