@@ -92,8 +92,6 @@ p{margin:0 0 14px;max-width:66ch}
 
 /* ---------- data / nesting ---------- */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
-.nest{width:100%;max-width:440px;aspect-ratio:1;display:block}
-.nest rect{transition:opacity .5s var(--ease),stroke-width .4s}
 .layers{display:flex;flex-direction:column;gap:4px;margin-top:6px}
 .layers button{display:grid;grid-template-columns:70px 1fr;gap:14px;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:10px 12px;cursor:pointer;transition:background .18s}
 .layers button[aria-pressed="true"]{border-left-color:var(--focus);background:color-mix(in srgb,var(--fg) 5%,transparent)}
@@ -304,10 +302,6 @@ dialog button{min-height:44px;border:1px solid var(--control-border);background:
 /* layers list */
 .layers button{transition:background 180ms,transform 180ms var(--ease)}
 .layers button:hover{transform:translateX(4px)}
-.nest #nPx{transform-box:fill-box;transform-origin:center;transition:opacity .5s var(--ease),transform .6s var(--spring)}
-.nest.zoom-px #nPx{transform:scale(1.18)}
-.nest #nSel{transition:stroke-width .4s var(--spring)}
-.nest.zoom-px #nSel{stroke-width:6}
 /* Crossfade only when the viewer switches photos. */
 .photo-pair{overflow:hidden;border-radius:3px}
 .photo-pair img.alt{transition:opacity 160ms linear}
@@ -372,19 +366,62 @@ svg.chart .lnB{stroke-dasharray:8 5}
 .tl button b{height:40px;font-size:18px;line-height:1.1;display:grid;place-items:center}
 .card{min-height:210px}
 .card .src{font-size:16px;line-height:1.3}
-.data-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 42px;grid-template-areas:"summary figure" "layers figure" "detail figure";align-items:start;align-content:start;grid-template-rows:auto auto 1fr}
+/* Real analysis cell, with a native-pixel inset at a larger scale. */
+.data-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.55fr);gap:10px 36px;grid-template-areas:"summary figure" "layers figure" "detail figure";grid-template-rows:auto auto 1fr}
 .data-grid>p{grid-area:summary;margin:0}
 .layers{grid-area:layers;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .layers button{display:block;font:17px var(--cond);padding:6px 12px;border:1px solid var(--control-border);border-left-width:3px}
 .layers button:hover{transform:none}
-.layer-figure{grid-area:figure}
-.nest{width:min(100%,360px);margin-inline:auto}
-.nest-labels text{font:18px var(--cond);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
-.nest-labels path{fill:none;stroke:var(--ink);stroke-width:1.5}
-.layer-figure p{margin:6px auto 0;max-width:360px}
-#layer-detail{grid-area:detail;min-height:110px}
+#layer-detail{grid-area:detail;min-height:120px;padding-top:4px}
 #layer-detail strong{font-weight:500}
-#layer-detail p{font-size:16px;color:var(--fg-soft)}
+#layer-detail p{font-size:16px;color:var(--fg-soft);line-height:1.4;margin:2px 0 0}
+.layer-figure{grid-area:figure;margin:0;min-width:0}
+.cell-views{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(0,1fr);gap:8px}
+.cell-view{min-width:0;display:grid;grid-template-rows:auto 1fr;border:1px solid #9a9484;background:#eee9dd;border-radius:4px;overflow:hidden}
+.cell-view-title{min-width:0;margin:0;padding:5px 8px;border-bottom:1px solid #b6ae9e;background:#f3efe5;color:var(--ink);font:500 15px/1.24 var(--cond)}
+.cell-view svg{display:block;width:100%;height:100%}
+.cell-map{background:#eee9dd}
+.cell-pixels{background:#eee9dd}
+.cell-map .map-text{font:500 13px var(--cond);paint-order:stroke;stroke:#eee9dd;stroke-width:2.8;stroke-linejoin:round}
+.climate-text{fill:#574221}
+.climate-shape{fill:#e0c28c;fill-opacity:.71;stroke:#856335;stroke-width:1.2}
+.grid-shape{fill:none;stroke:#6a5b44;stroke-width:.64;opacity:.75}
+.selected-shape{fill:#ac473e;fill-opacity:.20;stroke:#9b382c;stroke-width:2}
+.cell-center{fill:#96372a;stroke:#f3efe5;stroke-width:1.15}
+.water-shapes{fill:#295c77;color:#295c77}
+.water-shape,.distance-shape{fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:2}
+.distance-shape{stroke-width:1.6;stroke-dasharray:4 3}
+.distance-text{fill:#234f66}
+.map-reference{fill:#4d4a40;font:500 11.5px var(--cond)}
+.map-reference path{fill:none;stroke:currentColor;stroke-width:.8}
+.pixel-ink,.water-shapes,.climate-shape,.selected-shape{transition:opacity .25s var(--ease),stroke-width .25s var(--ease),fill-opacity .25s var(--ease)}
+.pixel-irrigated,.pixel-key-irrigated{fill:#386649;background:#386649}
+.pixel-non-irrigated,.pixel-key-non-irrigated{fill:#d6bd88;background:#d6bd88}
+.pixel-unscored,.pixel-key-unscored{fill:#f5f2ea;background:#f5f2ea}
+.pixel-outline{fill:none;stroke:#9b382c;stroke-width:.35;stroke-linejoin:round}
+.layer-figure[data-layer="px"] .water-shapes,.layer-figure[data-layer="tile"] .water-shapes{opacity:.54}
+.layer-figure[data-layer="px"] .climate-shape,.layer-figure[data-layer="line"] .climate-shape{fill-opacity:.36}
+.layer-figure[data-layer="tile"] .climate-shape{fill-opacity:1;stroke-width:2}
+.layer-figure[data-layer="line"] .water-shape,.layer-figure[data-layer="line"] .distance-shape{stroke-width:2.6}
+.layer-figure[data-layer="cell"] .selected-shape{stroke-width:2.8;fill-opacity:.32}
+.layer-figure[data-layer="line"] .pixel-ink,.layer-figure[data-layer="tile"] .pixel-ink{opacity:.70}
+.layer-figure[data-layer="px"] .pixel-view{border-color:#286248;box-shadow:inset 0 0 0 1px #286248}
+.layer-figure[data-layer="px"] .pixel-view .cell-view-title{background:#dce7db;color:#254b38}
+.layer-figure[data-layer="tile"] .overview-view .cell-view-title{background:#efe0bf}
+.layer-figure[data-layer="line"] .overview-view .cell-view-title{background:#dce8ed}
+.cell-legend{display:flex;flex-wrap:wrap;gap:2px 16px;margin:7px 0 3px;padding:0;list-style:none;color:var(--fg-soft);font:15px/1.3 var(--cond)}
+.cell-legend li{display:flex;align-items:center;gap:5px}
+.cell-legend i{width:10px;height:10px;border:1px solid #756e5f;border-radius:1px}
+.layer-figure figcaption{font-size:14px;line-height:1.38;color:var(--fg-soft)}
+.cell-row{display:grid;grid-template-columns:.65fr 1.4fr .72fr 1fr 1.25fr 1.06fr;gap:6px 12px;margin:12px 0 0;padding:8px 10px;border-block:1px solid var(--control-border);background:#f2eee3}
+.cell-row dt{margin:0 0 2px;font:14px/1.16 var(--cond);color:var(--fg-soft)}
+.cell-row dd{margin:0;font:500 16px/1.12 var(--cond);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){
+ .stop.in:not(.focus-revealed) .pixel-ink>*{animation:cell-pixels-in .45s var(--ease) 110ms both}
+ .stop.in:not(.focus-revealed) .cell-line-reveal{animation:cell-line-in .65s var(--ease) 130ms both}
+ @keyframes cell-pixels-in{from{opacity:.36}to{opacity:1}}
+ @keyframes cell-line-in{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}
+}
 .steps button{font:17px/1.14 var(--cond)}
 .steps button .num{font-size:16px}
 .stepbody .thumb{height:auto;max-height:270px;object-fit:contain;object-position:left;cursor:default;border:0;border-radius:0}
@@ -505,9 +542,19 @@ summary{cursor:pointer;width:fit-content}
  svg.chart text,.chart-key{font-size:16px}
  .controls{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 8px}
  .controls .pill{margin-top:0}
- .layer-figure .nest{width:min(100%,278px)}
- #layer-detail{min-height:80px;line-height:1.3}
- #layer-detail p{margin-bottom:0}
+ #s2 h2{margin-bottom:12px}
+ #layer-detail{min-height:105px;padding-top:0}
+ #layer-detail p{font-size:15px;line-height:1.36}
+ .data-grid{gap:7px}
+ .data-grid>p{font-size:16px;line-height:1.42}
+ .cell-map .map-text{font-size:15px}
+ .map-reference{font-size:13px}
+ .cell-views{gap:6px}
+ .cell-view-title{padding-inline:6px;font-size:14px}
+ .cell-legend{column-gap:12px;font-size:14px}
+ .layer-figure figcaption{font-size:13px}
+ .cell-row{grid-template-columns:.85fr 1.35fr 1fr;gap:7px 8px;margin-top:9px;padding:7px 8px}
+ .cell-row dd{font-size:15px}
  .stepbody .thumb{max-height:174px}
  .stepbody>div:first-child p{margin-bottom:4px}
  .q p{line-height:1.4}
@@ -858,7 +905,7 @@ svg.chart text,.chart-key{font-weight:500}
  <div class="inner">
   <h2>Three pixel sizes, one row per cell</h2>
   <div class="two data-grid">
-   <p>Each 1 km cell combines counts of irrigation pixels, the aridity value from the native climate pixel nearest its center, and the distance from its center to a mapped waterway.</p>
+   <p>Each 1 km cell records irrigated share, aridity at its center, and distance to the nearest mapped river or canal.</p>
    <div class="layers" role="group" aria-label="Data layers">
      <button aria-pressed="false" data-l="px" aria-controls="layer-detail">Irrigation</button>
      <button aria-pressed="true" data-l="cell" aria-controls="layer-detail">Grid cell</button>
@@ -866,29 +913,75 @@ svg.chart text,.chart-key{font-weight:500}
      <button aria-pressed="false" data-l="line" aria-controls="layer-detail">Waterways</button>
    </div>
    <div id="layer-detail" aria-live="polite">
-    <div data-layer-detail="px" hidden><strong>Irrigation, GMIA-NEXT (2023/24)</strong><p>The Next-Generation Global Map of Irrigated Areas (GMIA-NEXT) uses nominal 30 m pixels. Irrigated share is the count of pixels with at least 50% irrigation probability divided by all land pixels. Unscored pixels add no mapped irrigation. Cells with no estimate enter the national regression as zero mapped irrigation.</p></div>
-    <div data-layer-detail="cell"><strong>The grid cell</strong><p>408,615 cells, Lambert azimuthal equal-area projection. The unit of analysis. The regression uses 408,531: 84 coastal-edge cells have no TerraClimate aridity value.</p></div>
-    <div data-layer-detail="tile" hidden><strong>Aridity, TerraClimate (2000 to 2024)</strong><p>Mean annual precipitation divided by mean annual potential evapotranspiration. The hyper-arid class is below 0.05. The arid class is 0.05 to below 0.20. The regression’s arid indicator includes both classes.</p></div>
-    <div data-layer-detail="line" hidden><strong>Rivers (ArcAtlas) and canals (OpenStreetMap)</strong><p>Distance from cell center to the nearest one. The buffers are 5 and 10 km. Canals were extracted in December 2026.</p></div>
+    <div data-layer-detail="px" hidden><strong>Irrigation, GMIA-NEXT (2023/24)</strong><p>591 of 1,285 land pixels meet the 50% probability cutoff (45.99%). All 220 unscored pixels count toward the land total. The regression codes unscored cells as 0% irrigated.</p></div>
+    <div data-layer-detail="cell"><strong>Cell 319776 in Taroudant Province</strong><p>The red square is one of 408,615 Lambert azimuthal equal-area grid cells. The regression uses 408,531 cells. The other 84 coastal cells lack a TerraClimate value.</p></div>
+    <div data-layer-detail="tile" hidden><strong>Aridity, TerraClimate (2000 to 2024)</strong><p>The center pixel’s aridity index is 0.107 (Arid). The index divides mean annual precipitation by mean annual potential evapotranspiration. The regression includes arid and hyper-arid cells below 0.20.</p></div>
+    <div data-layer-detail="line" hidden><strong>Nearest mapped river</strong><p>The cell center is 7.12 km from Oued Sous in a straight line. The cell is beyond 5 km and within 10 km. Canals were extracted in December 2026.</p></div>
    </div>
-   <div class="layer-figure">
-    <svg class="nest" viewBox="0 0 400 400" role="img" aria-label="Schematic of a coarser climate pixel, 1 km analysis cells, and nominal 30 m irrigation pixels. A dashed line shows the distance from a cell center to a mapped river.">
-   <g id="nTile"><rect x="10" y="10" width="380" height="380" fill="#E3C58E" stroke="#22261F" stroke-width="3"/></g>
-   <g id="nCells" stroke="#22261F" stroke-opacity=".35" fill="none"></g>
-   <g id="nPx"></g>
-   <rect id="nSel" x="200" y="105" width="95" height="95" fill="none" stroke="#B4432E" stroke-width="4"/>
-   <path id="nRiver" d="M-5 330 C 80 300, 120 360, 190 330 S 330 280, 405 310" fill="none" stroke="#2B6CB0" stroke-width="6" opacity=".25"/>
-   <line id="nDist" x1="247.5" y1="152.5" x2="247" y2="300" stroke="#2B6CB0" stroke-width="2.5" stroke-dasharray="6 5" opacity=".25"/>
-   <circle cx="247.5" cy="152.5" r="5" fill="#B4432E"/>
-   <g class="nest-labels">
-    <path d="M157 35H62L12 12 M72 189H133L200 194 M304 151H290"/>
-    <text x="31" y="57">Approx. 4 km tile</text>
-    <text x="32" y="183">1 km cell</text>
-    <text x="302" y="142">30 m pixels</text>
-   </g>
-    </svg>
-    <p class="small">Schematic. Pixel sizes are illustrative. Green pixels are irrigated. Blue dashes show distance from the cell center to a river.</p>
-   </div>
+   <figure class="layer-figure" data-layer="cell">
+    <div class="cell-views">
+     <div class="cell-view overview-view">
+      <p class="cell-view-title">Climate pixel and waterways</p>
+      <svg class="cell-map" viewBox="0 0 320 238.806" role="img"
+      aria-label="Map of the native TerraClimate pixel, neighboring 1 km squares, and the 7.12 km line from the selected cell center to Oued Sous.">
+      <defs>
+       <mask id="cell-line-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="238.806">
+        <path class="cell-line-reveal" d="M130.685 65.172L153.837 213.490" pathLength="1" fill="none" stroke="white" stroke-width="8"/>
+       </mask>
+      </defs>
+      <path class="climate-shape" d="M118.704 25.316L128.082 25.491L137.459 25.667L146.837 25.842L156.214 26.017L165.592 26.191L174.969 26.365L184.347 26.538L193.724 26.711L203.102 26.884L202.905 37.711L202.708 48.537L202.512 59.364L202.315 70.191L202.118 81.017L201.922 91.844L201.725 102.671L201.528 113.497L201.332 124.324L191.950 124.151L182.569 123.978L173.187 123.804L163.806 123.631L154.424 123.456L145.043 123.282L135.661 123.106L126.280 122.931L116.898 122.755L117.099 111.929L117.299 101.102L117.500 90.275L117.701 79.449L117.901 68.622L118.102 57.796L118.303 46.969L118.504 36.142L118.704 25.316Z"/>
+      <path class="grid-shape" d="M120.136 122.816L120.136 25.342M141.233 123.210L141.233 25.737M162.329 123.603L162.329 26.130M183.425 123.994L183.425 26.521M116.988 117.913L201.448 117.913M117.379 96.816L201.831 96.816M117.770 75.720L202.215 75.720M118.161 54.624L202.598 54.624M118.552 33.527L202.981 33.527"/>
+      <text class="map-text climate-text" x="116.898" y="18.316">≈4 km TerraClimate pixel</text>
+      <g class="water-shapes">
+       <path class="water-shape" d="M0.000 237.505L164.757 211.786L320.000 200.454"/>
+       <path class="distance-shape" d="M130.685 65.172L153.837 213.490" mask="url(#cell-line-mask)"/>
+       <circle cx="153.837" cy="213.490" r="2.8"/>
+      </g>
+      <text class="map-text distance-text" x="151.261" y="142.331" text-anchor="start">7.12 km to Oued Sous</text>
+      <path class="selected-shape" d="M120.136 54.624L141.233 54.624L141.233 75.720L120.136 75.720L120.136 54.624Z"/>
+      <circle class="cell-center" cx="130.685" cy="65.172" r="2.6"/>
+      <g class="map-reference" aria-hidden="true">
+       <text x="15" y="19" text-anchor="middle">N</text>
+       <path d="M15 36V24l-4 5m4-5 4 5"/>
+       <text x="12" y="202.806">2 km</text>
+       <path d="M12 205.806v4m0-2h42.193m0-2v4"/>
+      </g>
+     </svg>
+     </div>
+     <div class="cell-view pixel-view">
+      <p class="cell-view-title">Nominal 30 m pixels</p>
+      <svg class="cell-pixels" viewBox="-1.2570 -1.0000 37.0000 37.0000" role="img"
+      aria-label="Native irrigation pixels counted in cell 319776: 591 irrigated, 474 below 50 percent probability, and 220 without an estimate.">
+      <defs>
+       <pattern id="cell-pixel-grid" width="0.862148" height="1" patternUnits="userSpaceOnUse">
+        <path d="M0.862148 0H0V1" fill="none" stroke="#25271d" stroke-opacity=".22" stroke-width=".11"/>
+       </pattern>
+       <clipPath id="cell-pixel-mask">
+        <path class="pixel-unscored" d="M4.3107 1h16.3808v1H4.3107ZM24.1401 1h8.6215v1H24.1401ZM3.4486 2h10.3458v1H3.4486ZM15.5187 2h5.1729v1H15.5187ZM23.2780 2h9.4836v1H23.2780ZM2.5864 3h10.3458v1H2.5864ZM16.3808 3h0.8621v1H16.3808ZM18.9673 3h1.7243v1H18.9673ZM23.2780 3h9.4836v1H23.2780ZM0.8621 4h11.2079v1H0.8621ZM19.8294 4h1.7243v1H19.8294ZM23.2780 4h3.4486v1H23.2780ZM27.5887 4h4.3107v1H27.5887ZM0.8621 5h10.3458v1H0.8621ZM28.4509 5h1.7243v1H28.4509ZM2.5864 6h5.1729v1H2.5864ZM11.2079 6h1.7243v1H11.2079ZM2.5864 7h5.1729v1H2.5864ZM11.2079 7h3.4486v1H11.2079ZM2.5864 8h4.3107v1H2.5864ZM12.0701 8h2.5864v1H12.0701ZM2.5864 9h4.3107v1H2.5864ZM11.2079 9h4.3107v1H11.2079ZM16.3808 9h0.8621v1H16.3808ZM10.3458 10h4.3107v1H10.3458ZM28.4509 10h0.8621v1H28.4509ZM25.0023 11h4.3107v1H25.0023ZM24.1401 12h3.4486v1H24.1401ZM24.1401 13h3.4486v1H24.1401ZM29.3130 15h0.8621v1H29.3130ZM13.7944 16h2.5864v1H13.7944ZM29.3130 16h0.8621v1H29.3130ZM0.8621 17h0.8621v1H0.8621ZM13.7944 17h2.5864v1H13.7944ZM28.4509 17h0.8621v1H28.4509ZM0.8621 18h0.8621v1H0.8621ZM13.7944 18h1.7243v1H13.7944ZM28.4509 18h0.8621v1H28.4509ZM1.7243 19h1.7243v1H1.7243ZM0.8621 20h2.5864v1H0.8621ZM1.7243 21h3.4486v1H1.7243ZM4.3107 22h0.8621v1H4.3107ZM29.3130 23h1.7243v1H29.3130ZM29.3130 24h2.5864v1H29.3130ZM31.0373 25h0.8621v1H31.0373ZM29.3130 32h5.1729v1H29.3130ZM29.3130 33h5.1729v1H29.3130Z"/><path class="pixel-non-irrigated" d="M2.5864 1h0.8621v1H2.5864ZM32.7616 1h0.8621v1H32.7616ZM0.8621 2h2.5864v1H0.8621ZM14.6565 2h0.8621v1H14.6565ZM32.7616 2h0.8621v1H32.7616ZM0.8621 3h1.7243v1H0.8621ZM12.9322 3h3.4486v1H12.9322ZM17.2430 3h1.7243v1H17.2430ZM32.7616 3h0.8621v1H32.7616ZM12.0701 4h5.1729v1H12.0701ZM18.9673 4h0.8621v1H18.9673ZM26.7266 4h0.8621v1H26.7266ZM31.8995 4h1.7243v1H31.8995ZM11.2079 5h0.8621v1H11.2079ZM12.9322 5h4.3107v1H12.9322ZM27.5887 5h0.8621v1H27.5887ZM30.1752 5h3.4486v1H30.1752ZM12.9322 6h2.5864v1H12.9322ZM27.5887 6h6.0350v1H27.5887ZM27.5887 7h6.0350v1H27.5887ZM27.5887 8h6.0350v1H27.5887ZM27.5887 9h6.0350v1H27.5887ZM24.1401 10h4.3107v1H24.1401ZM29.3130 10h4.3107v1H29.3130ZM12.9322 11h2.5864v1H12.9322ZM23.2780 11h0.8621v1H23.2780ZM29.3130 11h4.3107v1H29.3130ZM12.9322 12h4.3107v1H12.9322ZM18.1051 12h1.7243v1H18.1051ZM20.6916 12h3.4486v1H20.6916ZM27.5887 12h6.0350v1H27.5887ZM12.9322 13h2.5864v1H12.9322ZM18.1051 13h6.0350v1H18.1051ZM27.5887 13h6.0350v1H27.5887ZM12.9322 14h1.7243v1H12.9322ZM18.1051 14h15.5187v1H18.1051ZM17.2430 15h12.0701v1H17.2430ZM30.1752 15h3.4486v1H30.1752ZM18.1051 16h11.2079v1H18.1051ZM30.1752 16h4.3107v1H30.1752ZM18.1051 17h10.3458v1H18.1051ZM29.3130 17h5.1729v1H29.3130ZM18.1051 18h10.3458v1H18.1051ZM29.3130 18h5.1729v1H29.3130ZM17.2430 19h17.2430v1H17.2430ZM16.3808 20h18.1051v1H16.3808ZM16.3808 21h18.1051v1H16.3808ZM14.6565 22h19.8294v1H14.6565ZM2.5864 23h2.5864v1H2.5864ZM13.7944 23h5.1729v1H13.7944ZM19.8294 23h9.4836v1H19.8294ZM31.0373 23h3.4486v1H31.0373ZM4.3107 24h1.7243v1H4.3107ZM20.6916 24h8.6215v1H20.6916ZM31.8995 24h2.5864v1H31.8995ZM21.5537 25h9.4836v1H21.5537ZM31.8995 25h2.5864v1H31.8995ZM21.5537 26h12.9322v1H21.5537ZM23.2780 27h11.2079v1H23.2780ZM24.1401 28h10.3458v1H24.1401ZM7.7593 29h3.4486v1H7.7593ZM12.9322 29h1.7243v1H12.9322ZM25.0023 29h9.4836v1H25.0023ZM18.1051 30h16.3808v1H18.1051ZM18.1051 31h16.3808v1H18.1051ZM0.8621 32h0.8621v1H0.8621ZM7.7593 32h0.8621v1H7.7593ZM23.2780 32h2.5864v1H23.2780ZM26.7266 32h2.5864v1H26.7266ZM0.8621 33h1.7243v1H0.8621ZM6.0350 33h5.1729v1H6.0350ZM1.7243 34h9.4836v1H1.7243Z"/><path class="pixel-irrigated" d="M0.8621 1h1.7243v1H0.8621ZM3.4486 1h0.8621v1H3.4486ZM20.6916 1h3.4486v1H20.6916ZM13.7944 2h0.8621v1H13.7944ZM20.6916 2h2.5864v1H20.6916ZM20.6916 3h2.5864v1H20.6916ZM17.2430 4h1.7243v1H17.2430ZM21.5537 4h1.7243v1H21.5537ZM12.0701 5h0.8621v1H12.0701ZM17.2430 5h10.3458v1H17.2430ZM0.8621 6h1.7243v1H0.8621ZM7.7593 6h3.4486v1H7.7593ZM15.5187 6h12.0701v1H15.5187ZM0.8621 7h1.7243v1H0.8621ZM7.7593 7h3.4486v1H7.7593ZM14.6565 7h12.9322v1H14.6565ZM0.8621 8h1.7243v1H0.8621ZM6.8972 8h5.1729v1H6.8972ZM14.6565 8h12.9322v1H14.6565ZM0.8621 9h1.7243v1H0.8621ZM6.8972 9h4.3107v1H6.8972ZM15.5187 9h0.8621v1H15.5187ZM17.2430 9h10.3458v1H17.2430ZM0.8621 10h9.4836v1H0.8621ZM14.6565 10h9.4836v1H14.6565ZM0.8621 11h12.0701v1H0.8621ZM15.5187 11h7.7593v1H15.5187ZM24.1401 11h0.8621v1H24.1401ZM0.8621 12h12.0701v1H0.8621ZM17.2430 12h0.8621v1H17.2430ZM19.8294 12h0.8621v1H19.8294ZM0.8621 13h12.0701v1H0.8621ZM15.5187 13h2.5864v1H15.5187ZM0.8621 14h12.0701v1H0.8621ZM14.6565 14h3.4486v1H14.6565ZM0.8621 15h16.3808v1H0.8621ZM0.8621 16h12.9322v1H0.8621ZM16.3808 16h1.7243v1H16.3808ZM1.7243 17h12.0701v1H1.7243ZM16.3808 17h1.7243v1H16.3808ZM1.7243 18h12.0701v1H1.7243ZM15.5187 18h2.5864v1H15.5187ZM0.8621 19h0.8621v1H0.8621ZM3.4486 19h13.7944v1H3.4486ZM3.4486 20h12.9322v1H3.4486ZM0.8621 21h0.8621v1H0.8621ZM5.1729 21h11.2079v1H5.1729ZM0.8621 22h3.4486v1H0.8621ZM5.1729 22h9.4836v1H5.1729ZM0.8621 23h1.7243v1H0.8621ZM5.1729 23h8.6215v1H5.1729ZM18.9673 23h0.8621v1H18.9673ZM0.8621 24h3.4486v1H0.8621ZM6.0350 24h14.6565v1H6.0350ZM0.8621 25h20.6916v1H0.8621ZM0.8621 26h20.6916v1H0.8621ZM0.8621 27h22.4158v1H0.8621ZM0.8621 28h23.2780v1H0.8621ZM0.8621 29h6.8972v1H0.8621ZM11.2079 29h1.7243v1H11.2079ZM14.6565 29h10.3458v1H14.6565ZM0.8621 30h17.2430v1H0.8621ZM0.8621 31h17.2430v1H0.8621ZM1.7243 32h6.0350v1H1.7243ZM8.6215 32h14.6565v1H8.6215ZM25.8644 32h0.8621v1H25.8644ZM2.5864 33h3.4486v1H2.5864ZM11.2079 33h18.1051v1H11.2079ZM0.8621 34h0.8621v1H0.8621ZM11.2079 34h0.8621v1H11.2079Z"/>
+       </clipPath>
+      </defs>
+      <g class="pixel-ink"><path class="pixel-unscored" d="M4.3107 1h16.3808v1H4.3107ZM24.1401 1h8.6215v1H24.1401ZM3.4486 2h10.3458v1H3.4486ZM15.5187 2h5.1729v1H15.5187ZM23.2780 2h9.4836v1H23.2780ZM2.5864 3h10.3458v1H2.5864ZM16.3808 3h0.8621v1H16.3808ZM18.9673 3h1.7243v1H18.9673ZM23.2780 3h9.4836v1H23.2780ZM0.8621 4h11.2079v1H0.8621ZM19.8294 4h1.7243v1H19.8294ZM23.2780 4h3.4486v1H23.2780ZM27.5887 4h4.3107v1H27.5887ZM0.8621 5h10.3458v1H0.8621ZM28.4509 5h1.7243v1H28.4509ZM2.5864 6h5.1729v1H2.5864ZM11.2079 6h1.7243v1H11.2079ZM2.5864 7h5.1729v1H2.5864ZM11.2079 7h3.4486v1H11.2079ZM2.5864 8h4.3107v1H2.5864ZM12.0701 8h2.5864v1H12.0701ZM2.5864 9h4.3107v1H2.5864ZM11.2079 9h4.3107v1H11.2079ZM16.3808 9h0.8621v1H16.3808ZM10.3458 10h4.3107v1H10.3458ZM28.4509 10h0.8621v1H28.4509ZM25.0023 11h4.3107v1H25.0023ZM24.1401 12h3.4486v1H24.1401ZM24.1401 13h3.4486v1H24.1401ZM29.3130 15h0.8621v1H29.3130ZM13.7944 16h2.5864v1H13.7944ZM29.3130 16h0.8621v1H29.3130ZM0.8621 17h0.8621v1H0.8621ZM13.7944 17h2.5864v1H13.7944ZM28.4509 17h0.8621v1H28.4509ZM0.8621 18h0.8621v1H0.8621ZM13.7944 18h1.7243v1H13.7944ZM28.4509 18h0.8621v1H28.4509ZM1.7243 19h1.7243v1H1.7243ZM0.8621 20h2.5864v1H0.8621ZM1.7243 21h3.4486v1H1.7243ZM4.3107 22h0.8621v1H4.3107ZM29.3130 23h1.7243v1H29.3130ZM29.3130 24h2.5864v1H29.3130ZM31.0373 25h0.8621v1H31.0373ZM29.3130 32h5.1729v1H29.3130ZM29.3130 33h5.1729v1H29.3130Z"/><path class="pixel-non-irrigated" d="M2.5864 1h0.8621v1H2.5864ZM32.7616 1h0.8621v1H32.7616ZM0.8621 2h2.5864v1H0.8621ZM14.6565 2h0.8621v1H14.6565ZM32.7616 2h0.8621v1H32.7616ZM0.8621 3h1.7243v1H0.8621ZM12.9322 3h3.4486v1H12.9322ZM17.2430 3h1.7243v1H17.2430ZM32.7616 3h0.8621v1H32.7616ZM12.0701 4h5.1729v1H12.0701ZM18.9673 4h0.8621v1H18.9673ZM26.7266 4h0.8621v1H26.7266ZM31.8995 4h1.7243v1H31.8995ZM11.2079 5h0.8621v1H11.2079ZM12.9322 5h4.3107v1H12.9322ZM27.5887 5h0.8621v1H27.5887ZM30.1752 5h3.4486v1H30.1752ZM12.9322 6h2.5864v1H12.9322ZM27.5887 6h6.0350v1H27.5887ZM27.5887 7h6.0350v1H27.5887ZM27.5887 8h6.0350v1H27.5887ZM27.5887 9h6.0350v1H27.5887ZM24.1401 10h4.3107v1H24.1401ZM29.3130 10h4.3107v1H29.3130ZM12.9322 11h2.5864v1H12.9322ZM23.2780 11h0.8621v1H23.2780ZM29.3130 11h4.3107v1H29.3130ZM12.9322 12h4.3107v1H12.9322ZM18.1051 12h1.7243v1H18.1051ZM20.6916 12h3.4486v1H20.6916ZM27.5887 12h6.0350v1H27.5887ZM12.9322 13h2.5864v1H12.9322ZM18.1051 13h6.0350v1H18.1051ZM27.5887 13h6.0350v1H27.5887ZM12.9322 14h1.7243v1H12.9322ZM18.1051 14h15.5187v1H18.1051ZM17.2430 15h12.0701v1H17.2430ZM30.1752 15h3.4486v1H30.1752ZM18.1051 16h11.2079v1H18.1051ZM30.1752 16h4.3107v1H30.1752ZM18.1051 17h10.3458v1H18.1051ZM29.3130 17h5.1729v1H29.3130ZM18.1051 18h10.3458v1H18.1051ZM29.3130 18h5.1729v1H29.3130ZM17.2430 19h17.2430v1H17.2430ZM16.3808 20h18.1051v1H16.3808ZM16.3808 21h18.1051v1H16.3808ZM14.6565 22h19.8294v1H14.6565ZM2.5864 23h2.5864v1H2.5864ZM13.7944 23h5.1729v1H13.7944ZM19.8294 23h9.4836v1H19.8294ZM31.0373 23h3.4486v1H31.0373ZM4.3107 24h1.7243v1H4.3107ZM20.6916 24h8.6215v1H20.6916ZM31.8995 24h2.5864v1H31.8995ZM21.5537 25h9.4836v1H21.5537ZM31.8995 25h2.5864v1H31.8995ZM21.5537 26h12.9322v1H21.5537ZM23.2780 27h11.2079v1H23.2780ZM24.1401 28h10.3458v1H24.1401ZM7.7593 29h3.4486v1H7.7593ZM12.9322 29h1.7243v1H12.9322ZM25.0023 29h9.4836v1H25.0023ZM18.1051 30h16.3808v1H18.1051ZM18.1051 31h16.3808v1H18.1051ZM0.8621 32h0.8621v1H0.8621ZM7.7593 32h0.8621v1H7.7593ZM23.2780 32h2.5864v1H23.2780ZM26.7266 32h2.5864v1H26.7266ZM0.8621 33h1.7243v1H0.8621ZM6.0350 33h5.1729v1H6.0350ZM1.7243 34h9.4836v1H1.7243Z"/><path class="pixel-irrigated" d="M0.8621 1h1.7243v1H0.8621ZM3.4486 1h0.8621v1H3.4486ZM20.6916 1h3.4486v1H20.6916ZM13.7944 2h0.8621v1H13.7944ZM20.6916 2h2.5864v1H20.6916ZM20.6916 3h2.5864v1H20.6916ZM17.2430 4h1.7243v1H17.2430ZM21.5537 4h1.7243v1H21.5537ZM12.0701 5h0.8621v1H12.0701ZM17.2430 5h10.3458v1H17.2430ZM0.8621 6h1.7243v1H0.8621ZM7.7593 6h3.4486v1H7.7593ZM15.5187 6h12.0701v1H15.5187ZM0.8621 7h1.7243v1H0.8621ZM7.7593 7h3.4486v1H7.7593ZM14.6565 7h12.9322v1H14.6565ZM0.8621 8h1.7243v1H0.8621ZM6.8972 8h5.1729v1H6.8972ZM14.6565 8h12.9322v1H14.6565ZM0.8621 9h1.7243v1H0.8621ZM6.8972 9h4.3107v1H6.8972ZM15.5187 9h0.8621v1H15.5187ZM17.2430 9h10.3458v1H17.2430ZM0.8621 10h9.4836v1H0.8621ZM14.6565 10h9.4836v1H14.6565ZM0.8621 11h12.0701v1H0.8621ZM15.5187 11h7.7593v1H15.5187ZM24.1401 11h0.8621v1H24.1401ZM0.8621 12h12.0701v1H0.8621ZM17.2430 12h0.8621v1H17.2430ZM19.8294 12h0.8621v1H19.8294ZM0.8621 13h12.0701v1H0.8621ZM15.5187 13h2.5864v1H15.5187ZM0.8621 14h12.0701v1H0.8621ZM14.6565 14h3.4486v1H14.6565ZM0.8621 15h16.3808v1H0.8621ZM0.8621 16h12.9322v1H0.8621ZM16.3808 16h1.7243v1H16.3808ZM1.7243 17h12.0701v1H1.7243ZM16.3808 17h1.7243v1H16.3808ZM1.7243 18h12.0701v1H1.7243ZM15.5187 18h2.5864v1H15.5187ZM0.8621 19h0.8621v1H0.8621ZM3.4486 19h13.7944v1H3.4486ZM3.4486 20h12.9322v1H3.4486ZM0.8621 21h0.8621v1H0.8621ZM5.1729 21h11.2079v1H5.1729ZM0.8621 22h3.4486v1H0.8621ZM5.1729 22h9.4836v1H5.1729ZM0.8621 23h1.7243v1H0.8621ZM5.1729 23h8.6215v1H5.1729ZM18.9673 23h0.8621v1H18.9673ZM0.8621 24h3.4486v1H0.8621ZM6.0350 24h14.6565v1H6.0350ZM0.8621 25h20.6916v1H0.8621ZM0.8621 26h20.6916v1H0.8621ZM0.8621 27h22.4158v1H0.8621ZM0.8621 28h23.2780v1H0.8621ZM0.8621 29h6.8972v1H0.8621ZM11.2079 29h1.7243v1H11.2079ZM14.6565 29h10.3458v1H14.6565ZM0.8621 30h17.2430v1H0.8621ZM0.8621 31h17.2430v1H0.8621ZM1.7243 32h6.0350v1H1.7243ZM8.6215 32h14.6565v1H8.6215ZM25.8644 32h0.8621v1H25.8644ZM2.5864 33h3.4486v1H2.5864ZM11.2079 33h18.1051v1H11.2079ZM0.8621 34h0.8621v1H0.8621ZM11.2079 34h0.8621v1H11.2079Z"/>
+       <rect width="34.4859" height="35" fill="url(#cell-pixel-grid)" clip-path="url(#cell-pixel-mask)"/>
+      </g>
+      <path class="pixel-outline" d="M0.474 1.240L33.777 0.614L34.391 34.076L1.091 34.702L0.474 1.240Z"/>
+     </svg>
+     </div>
+    </div>
+    <ul class="cell-legend" aria-label="Irrigation pixel legend">
+     <li><i class="pixel-key-irrigated" aria-hidden="true"></i>Irrigated</li>
+     <li><i class="pixel-key-non-irrigated" aria-hidden="true"></i>Below 50%</li>
+     <li><i class="pixel-key-unscored" aria-hidden="true"></i>No estimate</li>
+    </ul>
+    <figcaption>Cell 319776, Taroudant Province, Souss Massa. The inset enlarges the red 1 km cell. Sources are GMIA-NEXT, TerraClimate, Esri ArcAtlas and OpenStreetMap.</figcaption>
+    <dl class="cell-row" aria-label="One row from the analysis grid">
+     <div><dt>Cell ID</dt><dd>319776</dd></div>
+     <div><dt>Province</dt><dd>Taroudant Province</dd></div>
+     <div><dt>Irrigated</dt><dd><data value="45.9922179">45.99%</data></dd></div>
+     <div><dt>Aridity index</dt><dd><data value="0.1065160111">0.107</data> · Arid</dd></div>
+     <div><dt>Nearest waterway</dt><dd><data value="7.115697715">7.12 km</data></dd></div>
+     <div><dt>Far at 5 / 10 km</dt><dd>1 / 0</dd></div>
+    </dl>
+   </figure>
   </div>
  </div>
 </section>
@@ -1533,18 +1626,12 @@ function showTL(i,direction=Math.sign(i-timelineIndex)){
  if(cur===1)playTimelineWells();
 }
 showTL(0);
-/* ---------- nesting diagram ---------- */
-const cells=document.getElementById('nCells');
-for(let k=1;k<4;k++){cells.insertAdjacentHTML('beforeend',`<line x1="${10+k*95}" y1="10" x2="${10+k*95}" y2="390"/><line x1="10" y1="${10+k*95}" x2="390" y2="${10+k*95}"/>`)}
-const px=document.getElementById('nPx');let s='';const n=19,w=95/n;
-for(let j=0;j<n;j++)for(let i=0;i<n;i++){const xx=200+i*w,yy=105+j*w;const irr=(Math.hypot(i-5,j-13)<5.2)||(i>12&&j<5);s+=`<rect x="${xx.toFixed(2)}" y="${yy.toFixed(2)}" width="${(w-.4).toFixed(2)}" height="${(w-.4).toFixed(2)}" fill="${irr?'#2F6B45':'#EFE6D2'}"/>`}
-px.innerHTML=s;
-const L={px:{tile:.25,cells:.3,px:1,river:.15},cell:{tile:.55,cells:1,px:.85,river:.75},tile:{tile:1,cells:.5,px:.35,river:.15},line:{tile:.35,cells:.45,px:.45,river:1}};
-function layer(k){
- document.querySelectorAll('[data-layer-detail]').forEach(detail=>{detail.hidden=detail.dataset.layerDetail!==k});
- const v=L[k];document.getElementById('nTile').style.opacity=v.tile;cells.style.opacity=v.cells;px.style.opacity=v.px;document.getElementById('nRiver').style.opacity=v.river;document.getElementById('nDist').style.opacity=v.river;}
-[...document.querySelectorAll('.nest rect,.nest g,.nest path,.nest line')].forEach(e=>e.style.transition='opacity .5s cubic-bezier(.22,.7,.2,1)');
-pill(document.querySelector('.layers'),'l',layer);layer('cell');
+/* ---------- analysis cell ---------- */
+const layerFigure=document.querySelector('.layer-figure');
+pill(document.querySelector('.layers'),'l',key=>{
+ layerFigure.dataset.layer=key;
+ document.querySelectorAll('[data-layer-detail]').forEach(detail=>{detail.hidden=detail.dataset.layerDetail!==key});
+});
 
 /* ---------- method steps ---------- */
 const op=(name,id)=>`<b>${name}</b> <code>${id}</code>`;
@@ -2000,8 +2087,7 @@ new MutationObserver(placeStepIndicator).observe(st,{subtree:true,attributes:tru
 new ResizeObserver(placeStepIndicator).observe(st);
 document.fonts.ready.then(placeStepIndicator);
 placeStepIndicator();
-/* data layer zoom */
-document.querySelector('.layers')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelector('.nest').classList.toggle('zoom-px',b.dataset.l==='px')});
+
 })();
 </script>
 </body>

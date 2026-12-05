@@ -92,8 +92,6 @@ p{margin:0 0 14px;max-width:66ch}
 
 /* ---------- data / nesting ---------- */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
-.nest{width:100%;max-width:440px;aspect-ratio:1;display:block}
-.nest rect{transition:opacity .5s var(--ease),stroke-width .4s}
 .layers{display:flex;flex-direction:column;gap:4px;margin-top:6px}
 .layers button{display:grid;grid-template-columns:70px 1fr;gap:14px;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:10px 12px;cursor:pointer;transition:background .18s}
 .layers button[aria-pressed="true"]{border-left-color:var(--focus);background:color-mix(in srgb,var(--fg) 5%,transparent)}
@@ -304,10 +302,6 @@ dialog button{min-height:44px;border:1px solid var(--control-border);background:
 /* layers list */
 .layers button{transition:background 180ms,transform 180ms var(--ease)}
 .layers button:hover{transform:translateX(4px)}
-.nest #nPx{transform-box:fill-box;transform-origin:center;transition:opacity .5s var(--ease),transform .6s var(--spring)}
-.nest.zoom-px #nPx{transform:scale(1.18)}
-.nest #nSel{transition:stroke-width .4s var(--spring)}
-.nest.zoom-px #nSel{stroke-width:6}
 /* Crossfade only when the viewer switches photos. */
 .photo-pair{overflow:hidden;border-radius:3px}
 .photo-pair img.alt{transition:opacity 160ms linear}
@@ -372,19 +366,62 @@ svg.chart .lnB{stroke-dasharray:8 5}
 .tl button b{height:40px;font-size:18px;line-height:1.1;display:grid;place-items:center}
 .card{min-height:210px}
 .card .src{font-size:16px;line-height:1.3}
-.data-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 42px;grid-template-areas:"summary figure" "layers figure" "detail figure";align-items:start;align-content:start;grid-template-rows:auto auto 1fr}
+/* Real analysis cell, with a native-pixel inset at a larger scale. */
+.data-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.55fr);gap:10px 36px;grid-template-areas:"summary figure" "layers figure" "detail figure";grid-template-rows:auto auto 1fr}
 .data-grid>p{grid-area:summary;margin:0}
 .layers{grid-area:layers;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .layers button{display:block;font:17px var(--cond);padding:6px 12px;border:1px solid var(--control-border);border-left-width:3px}
 .layers button:hover{transform:none}
-.layer-figure{grid-area:figure}
-.nest{width:min(100%,360px);margin-inline:auto}
-.nest-labels text{font:18px var(--cond);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
-.nest-labels path{fill:none;stroke:var(--ink);stroke-width:1.5}
-.layer-figure p{margin:6px auto 0;max-width:360px}
-#layer-detail{grid-area:detail;min-height:110px}
+#layer-detail{grid-area:detail;min-height:120px;padding-top:4px}
 #layer-detail strong{font-weight:500}
-#layer-detail p{font-size:16px;color:var(--fg-soft)}
+#layer-detail p{font-size:16px;color:var(--fg-soft);line-height:1.4;margin:2px 0 0}
+.layer-figure{grid-area:figure;margin:0;min-width:0}
+.cell-views{display:grid;grid-template-columns:minmax(0,1.53fr) minmax(0,1fr);gap:8px}
+.cell-view{min-width:0;display:grid;grid-template-rows:auto 1fr;border:1px solid #9a9484;background:#eee9dd;border-radius:4px;overflow:hidden}
+.cell-view-title{min-width:0;margin:0;padding:5px 8px;border-bottom:1px solid #b6ae9e;background:#f3efe5;color:var(--ink);font:500 15px/1.24 var(--cond)}
+.cell-view svg{display:block;width:100%;height:100%}
+.cell-map{background:#eee9dd}
+.cell-pixels{background:#eee9dd}
+.cell-map .map-text{font:500 13px var(--cond);paint-order:stroke;stroke:#eee9dd;stroke-width:2.8;stroke-linejoin:round}
+.climate-text{fill:#574221}
+.climate-shape{fill:#e0c28c;fill-opacity:.71;stroke:#856335;stroke-width:1.2}
+.grid-shape{fill:none;stroke:#6a5b44;stroke-width:.64;opacity:.75}
+.selected-shape{fill:#ac473e;fill-opacity:.20;stroke:#9b382c;stroke-width:2}
+.cell-center{fill:#96372a;stroke:#f3efe5;stroke-width:1.15}
+.water-shapes{fill:#295c77;color:#295c77}
+.water-shape,.distance-shape{fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:2}
+.distance-shape{stroke-width:1.6;stroke-dasharray:4 3}
+.distance-text{fill:#234f66}
+.map-reference{fill:#4d4a40;font:500 11.5px var(--cond)}
+.map-reference path{fill:none;stroke:currentColor;stroke-width:.8}
+.pixel-ink,.water-shapes,.climate-shape,.selected-shape{transition:opacity .25s var(--ease),stroke-width .25s var(--ease),fill-opacity .25s var(--ease)}
+.pixel-irrigated,.pixel-key-irrigated{fill:#386649;background:#386649}
+.pixel-non-irrigated,.pixel-key-non-irrigated{fill:#d6bd88;background:#d6bd88}
+.pixel-unscored,.pixel-key-unscored{fill:#f5f2ea;background:#f5f2ea}
+.pixel-outline{fill:none;stroke:#9b382c;stroke-width:.35;stroke-linejoin:round}
+.layer-figure[data-layer="px"] .water-shapes,.layer-figure[data-layer="tile"] .water-shapes{opacity:.54}
+.layer-figure[data-layer="px"] .climate-shape,.layer-figure[data-layer="line"] .climate-shape{fill-opacity:.36}
+.layer-figure[data-layer="tile"] .climate-shape{fill-opacity:1;stroke-width:2}
+.layer-figure[data-layer="line"] .water-shape,.layer-figure[data-layer="line"] .distance-shape{stroke-width:2.6}
+.layer-figure[data-layer="cell"] .selected-shape{stroke-width:2.8;fill-opacity:.32}
+.layer-figure[data-layer="line"] .pixel-ink,.layer-figure[data-layer="tile"] .pixel-ink{opacity:.70}
+.layer-figure[data-layer="px"] .pixel-view{border-color:#286248;box-shadow:inset 0 0 0 1px #286248}
+.layer-figure[data-layer="px"] .pixel-view .cell-view-title{background:#dce7db;color:#254b38}
+.layer-figure[data-layer="tile"] .overview-view .cell-view-title{background:#efe0bf}
+.layer-figure[data-layer="line"] .overview-view .cell-view-title{background:#dce8ed}
+.cell-legend{display:flex;flex-wrap:wrap;gap:2px 16px;margin:7px 0 3px;padding:0;list-style:none;color:var(--fg-soft);font:15px/1.3 var(--cond)}
+.cell-legend li{display:flex;align-items:center;gap:5px}
+.cell-legend i{width:10px;height:10px;border:1px solid #756e5f;border-radius:1px}
+.layer-figure figcaption{font-size:14px;line-height:1.38;color:var(--fg-soft)}
+.cell-row{display:grid;grid-template-columns:.65fr 1.4fr .72fr 1fr 1.25fr 1.06fr;gap:6px 12px;margin:12px 0 0;padding:8px 10px;border-block:1px solid var(--control-border);background:#f2eee3}
+.cell-row dt{margin:0 0 2px;font:14px/1.16 var(--cond);color:var(--fg-soft)}
+.cell-row dd{margin:0;font:500 16px/1.12 var(--cond);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){
+ .stop.in:not(.focus-revealed) .pixel-ink>*{animation:cell-pixels-in .45s var(--ease) 110ms both}
+ .stop.in:not(.focus-revealed) .cell-line-reveal{animation:cell-line-in .65s var(--ease) 130ms both}
+ @keyframes cell-pixels-in{from{opacity:.36}to{opacity:1}}
+ @keyframes cell-line-in{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}
+}
 .steps button{font:17px/1.14 var(--cond)}
 .steps button .num{font-size:16px}
 .stepbody .thumb{height:auto;max-height:270px;object-fit:contain;object-position:left;cursor:default;border:0;border-radius:0}
@@ -505,9 +542,19 @@ summary{cursor:pointer;width:fit-content}
  svg.chart text,.chart-key{font-size:16px}
  .controls{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 8px}
  .controls .pill{margin-top:0}
- .layer-figure .nest{width:min(100%,278px)}
- #layer-detail{min-height:80px;line-height:1.3}
- #layer-detail p{margin-bottom:0}
+ #s2 h2{margin-bottom:12px}
+ #layer-detail{min-height:105px;padding-top:0}
+ #layer-detail p{font-size:15px;line-height:1.36}
+ .data-grid{gap:7px}
+ .data-grid>p{font-size:16px;line-height:1.42}
+ .cell-map .map-text{font-size:15px}
+ .map-reference{font-size:13px}
+ .cell-views{gap:6px}
+ .cell-view-title{padding-inline:6px;font-size:14px}
+ .cell-legend{column-gap:12px;font-size:14px}
+ .layer-figure figcaption{font-size:13px}
+ .cell-row{grid-template-columns:.85fr 1.35fr 1fr;gap:7px 8px;margin-top:9px;padding:7px 8px}
+ .cell-row dd{font-size:15px}
  .stepbody .thumb{max-height:174px}
  .stepbody>div:first-child p{margin-bottom:4px}
  .q p{line-height:1.4}
@@ -858,7 +905,7 @@ svg.chart text,.chart-key{font-weight:500}
  <div class="inner">
   <h2>Three pixel sizes, one row per cell</h2>
   <div class="two data-grid">
-   <p>Each 1 km cell combines counts of irrigation pixels, the aridity value from the native climate pixel nearest its center, and the distance from its center to a mapped waterway.</p>
+   <p>Each 1 km cell records irrigated share, aridity at its center, and distance to the nearest mapped river or canal.</p>
    <div class="layers" role="group" aria-label="Data layers">
      <button aria-pressed="false" data-l="px" aria-controls="layer-detail">Irrigation</button>
      <button aria-pressed="true" data-l="cell" aria-controls="layer-detail">Grid cell</button>
@@ -866,29 +913,37 @@ svg.chart text,.chart-key{font-weight:500}
      <button aria-pressed="false" data-l="line" aria-controls="layer-detail">Waterways</button>
    </div>
    <div id="layer-detail" aria-live="polite">
-    <div data-layer-detail="px" hidden><strong>Irrigation, GMIA-NEXT (2023/24)</strong><p>The Next-Generation Global Map of Irrigated Areas (GMIA-NEXT) uses nominal 30 m pixels. Irrigated share is the count of pixels with at least 50% irrigation probability divided by all land pixels. Unscored pixels add no mapped irrigation. Cells with no estimate enter the national regression as zero mapped irrigation.</p></div>
-    <div data-layer-detail="cell"><strong>The grid cell</strong><p>408,615 cells, Lambert azimuthal equal-area projection. The unit of analysis. The regression uses 408,531: 84 coastal-edge cells have no TerraClimate aridity value.</p></div>
-    <div data-layer-detail="tile" hidden><strong>Aridity, TerraClimate (2000 to 2024)</strong><p>Mean annual precipitation divided by mean annual potential evapotranspiration. The hyper-arid class is below 0.05. The arid class is 0.05 to below 0.20. The regression’s arid indicator includes both classes.</p></div>
-    <div data-layer-detail="line" hidden><strong>Rivers (ArcAtlas) and canals (OpenStreetMap)</strong><p>Distance from cell center to the nearest one. The buffers are 5 and 10 km. Canals were extracted in December 2026.</p></div>
+    <div data-layer-detail="px" hidden><strong>Irrigation, GMIA-NEXT (2023/24)</strong><p>__CELL_IRRIGATED__ of __CELL_LAND__ land pixels meet the 50% probability cutoff (__CELL_SHARE__%). All __CELL_UNSCORED__ unscored pixels count toward the land total. The regression codes unscored cells as 0% irrigated.</p></div>
+    <div data-layer-detail="cell"><strong>Cell __CELL_ID__ in __CELL_PROVINCE__</strong><p>The red square is one of 408,615 Lambert azimuthal equal-area grid cells. The regression uses 408,531 cells. The other 84 coastal cells lack a TerraClimate value.</p></div>
+    <div data-layer-detail="tile" hidden><strong>Aridity, TerraClimate (2000 to 2024)</strong><p>The center pixel’s aridity index is __CELL_ARIDITY__ (__CELL_CLASS__). The index divides mean annual precipitation by mean annual potential evapotranspiration. The regression includes arid and hyper-arid cells below 0.20.</p></div>
+    <div data-layer-detail="line" hidden><strong>Nearest mapped __CELL_WATER_KIND__</strong><p>__CELL_WATER_DIST_SENTENCE__ The cell is __CELL_FAR5_WORD__ 5 km and __CELL_FAR10_WORD__ 10 km. Canals were extracted in December 2026.</p></div>
    </div>
-   <div class="layer-figure">
-    <svg class="nest" viewBox="0 0 400 400" role="img" aria-label="Schematic of a coarser climate pixel, 1 km analysis cells, and nominal 30 m irrigation pixels. A dashed line shows the distance from a cell center to a mapped river.">
-   <g id="nTile"><rect x="10" y="10" width="380" height="380" fill="#E3C58E" stroke="#22261F" stroke-width="3"/></g>
-   <g id="nCells" stroke="#22261F" stroke-opacity=".35" fill="none"></g>
-   <g id="nPx"></g>
-   <rect id="nSel" x="200" y="105" width="95" height="95" fill="none" stroke="#B4432E" stroke-width="4"/>
-   <path id="nRiver" d="M-5 330 C 80 300, 120 360, 190 330 S 330 280, 405 310" fill="none" stroke="#2B6CB0" stroke-width="6" opacity=".25"/>
-   <line id="nDist" x1="247.5" y1="152.5" x2="247" y2="300" stroke="#2B6CB0" stroke-width="2.5" stroke-dasharray="6 5" opacity=".25"/>
-   <circle cx="247.5" cy="152.5" r="5" fill="#B4432E"/>
-   <g class="nest-labels">
-    <path d="M157 35H62L12 12 M72 189H133L200 194 M304 151H290"/>
-    <text x="31" y="57">Approx. 4 km tile</text>
-    <text x="32" y="183">1 km cell</text>
-    <text x="302" y="142">30 m pixels</text>
-   </g>
-    </svg>
-    <p class="small">Schematic. Pixel sizes are illustrative. Green pixels are irrigated. Blue dashes show distance from the cell center to a river.</p>
-   </div>
+   <figure class="layer-figure" data-layer="cell">
+    <div class="cell-views">
+     <div class="cell-view overview-view">
+      <p class="cell-view-title">Climate pixel and waterways</p>
+      __CELL_MAP__
+     </div>
+     <div class="cell-view pixel-view">
+      <p class="cell-view-title">Nominal 30 m pixels</p>
+      __CELL_PIXELS__
+     </div>
+    </div>
+    <ul class="cell-legend" aria-label="Irrigation pixel legend">
+     <li><i class="pixel-key-irrigated" aria-hidden="true"></i>Irrigated</li>
+     <li><i class="pixel-key-non-irrigated" aria-hidden="true"></i>Below 50%</li>
+     <li><i class="pixel-key-unscored" aria-hidden="true"></i>No estimate</li>
+    </ul>
+    <figcaption>Cell __CELL_ID__, __CELL_PROVINCE__, __CELL_REGION__. The inset enlarges the red 1 km cell. Sources are GMIA-NEXT, TerraClimate, Esri ArcAtlas and OpenStreetMap.</figcaption>
+    <dl class="cell-row" aria-label="One row from the analysis grid">
+     <div><dt>Cell ID</dt><dd>__CELL_ID__</dd></div>
+     <div><dt>Province</dt><dd>__CELL_PROVINCE__</dd></div>
+     <div><dt>Irrigated</dt><dd><data value="__CELL_SHARE_EXACT__">__CELL_SHARE__%</data></dd></div>
+     <div><dt>Aridity index</dt><dd><data value="__CELL_ARIDITY_EXACT__">__CELL_ARIDITY__</data> · __CELL_CLASS__</dd></div>
+     <div><dt>Nearest waterway</dt><dd><data value="__CELL_DISTANCE_EXACT__">__CELL_DISTANCE__ km</data></dd></div>
+     <div><dt>Far at 5 / 10 km</dt><dd>__CELL_FAR5__ / __CELL_FAR10__</dd></div>
+    </dl>
+   </figure>
   </div>
  </div>
 </section>
@@ -1525,18 +1580,12 @@ function showTL(i,direction=Math.sign(i-timelineIndex)){
  if(cur===1)playTimelineWells();
 }
 showTL(0);
-/* ---------- nesting diagram ---------- */
-const cells=document.getElementById('nCells');
-for(let k=1;k<4;k++){cells.insertAdjacentHTML('beforeend',`<line x1="${10+k*95}" y1="10" x2="${10+k*95}" y2="390"/><line x1="10" y1="${10+k*95}" x2="390" y2="${10+k*95}"/>`)}
-const px=document.getElementById('nPx');let s='';const n=19,w=95/n;
-for(let j=0;j<n;j++)for(let i=0;i<n;i++){const xx=200+i*w,yy=105+j*w;const irr=(Math.hypot(i-5,j-13)<5.2)||(i>12&&j<5);s+=`<rect x="${xx.toFixed(2)}" y="${yy.toFixed(2)}" width="${(w-.4).toFixed(2)}" height="${(w-.4).toFixed(2)}" fill="${irr?'#2F6B45':'#EFE6D2'}"/>`}
-px.innerHTML=s;
-const L={px:{tile:.25,cells:.3,px:1,river:.15},cell:{tile:.55,cells:1,px:.85,river:.75},tile:{tile:1,cells:.5,px:.35,river:.15},line:{tile:.35,cells:.45,px:.45,river:1}};
-function layer(k){
- document.querySelectorAll('[data-layer-detail]').forEach(detail=>{detail.hidden=detail.dataset.layerDetail!==k});
- const v=L[k];document.getElementById('nTile').style.opacity=v.tile;cells.style.opacity=v.cells;px.style.opacity=v.px;document.getElementById('nRiver').style.opacity=v.river;document.getElementById('nDist').style.opacity=v.river;}
-[...document.querySelectorAll('.nest rect,.nest g,.nest path,.nest line')].forEach(e=>e.style.transition='opacity .5s cubic-bezier(.22,.7,.2,1)');
-pill(document.querySelector('.layers'),'l',layer);layer('cell');
+/* ---------- analysis cell ---------- */
+const layerFigure=document.querySelector('.layer-figure');
+pill(document.querySelector('.layers'),'l',key=>{
+ layerFigure.dataset.layer=key;
+ document.querySelectorAll('[data-layer-detail]').forEach(detail=>{detail.hidden=detail.dataset.layerDetail!==key});
+});
 
 /* ---------- method steps ---------- */
 const op=(name,id)=>`<b>${name}</b> <code>${id}</code>`;
@@ -1992,8 +2041,7 @@ new MutationObserver(placeStepIndicator).observe(st,{subtree:true,attributes:tru
 new ResizeObserver(placeStepIndicator).observe(st);
 document.fonts.ready.then(placeStepIndicator);
 placeStepIndicator();
-/* data layer zoom */
-document.querySelector('.layers')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelector('.nest').classList.toggle('zoom-px',b.dataset.l==='px')});
+
 })();
 </script>
 </body>

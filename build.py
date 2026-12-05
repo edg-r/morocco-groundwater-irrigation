@@ -305,11 +305,129 @@ def options(values):
     return ''.join(f'<option value="{key}">{escape(label)}</option>' for key, label in values.items())
 
 
+def cell_path(points, project):
+    return 'M' + 'L'.join(f'{x:.3f} {y:.3f}' for x, y in map(project, points))
+
+
+def overview_plot(geometry, distance, water_label):
+    left, bottom, right, top = geometry['bounds_m']
+    width = 320
+    scale = width / (right - left)
+    height = (top - bottom) * scale
+
+    def project(point):
+        x, y = point
+        return (x - left) * scale, (top - y) * scale
+
+    cx, cy = project((0, 0))
+    wx, wy = project(geometry['nearest_point'])
+    end = f'M{cx:.3f} {cy:.3f}L{wx:.3f} {wy:.3f}'
+    tile_west, tile_north = project((min(p[0] for p in geometry['tile']), max(p[1] for p in geometry['tile'])))
+    label_width = 147
+    label_x = (cx + wx) / 2 + 9
+    label_anchor = 'start'
+    if label_x + label_width > width:
+        label_x -= 18
+        label_anchor = 'end'
+    label_y = (cy + wy) / 2 + 3
+    tile_x = min(tile_west, width - 135)
+    scale_y = height - 31
+    scale_length = 2000 * scale
+    return f"""<svg class="cell-map" viewBox="0 0 {width} {height:.3f}" role="img"
+      aria-label="Map of the native TerraClimate pixel, neighboring 1 km squares, and the {distance} km line from the selected cell center to {water_label}.">
+      <defs>
+       <mask id="cell-line-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="{width}" height="{height:.3f}">
+        <path class="cell-line-reveal" d="{end}" pathLength="1" fill="none" stroke="white" stroke-width="8"/>
+       </mask>
+      </defs>
+      <path class="climate-shape" d="{cell_path(geometry['tile'], project)}Z"/>
+      <path class="grid-shape" d="{''.join(cell_path(line, project) for line in geometry['grid'])}"/>
+      <text class="map-text climate-text" x="{tile_x:.3f}" y="{max(14, tile_north - 7):.3f}">≈4 km TerraClimate pixel</text>
+      <g class="water-shapes">
+       <path class="water-shape" d="{''.join(cell_path(line, project) for line in geometry['water'])}"/>
+       <path class="distance-shape" d="{end}" mask="url(#cell-line-mask)"/>
+       <circle cx="{wx:.3f}" cy="{wy:.3f}" r="2.8"/>
+      </g>
+      <text class="map-text distance-text" x="{label_x:.3f}" y="{label_y:.3f}" text-anchor="{label_anchor}">{distance} km to {water_label}</text>
+      <path class="selected-shape" d="{cell_path(geometry['cell'], project)}Z"/>
+      <circle class="cell-center" cx="{cx:.3f}" cy="{cy:.3f}" r="2.6"/>
+      <g class="map-reference" aria-hidden="true">
+       <text x="15" y="19" text-anchor="middle">N</text>
+       <path d="M15 36V24l-4 5m4-5 4 5"/>
+       <text x="12" y="{scale_y - 5:.3f}">2 km</text>
+       <path d="M12 {scale_y - 2:.3f}v4m0-2h{scale_length:.3f}m0-2v4"/>
+      </g>
+     </svg>"""
+
+
+def irrigation_plot(irrigation, cell_id):
+    pixels = irrigation['pixels']
+    counts = irrigation['counts']
+    ratio = irrigation['pixel_width_ratio']
+    horizontal = len(pixels[0]) * ratio
+    vertical = len(pixels)
+    side = max(horizontal, vertical) + 2
+
+    def project(point):
+        x, y = point
+        return x * ratio, y
+
+    paths = []
+    for symbol, label in [('0', 'unscored'), ('1', 'non-irrigated'), ('2', 'irrigated')]:
+        runs = []
+        for y, row in enumerate(pixels):
+            for run in re.finditer(symbol + '+', row):
+                x, end = run.span()
+                runs.append(f'M{x * ratio:.4f} {y}h{(end - x) * ratio:.4f}v1H{x * ratio:.4f}Z')
+        paths.append(f'<path class="pixel-{label}" d="{"".join(runs)}"/>')
+    return f"""<svg class="cell-pixels" viewBox="{(horizontal - side) / 2:.4f} {(vertical - side) / 2:.4f} {side:.4f} {side:.4f}" role="img"
+      aria-label="Native irrigation pixels counted in cell {cell_id}: {counts['irrigated']} irrigated, {counts['non_irrigated']} below 50 percent probability, and {counts['no_estimate']} without an estimate.">
+      <defs>
+       <pattern id="cell-pixel-grid" width="{ratio:.6f}" height="1" patternUnits="userSpaceOnUse">
+        <path d="M{ratio:.6f} 0H0V1" fill="none" stroke="#25271d" stroke-opacity=".22" stroke-width=".11"/>
+       </pattern>
+       <clipPath id="cell-pixel-mask">
+        {''.join(paths)}
+       </clipPath>
+      </defs>
+      <g class="pixel-ink">{''.join(paths)}
+       <rect width="{horizontal:.4f}" height="{vertical}" fill="url(#cell-pixel-grid)" clip-path="url(#cell-pixel-mask)"/>
+      </g>
+      <path class="pixel-outline" d="{cell_path(irrigation['outline'], project)}Z"/>
+     </svg>"""
+
+
+def real_cell_markup(template):
+    data = json.loads((D / 'data' / 'real_cell.json').read_text(encoding='utf-8'))
+    cell = data['row']
+    counts = data['irrigation']['counts']
+    water = data['waterway']
+    water_label = water['name'] or f"the nearest {water['kind']}"
+    distance = number(cell['dist_water_km'])
+    scalar = {
+        'ID': cell['cell_id'], 'PROVINCE': cell['province'], 'REGION': cell['region'],
+        'IRRIGATED': format(counts['irrigated'], ',d'), 'LAND': format(counts['land'], ',d'),
+        'UNSCORED': format(counts['no_estimate'], ',d'), 'SHARE': number(cell['irr_gmia_pct']),
+        'SHARE_EXACT': cell['irr_gmia_pct'], 'ARIDITY': number(cell['aridity_index'], '.3f'),
+        'ARIDITY_EXACT': cell['aridity_index'], 'CLASS': cell['aridity_class'], 'DISTANCE': distance,
+        'DISTANCE_EXACT': cell['dist_water_km'], 'WATER_NAME': water_label, 'WATER_KIND': water['kind'],
+        'WATER_DIST_SENTENCE': f'The cell center is {distance} km from {water_label} in a straight line.',
+        'FAR5': cell['far5_water'], 'FAR10': cell['far10_water'],
+        'FAR5_WORD': 'beyond' if cell['far5_water'] else 'within',
+        'FAR10_WORD': 'beyond' if cell['far10_water'] else 'within',
+    }
+    replacements = {key: escape(str(value), quote=True) for key, value in scalar.items()}
+    replacements['MAP'] = overview_plot(data['map'], distance, replacements['WATER_NAME'])
+    replacements['PIXELS'] = irrigation_plot(data['irrigation'], replacements['ID'])
+    return re.sub(r'__CELL_([A-Z0-9_]+)__', lambda match: replacements[match[1]], template)
+
+
 html = (D / 'template.html').read_text(encoding='utf-8')
 html = re.sub(r'__IMG_([a-z0-9_]+)__', lambda match: f'assets/{match[1]}.jpg', html)
 html = html.replace('__DATA__', (D / 'data.json').read_text(encoding='utf-8'))
 html = html.replace('__RESULT_TABLES__', results_markup())
 html = html.replace('__COVERAGE__', coverage_sensitivity())
+html = real_cell_markup(html)
 html = html.replace('__RESULT_SAMPLES__', options(SAMPLES))
 html = html.replace('__RESULT_DISTANCES__', options(DISTANCES))
 (D / 'index.html').write_text(html, encoding='utf-8')
