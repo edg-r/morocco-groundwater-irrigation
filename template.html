@@ -743,6 +743,74 @@ svg.chart text,.chart-key{font-weight:500}
  .tl button b{height:58px}
  .tl .base,.tl .fill{top:67px}
 }
+/* Story: observed watermelon area on a calendar axis. */
+.well-chart{margin:0;min-width:0;padding:12px 16px 10px;border:1px solid #c9c5b6;border-radius:5px;background:var(--paper);color:var(--ink)}
+.well-chart h4{margin:0;font:500 21px/1.1 var(--serif)}
+.well-unit{margin:4px 0 0;font:500 14px/1 var(--cond);color:var(--ink-soft)}
+.well-plot{position:relative;margin:18px 38px 54px 45px;height:144px;isolation:isolate;--shaft-width:min(32px,5.4%)}
+.well-strata{position:absolute;inset:0;z-index:-1;border-bottom:1px solid #827a66;background:
+ linear-gradient(177deg,transparent 61%,#d9c7a226 61.5%,#d9c7a226 78%,transparent 78.5%),
+ linear-gradient(183deg,transparent 77%,#d0b88625 77.5%,transparent 92%),
+ linear-gradient(#f2f0e9,#ece4d3)}
+.well-grid{position:absolute;inset-inline:0;bottom:var(--level);border-top:1px solid #63594436}
+.well-grid span{position:absolute;right:calc(100% + var(--shaft-width)/2 + 4px);top:0;transform:translateY(-50%);color:var(--ink-soft);font:500 13px/1 var(--cond)}
+.well-tick,.well-column,.well-cap{position:absolute;left:var(--x)}
+.well-tick{top:100%;width:1px;height:4px;background:#827a66}
+.well-column{bottom:0;width:var(--shaft-width);height:100%;transform:translateX(-50%);--water:#437d66;--depth:var(--aquifer);--rim:#a6d7b2}
+.well-column.after-cap{--water:#6e8384;--depth:#495c68;--rim:#d7e5e3}
+.well-shaft{position:absolute;inset:0;border:1px solid #74695266;border-bottom:0;border-radius:4px 4px 0 0;overflow:hidden;background:linear-gradient(90deg,#7c6a4f24,#faf7ee73 21%,#fff5 68%,#75674c24)}
+.well-liquid{position:absolute;inset:auto 0 0;height:var(--level);overflow:hidden;background:linear-gradient(90deg,#18253628,transparent 38%,#fff2 64%,#18253622),linear-gradient(0deg,var(--depth),var(--water))}
+.well-surface{position:absolute;top:0;left:0;width:200%;height:4px;border:0;fill:var(--rim);transform:translateX(-15%)}
+.well-column.pumping .well-surface{animation:well-wave 1.05s ease-in-out infinite alternate}
+.well-bubble{position:absolute;bottom:0;left:30%;width:4px;height:4px;border-radius:50%;background:var(--rim);opacity:0}
+.well-bubble + .well-bubble{left:68%;width:3px;height:3px}
+.well-column.pumping .well-bubble{animation:well-bubble .74s linear infinite}
+.well-column.pumping .well-bubble + .well-bubble{animation-delay:.2s}
+.well-column.bound .well-liquid{border-top:1px dashed var(--palm);background:#4fa36b45}
+.well-value,.well-year{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--cond)}
+.well-value{bottom:calc(var(--level) + 4px);font-size:21px;line-height:1;font-weight:600;color:var(--palm);font-variant-numeric:tabular-nums}
+.well-column.after-cap .well-value{color:#465c63}
+.well-year{top:calc(100% + 5px);font-size:15px;line-height:1;font-weight:600;color:var(--ink)}
+.well-column.season-end .well-year{transform:translateX(-80%)}
+.well-column.after-cap .well-year{top:calc(100% + 19px);left:calc(50% - 2px);transform:none}
+.well-column.after-cap::after{content:"";position:absolute;top:100%;left:50%;height:17px;border-left:1px solid #827a66}
+.well-cap{top:100%;height:43px;width:10px;border-right:1px solid var(--flag);border-bottom:1px solid var(--flag);border-radius:0 0 3px 0;transform:translateX(-100%)}
+.well-cap::before{content:"";position:absolute;top:1px;right:-3px;width:5px;height:5px;border-radius:50%;background:var(--flag);box-shadow:0 0 0 1px var(--paper)}
+.well-cap span{position:absolute;right:100%;bottom:-7px;padding-right:4px;white-space:nowrap;color:#8e3928;font:600 14px/1 var(--cond)}
+.well-chart .well-caption{font:15px/1.26 var(--serif);margin:0 0 4px;max-width:none}
+.well-chart .src{font-size:13px;line-height:1.2}
+@keyframes well-wave{to{transform:translateX(-46%)}}
+@keyframes well-bubble{0%{opacity:0;bottom:0}25%{opacity:.8}85%{opacity:.65}100%{opacity:0;bottom:100%;transform:translateX(2px)}}
+@media (min-width:861px){
+ #s1 .lede{max-width:90ch;line-height:1.42}
+ #s1 .tl{margin-block:12px 14px}
+ #s1 .card{min-height:310px}
+ #s1 .well-card{grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);grid-template-rows:auto 1fr;align-items:start;gap:0 clamp(18px,3vw,42px);padding-top:14px}
+ #s1 .well-card .well-chart{grid-area:1/2/3/3}
+ #s1 .well-card .when{margin-bottom:8px}
+ #s1 .well-details p{line-height:1.42}
+}
+@media (max-width:860px){
+ #s1 .well-card{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:12px}
+ #s1 .well-card .when{display:none}
+ #s1 .well-details p{line-height:1.35}
+ .well-chart{padding-inline:10px}
+}
+@media (min-width:861px) and (max-height:700px){
+ .well-plot{height:138px}
+}
+@media (max-width:600px){
+ #s1 .lede{line-height:1.32}
+ #s1 .tl{margin-block:10px 12px}
+ #s1 .well-card h3{font-size:21px;margin-bottom:0}
+ #s1 .well-details p{font-size:16px}
+ #s1 .well-details .src{font-size:14px}
+ .well-chart h4{font-size:19px}
+ .well-plot{margin-inline:32px 35px}
+ .well-value{font-size:19px}
+ .well-column.after-cap .well-value{transform:translateX(-25%)}
+ .well-year{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -1084,6 +1152,7 @@ function setActive(i){
  nextBtn.disabled=i===secs.length-1;
  const anchor='#'+section.dataset.anchor;
  if(location.hash!==anchor)history.replaceState(null,'',anchor);
+ if(i===1)playTimelineWells();
 }
 function syncDeck(event){
  const bounds=deck.getBoundingClientRect();
@@ -1369,6 +1438,76 @@ TL.forEach((d,i)=>{const b=document.createElement('button');b.setAttribute('role
 const timelinePanel=document.getElementById('tlcard');
 const selectTimeline=configureTabs(tl,timelinePanel,showTL);
 let timelineIndex=-1;
+const watermelonArea=[
+ {year:2008,label:'2008',hectares:100,upperBound:true},
+ {year:2013,label:'2013',hectares:1100},
+ {year:2022,label:'2021–22',hectares:2300},
+ {year:2023,label:'2022–23',hectares:1270,afterCap:true}
+];
+const areaFormat=new Intl.NumberFormat('en-US');
+const areaScale=2500;
+let wellFrame=0;
+
+function watermelonChart(){
+ const first=watermelonArea[0].year,last=watermelonArea.at(-1).year;
+ const x=year=>100*(year-first)/(last-first)+'%';
+ const level=hectares=>100*hectares/areaScale+'%';
+ const grid=[0,1000,2000].map(tick=>`<div class="well-grid" style="--level:${level(tick)}"><span>${areaFormat.format(tick)}</span></div>`).join('');
+ const ticks=Array.from({length:last-first+1},(_,i)=>`<i class="well-tick" style="--x:${x(first+i)}"></i>`).join('');
+ const columns=watermelonArea.map(({year,label,hectares,upperBound,afterCap})=>{
+  const classes=['well-column'];
+  if(upperBound)classes.push('bound');
+  if(year===2022)classes.push('season-end');
+  if(afterCap)classes.push('after-cap');
+  const water=upperBound?'':`<svg class="well-surface" viewBox="0 0 80 4" preserveAspectRatio="none"><path d="M0 1.5Q10 -1 20 1.5T40 1.5T60 1.5T80 1.5V4H0Z"/></svg><i class="well-bubble"></i><i class="well-bubble"></i>`;
+  return `<div class="${classes.join(' ')}" style="--x:${x(year)};--level:${level(hectares)}">
+   <div class="well-shaft"><div class="well-liquid">${water}</div></div>
+   <span class="well-value">${upperBound?'&lt;':''}${areaFormat.format(hectares)}</span><span class="well-year">${label}</span>
+  </div>`;
+ }).join('');
+ const cap=2022+(Date.UTC(2022,9,24)-Date.UTC(2022,0,1))/(Date.UTC(2023,0,1)-Date.UTC(2022,0,1));
+ const values=watermelonArea.map(({label,hectares,upperBound})=>`${label}, ${upperBound?'under ':''}${areaFormat.format(hectares)} hectares`).join('. ');
+ return `<figure class="well-chart">
+  <h4>Watermelon area in Zagora Province</h4>
+  <div class="well-unit">Hectares · seasons plotted by ending year</div>
+  <div class="well-plot" role="img" aria-label="${values}. Zagora's cap of 0.5 to 1 hectare per holding was ordered on October 24, 2022.">
+   <div aria-hidden="true"><div class="well-strata"></div>${grid}${ticks}${columns}
+    <div class="well-cap" style="--x:${x(cap)}"><span>Oct 24, 2022 · Zagora cap</span></div>
+   </div>
+  </div>
+  <figcaption>
+   <p class="well-caption">Area fell in the first season after the cap of 0.5 to 1 ha per holding.</p>
+   <div class="src">(Lamqadem et al., 2019, p. 534; El Zaar, 2023)</div>
+  </figcaption>
+ </figure>`;
+}
+
+function playTimelineWells(){
+ cancelAnimationFrame(wellFrame);
+ const plot=timelinePanel.querySelector('.well-plot');
+ if(!plot)return;
+ const columns=[...plot.querySelectorAll('.well-column')];
+ const labels=columns.map(column=>column.querySelector('.well-value'));
+ const starts=[0,240,720,1300], durations=[320,620,850,700];
+ const started=performance.now();
+ function draw(now){
+  const elapsed=now-started;
+  const finish=motionPreference.matches;
+  columns.forEach((column,i)=>{
+   const {hectares,upperBound}=watermelonArea[i];
+   const progress=finish?1:Math.min(1,Math.max(0,(elapsed-starts[i])/durations[i]));
+   const eased=progress*progress*(3-2*progress);
+   const amount=hectares*eased;
+   column.style.setProperty('--level',100*amount/areaScale+'%');
+   column.classList.toggle('pumping',progress>0&&progress<1);
+   labels[i].hidden=upperBound?progress<1:progress===0;
+   if(!upperBound)labels[i].textContent=areaFormat.format(Math.round(amount));
+  });
+  if(!finish&&elapsed<starts.at(-1)+durations.at(-1)&&cur===1)wellFrame=requestAnimationFrame(draw);
+ }
+ draw(started);
+}
+
 function showTL(i,direction=Math.sign(i-timelineIndex)){
  if(i===timelineIndex)return;
  const d=TL[i];
@@ -1376,8 +1515,14 @@ function showTL(i,direction=Math.sign(i-timelineIndex)){
  timelineIndex=i;
  selectTimeline(i);
  document.getElementById('tlfill').style.width=(i/TL.length*100)+'%';
- timelinePanel.className='card'+(d.p?' policy':'');
- timelinePanel.innerHTML=`<div class="when swap">${d.y}</div><div class="swap"><h3>${d.t}</h3><p>${d.b}</p><div class="src">${d.s}</div></div>`;
+ const chart=i===2||i===3;
+ const date=`<div class="when${chart?'':' swap'}">${d.y}</div>`;
+ const title=`<h3>${d.t}</h3>`;
+ const details=`<p>${d.b}</p><div class="src">${d.s}</div>`;
+ timelinePanel.className='card'+(d.p?' policy':'')+(chart?' well-card':'');
+ timelinePanel.innerHTML=chart?`<div class="swap">${date}${title}</div>${watermelonChart()}<div class="swap well-details">${details}</div>`:
+  `${date}<div class="swap">${title}${details}</div>`;
+ if(cur===1)playTimelineWells();
 }
 showTL(0);
 /* ---------- nesting diagram ---------- */
