@@ -189,6 +189,20 @@ dialog[open]{animation:rise .35s var(--ease)}
   #deck{scroll-behavior:auto}
 }
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script id="katexjs" defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+.eqbox{background:color-mix(in srgb,var(--paper) 70%,transparent);border-left:3px solid var(--palm);padding:18px 22px;border-radius:2px}
+.eq .katex{font-size:1.32em}
+.eq .katex-display{margin:4px 0 14px;text-align:left}
+.eq .katex-display>.katex{text-align:left}
+.eq-h .katex{font-size:1.15em}
+.eqterms{display:grid;gap:6px;margin:0 0 12px;font-size:15.5px}
+.eqterms>div{display:grid;grid-template-columns:44px 1fr;align-items:baseline}
+.eqterms .eqk .katex{font-size:1.15em}
+.eqterms .hl{color:#2F7A50;font-weight:500}
+@media (max-width:860px){.eq .katex{font-size:1.05em}.eq{overflow-x:auto}}
+</style>
 </head>
 <body>
 
@@ -400,11 +414,12 @@ const ST=[
 const sb=document.getElementById('steps');
 ST.forEach((d,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<span class="num">Step ${i+1}</span>${d.t}`;b.onclick=()=>showStep(i);sb.appendChild(b)});
 function showStep(i){const d=ST[i];[...sb.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
- document.getElementById('stepbody').innerHTML=`<div class="swap"><div class="tool">${d.tool}</div><p>${d.b}</p></div>`+(d.m?`<div class="swap"><img class="thumb" src="${MAPS[d.m][0]}" alt="${MAPS[d.m][1]}" data-map="${d.m}"><div class="small" style="margin-top:6px">${MAPS[d.m][1]}. Click to enlarge.</div></div>`:`<div class="swap"><pre style="font:15px/1.5 var(--cond);margin:0;color:var(--fg)">irr_pct = b0 + b1·arid + b2·far
-        + b3·(arid × far) + e
-
-H0: b3 = 0   (two-tailed, α = 0.05)
-69 province clusters</pre></div>`)}
+ document.getElementById('stepbody').innerHTML=`<div class="swap"><div class="tool">${d.tool}</div><p>${d.b}</p></div>`+(d.m?`<div class="swap"><img class="thumb" src="${MAPS[d.m][0]}" alt="${MAPS[d.m][1]}" data-map="${d.m}"><div class="small" style="margin-top:6px">${MAPS[d.m][1]}. Click to enlarge.</div></div>`:`<div class="swap eqbox"><div class="eq" id="eqMain"></div><div class="eqterms"><div><span class="eqk" data-tex="\\beta_1"></span><span>arid: aridity index below 0.20</span></div><div><span class="eqk" data-tex="\\beta_2"></span><span>far: more than 5 (or 10) km from a river or canal</span></div><div class="hl"><span class="eqk" data-tex="\\beta_3"></span><span>the test: does distance matter differently in dry land?</span></div></div><div class="eq eq-h" id="eqH"></div><div class="small">Two-tailed, α = 0.05. Standard errors clustered by province (G = 69).</div></div>`);if(!d.m)typeset()}
+function typeset(){const go=()=>{const K=window.katex;const r=(id,tex)=>{const el=document.getElementById(id);if(!el)return;if(K)K.render(tex,el,{displayMode:true,throwOnError:false});else el.textContent=tex};
+ r('eqMain','\\text{irr}_i = \\beta_0 + \\beta_1\\,\\text{arid}_i + \\beta_2\\,\\text{far}_i + {\\color{#2F7A50}\\beta_3\\,(\\text{arid}_i \\times \\text{far}_i)} + \\varepsilon_i');
+ r('eqH','H_0\\!:\\ \\beta_3 = 0 \\qquad H_1\\!:\\ \\beta_3 \\neq 0');
+ document.querySelectorAll('.eqk').forEach(e=>{if(K)K.render(e.dataset.tex,e,{throwOnError:false});else e.textContent=e.dataset.tex})};
+ if(window.katex)go();else document.getElementById('katexjs')?.addEventListener('load',go,{once:true})}
 showStep(0);
 
 /* ---------- compare slider ---------- */
