@@ -838,7 +838,7 @@ svg.chart text,.chart-key{font-weight:500}
     <span data-coverage="irrigation">GMIA-NEXT 2023/24 <span></span></span>
     <span data-coverage="land-cover">10 m land cover 2023 <span></span></span>
    </div>
-   <div class="compare" id="cmp" style="--pos:55%">
+   <div class="compare" id="cmp" style="--pos:100%">
     <div class="compare-raster">
      <img src="__IMG_se_lc__" alt="Land cover crops and trees in southeast Morocco, many patches inside Tata and Zagora">
      <img class="top" src="__IMG_se_gmia__" alt="GMIA-NEXT irrigation for the same area, almost entirely without data in Tata and Zagora">
@@ -846,7 +846,7 @@ svg.chart text,.chart-key{font-weight:500}
      <div class="bar" aria-hidden="true"></div>
      <span class="pl" id="plT">Tata</span><span class="pl" id="plZ">Zagora</span>
     </div>
-    <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Compare the two maps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span aria-hidden="true">&#8596;</span><small aria-hidden="true">Drag</small></div>
+    <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Compare the two maps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span aria-hidden="true">&#8596;</span><small aria-hidden="true">Drag</small></div>
    </div>
    <div class="actions">
     <button type="button" data-reveal="100" aria-controls="cmp" aria-pressed="false">Show irrigation map</button>
@@ -1414,14 +1414,39 @@ function setPos(value){
  knob.setAttribute('aria-valuetext',p===0?'10 m land cover only':p===100?'GMIA-NEXT irrigation map only':p+'% irrigation map, '+(100-p)+'% land cover');
  for(const [i,layer] of coverageLayers.entries()){
   const share=i===0?p:100-p;
-  layer.readout.hidden=layer.key.hidden=share===0;
+  layer.readout.hidden=share===0;
+  layer.key.hidden=false;
+  layer.key.style.visibility=share===0?'hidden':'';
+  layer.key.setAttribute('aria-hidden',share===0);
   layer.readout.lastElementChild.textContent=share===100?'· only':`· ${share}% of view`;
   layer.image.setAttribute('aria-hidden',share===0);
  }
  revealButtons.forEach(button=>button.setAttribute('aria-pressed',p===Number(button.dataset.reveal)));
  placeCoverageTags();
 }
-setPos(55);
+setPos(100);
+/* First arrival: open on GMIA-NEXT alone (the gap), then wipe to reveal the 10 m land cover. */
+let revealDone=false,revealFrame;
+function stopReveal(){revealDone=true;cancelAnimationFrame(revealFrame)}
+['pointerdown','keydown'].forEach(type=>cmp.addEventListener(type,stopReveal,true));
+revealButtons.forEach(button=>button.addEventListener('click',stopReveal,true));
+new IntersectionObserver((entries,observer)=>{
+ if(!entries.some(entry=>entry.isIntersecting)||revealDone)return;
+ observer.disconnect();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){revealDone=true;return}
+ setTimeout(()=>{
+  if(revealDone)return;
+  const start=performance.now(),duration=1800;
+  const step=now=>{
+   if(revealDone)return;
+   const t=Math.min(1,(now-start)/duration),eased=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+   setPos(100-100*eased);
+   if(t<1)revealFrame=requestAnimationFrame(step);
+   else{revealDone=true;document.getElementById('coverage-status').textContent=knob.getAttribute('aria-valuetext')}
+  };
+  revealFrame=requestAnimationFrame(step);
+ },1100);
+},{threshold:.6}).observe(cmp);
 new ResizeObserver(placeCoverageTags).observe(cmp);
 document.fonts.ready.then(placeCoverageTags);
 let drag;
