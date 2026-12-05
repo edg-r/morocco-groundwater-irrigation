@@ -24,6 +24,8 @@ body.deep{--fg:#E9ECE6;--fg-soft:#AEB6C4;--line:rgba(233,236,230,.2);--control-b
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+/* Section headings take focus only from script, so they never draw a box on a shared screen. */
+.stop :is(h1,h2)[tabindex="-1"]:focus{outline:none}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- scroller ---------- */
@@ -39,10 +41,10 @@ p{margin:0 0 14px;max-width:66ch}
 .num{font-family:var(--cond);font-weight:500;letter-spacing:.01em}
 
 /* ---------- well shaft rail ---------- */
-#shaft{position:fixed;left:23px;top:6vh;height:88vh;width:15px;z-index:9;pointer-events:none;border-left:1.5px solid var(--line);border-right:1.5px solid var(--line);transform-origin:top;animation:sink 1.4s var(--ease) .15s both}
+#shaft{position:fixed;left:23px;top:5vh;height:calc(95vh - 72px);width:15px;z-index:9;pointer-events:none;border-left:1.5px solid var(--line);border-right:1.5px solid var(--line);transform-origin:top;animation:sink 1.4s var(--ease) .15s both}
 #shaft .water{position:absolute;left:3px;right:3px;top:0;height:0;background:var(--irr);opacity:.55;border-radius:0 0 2px 2px;transition:height .8s var(--ease)}
 @keyframes sink{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-#stops{position:absolute;left:18px;top:6vh;height:88vh;width:96px;pointer-events:auto}
+#stops{position:absolute;left:18px;top:5vh;height:calc(95vh - 72px);width:96px;pointer-events:auto}
 #stops button{position:absolute;left:0;transform:translateY(-50%);display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 6px;cursor:pointer;color:var(--fg-soft);font-family:var(--cond);font-size:14px;letter-spacing:.02em}
 #stops button i{display:block;width:13px;height:13px;border-radius:50%;border:1.5px solid currentColor;background:var(--bg);transition:background .4s,transform .4s var(--ease)}
 #stops button span{opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s;white-space:nowrap}
@@ -215,7 +217,7 @@ dialog button{min-height:44px;border:1px solid var(--control-border);background:
 .result-filters label{display:flex;align-items:center;gap:8px}
 .result-filters label[aria-hidden="true"]{visibility:hidden}
 .result-filters select{min-height:44px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--control-border);border-radius:4px;padding:3px 6px}
-.result-scroll{overflow-x:auto;max-width:100%}
+.result-scroll{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-bottom:1px}
 .result-scroll:focus-visible{outline-offset:-2px}
 .results table{border-collapse:collapse;width:100%;min-width:600px;font-size:16px;line-height:1.18;font-variant-numeric:tabular-nums}
 .results [data-view="regression"] table{min-width:460px}
@@ -334,10 +336,10 @@ dialog[open]::backdrop{animation:fadeIn 160ms ease-out}
 </style>
 <style>
 /* Presentation layout and shared controls */
-:root{--focus:#286248;--restriction:#EC927E;--stat:#85D4A0}
+:root{--focus:#286248;--restriction:#EC927E;--stat:#85D4A0;--fine:#3C4139}
 body{transition:background-color .25s var(--ease)}
 dialog{--focus:#286248;--control-border:#55594F}
-body.deep{--focus:#F7F7F3}
+body.deep{--focus:#F7F7F3;--fine:#D3D8DF}
 #deck{scroll-behavior:auto;scroll-snap-type:y proximity}
 #stops{pointer-events:none}
 #stops button{pointer-events:auto;min-height:44px;font-size:15px}
@@ -542,7 +544,7 @@ summary{cursor:pointer;width:fit-content}
 .method-lede{max-width:none;font-size:18px;margin-bottom:0}
 #s3 .steps button{flex-basis:170px}
 .ops{list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.32}
-.ops li{margin-bottom:7px}
+.ops li{margin-bottom:5px}
 .ops b{font-weight:700}
 .ops code{font:15px var(--cond);color:var(--palm);overflow-wrap:anywhere}
 #stepbody .swap>p{font-size:16px;line-height:1.38;margin-bottom:9px}
@@ -554,7 +556,7 @@ summary{cursor:pointer;width:fit-content}
 .map-key h3{font-size:17px}
 .stat-row span+span{font:500 17px/1.2 var(--cond);max-width:20ch}
 .coverage-readout{font-size:17px}
-.coverage-validation p{font-size:15px;line-height:1.38;margin-bottom:8px}
+.coverage-validation p{font-size:16px;line-height:1.32;margin-bottom:7px;color:var(--fine)}
 
 /* The test */
 #s5 .chartwrap{align-items:start}
@@ -569,11 +571,15 @@ svg.chart text,.chart-key{font-weight:500}
 .effect strong{display:inline-block;font-size:46px;line-height:1;margin-right:4px}
 .effect span{display:block}
 .readout .tech,.restricted-sample{font:500 17px/1.28 var(--cond);margin:0 0 8px}
-.readout .tech .p{display:inline;font:inherit;margin:0}
+.readout .tech .p{display:block;font:inherit;margin:0}
 .restricted-sample{border-top:1px solid var(--line);padding-top:7px;margin:0}
 .restricted-sample b{font-weight:600}
-.coverage-sensitivity{max-width:none;font-weight:500;font-size:16px;line-height:1.35;margin:10px 0 6px}
-.test-note{max-width:none;font-size:14px;line-height:1.35;margin:0}
+/* Both waterway sentences share one cell, so switching never moves the page. */
+.coverage-sensitivity{display:grid;margin:10px 0 6px}
+.coverage-sensitivity p{grid-area:1/1;max-width:none;font-weight:500;font-size:17px;line-height:1.35;margin:0}
+.coverage-sensitivity p.off{visibility:hidden}
+.shares{font:500 17px/1.28 var(--cond);margin:0 0 10px;max-width:none}
+.test-note{max-width:none;font-size:16px;line-height:1.32;margin:0;color:var(--fine)}
 .test-links{max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin:6px 0 0;font:17px var(--cond)}
 .test-links a{display:inline-flex;align-items:center;min-height:44px}
 .test-links .go-next{border:1px solid var(--control-border);border-radius:999px;padding:4px 18px;text-decoration:none;font-weight:600}
@@ -605,6 +611,7 @@ svg.chart text,.chart-key{font-weight:500}
 .results .slot sup{position:relative;top:-.4em;vertical-align:baseline;line-height:0}
 .results thead th:first-child:not(.rowhead):not(.colgroup){text-align:right}
 .results tbody th,.results tbody td{vertical-align:baseline}
+.results .phone-label{display:none}
 .result-se{font-size:1em;color:var(--fg-soft)}
 .results td .soft{color:var(--fg-soft)}
 .results .result-focal .result-se,.results .result-preferred .soft{color:var(--fg)}
@@ -612,25 +619,38 @@ svg.chart text,.chart-key{font-weight:500}
 .results .result-group span{position:sticky;left:8px;display:inline-block;max-width:min(100%,calc(100vw - 52px))}
 .results tbody tr.result-focal>*,.results tbody tr.result-preferred>*{background:color-mix(in srgb,var(--stat) 13%,var(--bg))}
 .results tbody tr.result-focal>*{border-top:1px solid var(--stat);border-bottom:1px solid var(--stat)}
-.result-note{font-size:15px;line-height:1.3;margin-top:7px}
+.result-note.small{font-size:16px;line-height:1.24;margin-top:6px;color:var(--fine)}
+.result-downloads.wrapped .result-menu{right:auto;left:0}
+@media (max-width:860px){
+ .results .snap{scroll-snap-type:x mandatory}
+ .results .snap table{min-width:0}
+ .results .snap :is(td,thead th:not(.rowhead):not(.colgroup)){width:var(--col);min-width:var(--col);padding-inline:5px;scroll-snap-align:start}
+ .results .snap thead th:not(.rowhead){white-space:normal}
+ .results .snap th.colgroup{text-align:left;padding-inline:0}
+ .results .snap th.colgroup span{position:sticky;left:var(--label);display:inline-block;padding-inline:8px}
+}
 @media (max-width:1039px){.result-filters label[aria-hidden="true"]{display:none}}
 @media (max-width:600px){
  .results table,.results [data-view="regression"] table{font-size:16px}
  .results .rh{width:104px;white-space:normal;line-height:1.15}
  .results .rowhead{box-shadow:inset -1px 0 var(--fg-soft)}
+ .results .phone-label{display:inline}
+ .results .phone-drop{display:none}
+ .results .slot{width:1.4em}
+ .results [data-view="regression"] .rh{width:90px}
+ .results [data-view="regression"] .rowhead{padding-inline:6px}
  .results th,.results td{padding:4px 7px}
  .results th.wrap{min-width:150px}
- .result-menu{right:auto;left:0}
  .results.stop{padding-top:24px}
 }
 
 /* Rankings and agenda */
-.rank-season{max-width:none;line-height:1.4}
+.rank-season.small{max-width:none;font-size:16px;line-height:1.35;color:var(--fine)}
 #rankcap strong{font:600 18px var(--cond);color:var(--fg);margin-right:6px}
 .rank-aside{padding-top:4px}
 .case-status{font:600 18px/1.25 var(--cond);margin-bottom:8px}
 .case-status:empty{display:none}
-.panel-note{font-size:14px;line-height:1.38;margin-top:8px}
+.panel-note{font-size:16px;line-height:1.32;margin-top:8px;color:var(--fine)}
 #s8{padding-bottom:84px}
 #other-qs{scroll-margin-top:12px}
 .q p{line-height:1.38}
@@ -640,10 +660,73 @@ svg.chart text,.chart-key{font-weight:500}
 @media (min-width:861px) and (max-height:800px){
  #s5.stop{padding-block:24px 60px}
  #s5 .season{margin:0 0 8px}
- #s6.stop{padding-top:24px}
+ #s6.stop{padding-top:22px}
+ .result-toolbar{margin-bottom:7px}
  .results th,.results td{padding-block:2px}
  #s3 .steps{margin:10px 0 12px}
  #s3 .stepbody{min-height:330px}
+ #s3 .stepbody .thumb{max-height:260px}
+}
+/* Shorter shared windows: tighter rows, with a clear lane at the bottom for the controls. */
+@media (min-width:861px) and (max-height:700px){
+ .stop,#s5.stop,#s6.stop,#s8.stop{padding-block:18px 66px}
+ h1{font-size:68px}
+ h2{font-size:34px;margin-bottom:8px}
+ .intro .kicker{margin-bottom:8px}
+ .intro p{line-height:1.45;margin-bottom:10px}
+ .intro .opening-question{margin-top:12px;font-size:19px}
+ .intro .photo{width:100%;max-width:430px}
+ .intro .pill{margin-top:4px}
+ #s3 .stepbody{min-height:290px}
+ #s3 .stepbody .thumb{max-height:204px}
+ #s3 .steps{margin:6px 0 8px}
+ #s3 h2{margin-bottom:4px}
+ .ops{font-size:15px;line-height:1.25}
+ .ops li{margin-bottom:3px}
+ .tool{margin-bottom:4px}
+ .repro summary{line-height:36px;min-height:36px}
+ .repro p{font-size:14.5px;line-height:1.3}
+ .compare,.coverage-readout{max-width:420px}
+ .stat-row{margin-bottom:8px}
+ .stat-row .num{font-size:34px}
+ #s5 .season{margin:0 0 4px}
+ svg.chart{height:226px}
+ .readout .ask{font-size:19px;margin-bottom:3px}
+ .readout .meaning{font-size:16px;line-height:1.28;margin-bottom:5px}
+ .shares,.readout .tech,.restricted-sample{font-size:16px;line-height:1.22}
+ .shares,.readout .tech{margin-bottom:5px}
+ .restricted-sample{padding-top:4px}
+ .effect{margin-bottom:4px}
+ .effect strong{font-size:40px}
+ .coverage-sensitivity{margin:6px 0 4px}
+ .test-links{margin-top:2px}
+ .result-head{margin-bottom:0}
+ .result-head h2{margin:0}
+ .result-toolbar{padding-bottom:0;margin-bottom:4px}
+ .result-filters select{min-height:36px}
+ .result-tabs button{min-height:40px}
+ .result-caption{margin-bottom:2px;font-size:16px}
+ .results table,.results [data-view="regression"] table{font-size:16px;line-height:1.05}
+ .results th,.results td{padding-block:1px}
+ .results th{line-height:1.1}
+ .results .result-group th{padding-top:3px}
+ .results .result-note.small{font-size:15px;line-height:1.18;margin-top:4px}
+ .result-lead{margin-bottom:3px;line-height:1.25}
+ #s7 .pill{margin-top:0}
+ #rankcap{margin:4px 0}
+ .rank li{padding:0;line-height:1.14}
+ .rank li .why{margin:0;line-height:1.12}
+ .rank-season.small{margin:6px 0 0;line-height:1.25}
+ .q{margin-bottom:0}
+ .qs{gap:8px 26px}
+ .q p{line-height:1.28;margin-bottom:4px}
+ .q h3{margin-bottom:2px}
+ .q textarea{min-height:34px;height:34px;padding-block:4px}
+ #toast{min-height:0}
+}
+@media (min-width:861px) and (max-height:700px){
+ /* Where a shorter window has to scroll, the controls keep their own backing. */
+ #navbtns{right:14px;bottom:12px;padding:5px 6px 5px 14px;border-radius:999px;background:var(--bg)}
 }
 @media (min-width:861px) and (max-width:1100px){
  .effect{font-size:21px}
@@ -657,6 +740,11 @@ svg.chart text,.chart-key{font-weight:500}
  .effect{font-size:21px}
  .coverage-readout{font-size:16px}
  .coverage-keys .legend{font-size:16px}
+}
+@media (max-width:360px){
+ /* The longest date takes three lines here, so the line and dots sit lower. */
+ .tl button b{height:58px}
+ .tl .base,.tl .fill{top:67px}
 }
 </style>
 </head>
@@ -675,8 +763,8 @@ svg.chart text,.chart-key{font-weight:500}
   <div>
    <div class="kicker">GPEC 443: GIS &amp; Spatial Data Analysis, final paper</div>
    <h1>Pumping the Desert</h1>
-   <p class="lede opening-question">Does mapped irrigated share decline less with distance from mapped rivers and canals in arid cells than in less arid cells? Which provinces stand out on the irrigation map and on the crop-and-tree cover map?</p>
-   <p>The 2023/24 analysis describes geographic patterns during a period of watermelon restrictions. Water sources are unobserved.</p>
+   <p class="lede opening-question">In percentage points, does mapped irrigated share fall less with distance from mapped rivers and canals in arid cells than in less arid cells? Which provinces stand out on the irrigation map and on the crop-and-tree cover map?</p>
+   <p>Irrigation in dry land far from a mapped waterway may signal groundwater use. Water sources are unobserved, so this paper describes geographic patterns in 2023/24, during a period of watermelon restrictions.</p>
    <p class="small">1 km grid, 408,615 cells. The study boundary omits most of Western Sahara.</p>
   </div>
   <figure class="photo">
@@ -798,7 +886,7 @@ svg.chart text,.chart-key{font-weight:500}
 <!-- 5 -->
 <section class="stop" data-name="The test" data-bg="#2B3A4A">
  <div class="inner">
-  <h2>Mapped irrigation differs less by distance in arid cells</h2>
+  <h2>A smaller percentage-point drop in arid cells</h2>
   <p class="small season">2023/24 post-restriction season</p>
   <div class="chartwrap">
    <div class="chart-column">
@@ -813,15 +901,19 @@ svg.chart text,.chart-key{font-weight:500}
    </div>
    <div class="readout">
     <p class="ask">How much smaller is the near-to-far decline in arid cells?</p>
-    <p class="meaning">Mapped irrigated share declines in both groups. The decline is smaller in arid cells, measured in percentage points.</p>
+    <p class="meaning" id="meaning"></p>
+    <p class="shares" id="shares"></p>
     <p class="effect"><strong id="est"></strong> percentage points <span>smaller in arid cells</span></p>
     <p class="tech">Difference in the predicted near-to-far drop (interaction term <span id="term"></span>). 95% interval: <span id="ci"></span>. <span class="p" id="pv"></span></p>
-    <p class="restricted-sample"><b>Provinces with ≥1% coverage:</b> <span id="covline"></span></p>
+    <p class="restricted-sample"><b>Provinces with at least 1% of land scored:</b> <span id="covline"></span></p>
     <p class="sr-only" id="model-status" role="status" aria-live="polite" aria-atomic="true"></p>
    </div>
   </div>
-  <p class="coverage-sensitivity">The canal-inclusive interactions are smaller and their 95% confidence intervals include zero when the analysis is restricted to provinces with at least 1% coverage. That restriction changes which provinces and cells are represented.</p>
-  <p class="small test-note">Ordinary least squares on 408,531 cells (84 coastal-edge cells lack an aridity value), standard errors clustered by province (69). Lines show predicted irrigated share. <span id="fitnote"></span> Continuous aridity × log-distance interaction: p &lt; 0.001 with rivers and canals, p = 0.0991 with rivers only.</p>
+  <div class="coverage-sensitivity">
+   <p data-water="canal">With rivers and canals, keeping only provinces with at least 1% coverage shrinks the estimates, which lose significance at 0.05.</p>
+   <p data-water="river">With rivers only, keeping only provinces with at least 1% coverage grows the estimates slightly, and only the 5 km result is significant.</p>
+  </div>
+  <p class="small test-note">Ordinary least squares on 408,531 cells (84 coastal-edge cells lack an aridity value), standard errors clustered by province (69). Lines show predicted irrigated share. <span id="fitnote"></span> Continuous aridity × log-distance interaction, same direction: p &lt; 0.001 with rivers and canals, p = 0.0991 with rivers only.</p>
   <p class="test-links"><a class="go-next" href="#provinces">Continue to province rankings &rarr;</a><a class="go-appendix" href="#full-results">Full regression tables</a></p>
  </div>
 </section>
@@ -874,7 +966,7 @@ svg.chart text,.chart-key{font-weight:500}
     <p class="case-status" id="casestatus"></p>
     <button class="mapbtn" data-map="fig6">Open the ranking map</button>
     <p class="keyline"><i></i>Province with a watermelon restriction, 2022 to 2023.</p>
-    <p class="small panel-note">The map’s panels show total area under different aridity and distance rules. The panel on the left uses the irrigation product. The panel on the right uses crop and tree cover. Totals depend on province size and eligible area.</p>
+    <p class="small panel-note">The two views differ in data source, year, aridity rule, and distance cutoff, so compare ranks only within a view. Totals also depend on province size and eligible area.</p>
    </div>
    <div class="rank-list">
     <div class="rank-meta"><span>Up to 10 provinces with positive mapped area. Bars scale to the largest in each view.</span><span>Area (km²)</span></div>
@@ -884,7 +976,7 @@ svg.chart text,.chart-key{font-weight:500}
     </div>
    </div>
   </div>
-  <p class="small season rank-season">The irrigation map covers the 2023/24 season. The land-cover proxy covers calendar year 2023. Irrigation far from mapped waterways in arid cells indicates possible groundwater dependence.</p>
+  <p class="small season rank-season">The irrigation map covers the 2023/24 season; the land-cover proxy covers calendar year 2023. Far from mapped waterways in dry cells, either measure can only suggest possible groundwater use.</p>
  </div>
 </section>
 
@@ -929,6 +1021,8 @@ svg.chart text,.chart-key{font-weight:500}
 <script>
 const MAPS={fig1:["__IMG_fig1_gmia_coverage__","GMIA-NEXT coverage"],fig2:["__IMG_fig2_irrigated_share__","Irrigated share, 1 km"],fig3:["__IMG_fig3_aridity_rivers__","Aridity classes and rivers"],fig4:["__IMG_fig4_distance_water__","Distance to rivers and canals"],fig5:["__IMG_fig5_tata_zagora__","Tata and Zagora, 10 m land cover"],fig6:["__IMG_fig6_province_ranking__","Mapped irrigation and crop/tree cover far from waterways, by province"]};
 const DATA=__DATA__;
+/* Where Zoom opens, as fractions of the image; other maps open on their center. */
+const MAP_FOCUS={fig1:[.33,.67]};
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
@@ -948,7 +1042,7 @@ secs.forEach((section,i)=>{
  button.innerHTML=`<i aria-hidden="true"></i><span>${section.dataset.name}</span>`;
  button.style.top=(i/(secs.length-1)*100)+'%';
  button.setAttribute('aria-label','Go to '+section.dataset.name);
- button.onclick=event=>go(i,event.detail===0);
+ button.onclick=()=>go(i,true);
  stops.appendChild(button);
  picker.add(new Option(section.dataset.name,i));
 });
@@ -1008,9 +1102,9 @@ picker.onchange=()=>go(Number(picker.value),true);
 document.querySelectorAll('.test-links a').forEach(link=>link.addEventListener('click',event=>{
  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.button!==0)return;
  event.preventDefault();
- go(secs.findIndex(section=>'#'+section.dataset.anchor===link.hash),event.detail===0);
+ go(secs.findIndex(section=>'#'+section.dataset.anchor===link.hash),true);
 }));
-/* Deck keys stay local on form controls and Results controls. */
+/* Closed selects and notes keep Home, End and the page keys to themselves. */
 document.addEventListener('keydown',event=>{
  if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey)return;
  const target=event.target,ends=event.key==='Home'||event.key==='End',pages=event.key==='PageUp'||event.key==='PageDown';
@@ -1034,20 +1128,27 @@ document.addEventListener('keydown',event=>{
   if(caret===0&&event.key==='Home')to=0;
   if(event.shiftKey)target.setSelectionRange(Math.min(anchor,to),Math.max(anchor,to),to<anchor?'backward':'forward');
   else target.setSelectionRange(to,to);
- }else if(target.closest('.results button,.results summary,.results a')){
-  if(ends||pages||event.key==='ArrowUp'||event.key==='ArrowDown')event.preventDefault();
+ }else if(ends&&target.closest('.results summary,.results a')){
+  event.preventDefault();
  }
 });
+/* Presentation keys: arrows and page keys turn sections even after a click leaves focus on a control. */
+const TURNS={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1};
 addEventListener('keydown',event=>{
+ // Tab lists handle Left, Right, Home and End themselves and mark those events as handled.
  if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||document.querySelector('dialog[open]'))return;
- const onNavButton=event.target===prevBtn||event.target===nextBtn;
- if(onNavButton&&event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
- if(!onNavButton&&event.target.closest('button,a,input,textarea,select,summary,[contenteditable],[role="tablist"],[role="slider"],#result-panel,#stepbody,#tlcard'))return;
- const destinations={ArrowDown:cur+1,PageDown:cur+1,' ':cur+1,ArrowRight:cur+1,
-  ArrowUp:cur-1,PageUp:cur-1,ArrowLeft:cur-1,Home:0,End:secs.length-1};
- if(!Object.hasOwn(destinations,event.key))return;
+ const {target,key}=event;
+ // Form fields and sliders keep their keys.
+ if(target.closest('input,textarea,select,[contenteditable],[role="slider"]'))return;
+ // A region that scrolls keeps its arrows. The page keys still turn sections.
+ if(target.matches('.result-scroll[tabindex="0"],.eq[tabindex="0"]')&&key!=='PageUp'&&key!=='PageDown')return;
+ let to;
+ if(Object.hasOwn(TURNS,key))to=cur+TURNS[key];
+ // On buttons, links, summaries and panels, Space and Enter stay native.
+ else if(!target.closest('button,a,summary,[role="tabpanel"]'))to={' ':cur+1,Home:0,End:secs.length-1}[key];
+ if(to===undefined||to<0||to>=secs.length)return;
  event.preventDefault();
- go(destinations[event.key],true);
+ go(to,true);
 });
 
 function configureTabs(group,panel,select){
@@ -1125,7 +1226,43 @@ function configureTabs(group,panel,select){
   else region.removeAttribute('tabindex');
  }));
  panel.querySelectorAll('.result-scroll').forEach(region=>{overflow.observe(region);overflow.observe(region.firstElementChild)});
+ // Narrow screens show a whole number of equal columns beside the row labels, so a resting scroll never cuts a value.
+ const narrow=matchMedia('(max-width: 860px)');
+ function fitColumns(region){
+  const table=region.firstElementChild;
+  region.classList.remove('snap');
+  table.style.width='';
+  if(!narrow.matches||!region.clientWidth||table.offsetWidth<=region.clientWidth+1)return;
+  const row=table.querySelector('tr[data-anim]'),label=row.cells[0].offsetWidth;
+  const count=[...row.cells].slice(1).filter(cell=>cell.offsetWidth).length;
+  const range=document.createRange();
+  const need=Math.max(...[...table.querySelectorAll('tbody td')].map(cell=>{
+   range.selectNodeContents(cell);
+   return range.getBoundingClientRect().width;
+  }))+9;
+  const room=region.clientWidth-label,shown=Math.max(1,Math.min(count,Math.floor(room/need))),width=room/shown;
+  region.classList.add('snap');
+  region.style.setProperty('--col',width+'px');
+  region.style.scrollPaddingInlineStart=label+'px';
+  region.style.setProperty('--label',label+'px');
+  table.style.width=(label+count*width)+'px';
+ }
+ const regions=[...panel.querySelectorAll('.result-scroll')];
+ const widths=new WeakMap();
+ const columns=new ResizeObserver(entries=>entries.forEach(({target,contentRect})=>{
+  const key=contentRect.width+'/'+narrow.matches+'/'+matchMedia('(max-width: 600px)').matches;
+  if(widths.get(target)===key)return;
+  widths.set(target,key);
+  fitColumns(target);
+ }));
+ regions.forEach(region=>columns.observe(region));
+ document.fonts.ready.then(()=>regions.forEach(fitColumns));
  const downloads=document.getElementById('result-downloads');
+ // The menu hangs from the button's right edge unless the button has wrapped below the title.
+ const title=downloads.previousElementSibling;
+ const placeMenu=()=>downloads.classList.toggle('wrapped',downloads.offsetTop>=title.offsetTop+title.offsetHeight-1);
+ new ResizeObserver(placeMenu).observe(downloads.parentElement);
+ downloads.addEventListener('toggle',placeMenu);
  downloads.addEventListener('keydown',event=>{
   if(event.key!=='Escape'||!downloads.open)return;
   event.preventDefault();
@@ -1205,16 +1342,16 @@ const ST=[
   "<b>Waterways:</b> Esri ArcAtlas rivers (course copy, 2012 file dates, release year not stated; lakes removed) and OpenStreetMap canals (December 2026 extract, which may include canals built after 2023/24).",
   `${op('Reproject Layer','native:reprojectlayer')}: boundaries and waterways to a Lambert azimuthal equal-area projection centered at 31.5°N, 7°W. Irrigation and climate rasters keep their native grids.`]},
  {t:"Grid construction and raster summaries",tool:"QGIS Processing and Python",m:"fig2",
-  b:[`${op('Create Grid','native:creategrid')} and ${op('Extract by Location','native:extractbylocation')}: 1 km squares against the densified boundary, kept with at least one 30 m land pixel center inside (408,615 cells).`,
-  `${op('Reclassify by Table','native:reclassifybytable')} and ${op('Zonal Histogram','native:zonalhistogram')}: pixels counted by center; every center inside the boundary counts as land. We divide the count of pixels with at least 50% irrigation probability by all land pixels. Unscored pixels add no mapped irrigation.`,
-  `${op('Join Attributes by Location','native:joinattributesbylocation')}: province by cell center; centers outside every polygon take the ${op('nearest','native:joinbynearest')}.`,
-  "<b>10 m outcome, in Python:</b> crop and tree pixels (about 2.8 billion) counted per cell below aridity index 0.20. A QGIS spot check covered Tata and Zagora."]},
+  b:[`${op('Create Grid','native:creategrid')} drew 1 km squares. ${op('Extract by Location','native:extractbylocation')} kept squares with at least one 30 m land pixel center inside the densified boundary (408,615 cells).`,
+  `${op('Reclassify by Table','native:reclassifybytable')} flagged pixels with at least 50% irrigation probability. ${op('Zonal Histogram','native:zonalhistogram')} counted pixels by center. Irrigated share is flagged pixels divided by all land pixels; unscored pixels add none.`,
+  `${op('Join Attributes by Location','native:joinattributesbylocation')} gave each cell the province containing its center. ${op('Join Attributes by Nearest','native:joinbynearest')} assigned the remaining centers.`,
+  "<b>10 m outcome:</b> Python counted crop and tree pixels (about 2.8 billion) in each cell below aridity index 0.20. A QGIS spot check covered Tata and Zagora."]},
  {t:"Aridity and distance variables",tool:"QGIS Processing",m:"fig4",extra:"fig3",
-  b:[`${op('Raster Calculator','native:rastercalc')} and ${op('Cell Statistics','native:cellstatistics')}: aridity index, precipitation ÷ potential evapotranspiration, 2000 to 2024.`,
-  `${op('Sample Raster Values','native:rastersampling')}: native climate pixel at each cell center. 84 coastal-edge cells have no value and drop out of the regression.`,
-  "<b>Classes:</b> hyper-arid below 0.05, arid 0.05 to below 0.20. The regression’s arid indicator is index below 0.20.",
-  `${op('Shortest Line','native:shortestline')}: straight-line distance from cell center to the nearest river or canal in the projected grid.`,
-  `${op('Buffer','native:buffer')}: 5 and 10 km outlines for maps; models use exact distances. Adding canals shrinks the far area in canal-fed schemes such as Doukkala.`]},
+  b:[`${op('Raster Calculator','native:rastercalc')} and ${op('Cell Statistics','native:cellstatistics')} computed the 2000 to 2024 aridity index (precipitation ÷ potential evapotranspiration) to measure climatic dryness.`,
+  `${op('Sample Raster Values','native:rastersampling')} read the native climate pixel at each cell center. 84 coastal-edge cells have no value and drop out of the regression.`,
+  "<b>Classes:</b> cells below 0.05 are hyper-arid, and cells from 0.05 to below 0.20 are arid. The regression’s arid indicator covers both.",
+  `${op('Shortest Line','native:shortestline')} measured straight-line distance from each cell center to the nearest river or canal, as a measure of access to mapped surface water.`,
+  `${op('Buffer','native:buffer')} drew 5 and 10 km outlines for maps; models use exact distances. Adding canals shrinks the far area in canal-fed schemes such as Doukkala.`]},
  {t:"Regression and sensitivity analyses",tool:"R: lm, sandwich::vcovCL, stargazer",m:null,
   b:["Model 1 includes the aridity and distance indicators. Model 2 adds their interaction. The reference group is less arid cells within the chosen distance cutoff. We cluster standard errors by province to allow residuals to be correlated within provinces.",
   "Correlation across province borders, including within irrigation schemes that span provinces, remains unaddressed.",
@@ -1242,7 +1379,7 @@ function showStep(i,direction=Math.sign(i-methodIndex)){
  else methodPanel.tabIndex=0;
  const text=`<div class="swap"><div class="tool">${d.tool}</div>`+(d.m?`<ul class="ops">${d.b.map(item=>`<li>${item}</li>`).join('')}</ul>`:d.b.map(item=>`<p>${item}</p>`).join(''))+'</div>';
  const figure=d.m?`<div class="swap"><button class="figure-button" data-map="${d.m}" aria-label="Enlarge map: ${MAPS[d.m][1]}"><span class="mapbtn">Enlarge map</span><img class="thumb" src="${MAPS[d.m][0]}" alt=""></button>${d.extra?`<button class="mapbtn" data-map="${d.extra}">Enlarge the aridity map</button>`:''}</div>`
-  :`<div class="swap eqbox"><div class="eq" id="eqMain" role="group" aria-label="Regression equation"></div><div class="eqterms"><div><span class="eqk" data-tex="\\beta_1"></span><span>coefficient on arid: aridity index below 0.20</span></div><div><span class="eqk" data-tex="\\beta_2"></span><span>coefficient on far: beyond 5 (or 10) km from a river or canal</span></div><div class="hl"><span class="eqk" data-tex="\\beta_3"></span><span>coefficient on arid × far, the interaction tested</span></div></div><div class="eq eq-h" id="eqH" role="group" aria-label="Hypotheses"></div><div class="small">Two-tailed, α = 0.05. Standard errors clustered by province (G = 69).</div></div>`;
+  :`<div class="swap eqbox"><div class="eq" id="eqMain" role="group" aria-label="Regression equation"></div><div class="eqterms"><div><span class="eqk" data-tex="\\text{irr}_i"></span><span>mapped irrigated share of land in cell <i>i</i>, in percentage points</span></div><div><span class="eqk" data-tex="\\beta_1"></span><span>coefficient on arid: aridity index below 0.20</span></div><div><span class="eqk" data-tex="\\beta_2"></span><span>coefficient on far: beyond 5 (or 10) km from a river or canal</span></div><div class="hl"><span class="eqk" data-tex="\\beta_3"></span><span>coefficient on arid × far, the interaction tested</span></div></div><div class="eq eq-h" id="eqH" role="group" aria-label="Hypotheses"></div><div class="small">Two-tailed, α = 0.05. Standard errors clustered by province (G = 69).</div></div>`;
  methodPanel.innerHTML=text+figure;if(!d.m)typeset()}
 function typeset(){const go=()=>{const K=window.katex;const r=(id,tex)=>{const el=document.getElementById(id);if(!el)return;equationObserver.unobserve(el);
  if(K)K.render(tex,el,{displayMode:true,throwOnError:false});
@@ -1380,6 +1517,13 @@ function drawChart(animate=false){
  const pv=document.getElementById('pv');
  pv.textContent='Two-tailed p = '+t.p.toFixed(4)+(t.p<.05?', significant.':', not significant at 0.05.');
  pv.className='p '+(t.p<.05?'sig':'nsig');
+ // Proportional falls come from the same fitted values the chart plots.
+ const lost=([near,far])=>(near-far)/near;
+ const meaning=document.getElementById('meaning'),shares=document.getElementById('shares');
+ meaning.textContent='Both groups decline. Arid cells drop by fewer percentage points '+
+  (lost(t.a)>lost(t.n)?'but lose a larger':'and lose a smaller')+' fraction of their near-water share (not separately tested).';
+ shares.textContent=`Near water, arid cells start at ${t.a[0].toFixed(2)}% and less arid cells at ${t.n[0].toFixed(2)}%. Proportional falls: ${Math.round(100*lost(t.a))}% and ${Math.round(100*lost(t.n))}%.`;
+ document.querySelectorAll('[data-water]').forEach(line=>line.classList.toggle('off',line.dataset.water!==wsel));
  const covline=`${restricted.est} points smaller, 95% interval ${restricted.ci}, p = ${restricted.p}.`;
  document.getElementById('covline').textContent=covline;
  document.getElementById('fitnote').textContent=wsel==='canal'?'With canals, the 5 km cutoff fits better in sample (higher R², lower AIC and BIC).':'With rivers only, the 10 km cutoff fits better in sample.';
@@ -1387,7 +1531,7 @@ function drawChart(animate=false){
   const water=document.querySelector('[aria-label="Water layer"] [aria-pressed="true"]').textContent;
   const cutoff=document.querySelector('[aria-label="Cutoff"] [aria-pressed="true"]').textContent;
   document.getElementById('model-status').textContent=
-   `${water}, ${cutoff}. ${t.est.toFixed(2)} percentage points smaller in arid cells. 95% interval: ${t.ci}. ${pv.textContent} Provinces with at least 1% coverage: ${covline}`;
+   `${water}, ${cutoff}. ${t.est.toFixed(2)} percentage points smaller in arid cells. 95% interval: ${t.ci}. ${pv.textContent} ${meaning.textContent} ${shares.textContent} Provinces with at least 1% of land scored: ${covline} ${document.querySelector(`[data-water="${wsel}"]`).textContent}`;
   modelTransition?.cancel();
   if(!motionPreference.matches)modelTransition=document.querySelector('.chart-panel').animate(
    [{transform:'translateY(4px)'},{transform:'none'}],{duration:180,easing:'ease-out'});
@@ -1440,17 +1584,18 @@ pill(document.querySelector('[aria-label="Ranking"]'),'r',key=>rank(key,true));r
 
 /* ---------- questions ---------- */
 const QS=[
- ["Two outcome sources","GMIA-NEXT is the national outcome. The case proxy for possible irrigation uses 10 m crop and tree cover in hyper-arid cells (Pearson r = 0.62 across 338 overlapping cells). How should I frame it?"],
- ["Tata and Zagora case comparisons","Tata and Zagora have higher mean crop and tree cover than peers under the hyper-arid rule and lower mean cover under the broader arid rule. Can I present these as descriptive case comparisons?"],
+ ["Two outcome sources","GMIA-NEXT is the national outcome. The case proxy for possible irrigation uses 10 m crop and tree cover in hyper-arid cells (Pearson r = 0.62 across 338 overlapping cells). How should I describe the role of this proxy next to the national outcome?"],
+ ["Can I present Tata and Zagora descriptively?","I use crop and tree cover as a proxy there (r = 0.62 across 338 overlapping cells). Their means are above peers under the hyper-arid rule and below under the broader arid rule."],
  ["Grid resolution","Each 1 km cell samples aridity from a climate grid with roughly 4 km pixels. Keep 1 km, or aggregate to 5 km?"],
  ["Spatial autocorrelation","Province-clustered standard errors only; Moran's I on residuals was left out to limit scope. Fine as a stated limitation?"],
  ["Cutoff choice","5 km fits better with canals, 10 km with rivers only. Lead with 5 km and report 10 km as a robustness check?"],
  ["Python steps","The grid was rebuilt with QGIS Processing and the regressions with R. Both closely match the Python analysis. I retained the Python workflow for roughly 2.8 billion 10 m land-cover pixels and used Python for some processing and table assembly. Is that acceptable if documented?"],
- ["10-page figure and table budget","I have eight figures and three tables for 10 pages. I propose keeping the coverage and land-cover map, one distance-variable map, the interaction chart, and a compact main regression table. Does an appendix count toward the limit?"],
+ ["Do these exhibits fit 10 pages?","I have eight figures and three tables. I propose the coverage and land-cover map, one distance map, the province ranking map, the interaction chart, and a compact regression table. The guidelines allow an appendix. Does it count toward the 10 pages?"],
  ["GRACE","Gravity Recovery and Climate Experiment data are out because of their ~300 km resolution. Is one future-work paragraph enough?"],
  ["Framing","The national analysis describes geographic associations in the 2023/24 season after Tata and Zagora’s 2022 measures. The tests are two-tailed. Does the framing make the descriptive design clear?"],
- ["How should I report sensitivity to incomplete irrigation coverage?","The canal-inclusive interactions shrink when provinces with less than 1% coverage are excluded. The direction of bias in actual irrigated share is unknown."]];
-const agenda=[9,1,0,6];
+ ["How should I report coverage sensitivity?","With rivers and canals, the interaction shrinks and is not significant at 0.05 when I keep only provinces with at least 1% coverage. I do not know which way the missing estimates bias the result."],
+ ["Which scale should lead the result?","With rivers and canals, arid cells drop by fewer percentage points but lose a larger fraction of their near-water share. Should I add a log or fractional model, or keep percentage points and state this limit?"]];
+const agenda=[10,9,1,6];
 /* Numbers follow display order; each note keeps its saved key. */
 const order=[...agenda,...QS.map((_,i)=>i).filter(i=>!agenda.includes(i))];
 function question(i){
@@ -1524,14 +1669,16 @@ const dialogObserver=new ResizeObserver(syncDialogScroll);
 dialogObserver.observe(lbBody);
 dialogObserver.observe(document.getElementById('lbkey'));
 const fitButton=document.getElementById('lbfit'),zoomButton=document.getElementById('lbzoom');
+let lbMap;
 function zoomMap(zoomed){
  lbFrame.classList.toggle('zoomed',zoomed);
  fitButton.setAttribute('aria-pressed',!zoomed);
  zoomButton.setAttribute('aria-pressed',zoomed);
  if(zoomed)lbFrame.tabIndex=0;
  else lbFrame.removeAttribute('tabindex');
- lbFrame.scrollLeft=zoomed?(lbFrame.scrollWidth-lbFrame.clientWidth)/2:0;
- lbFrame.scrollTop=zoomed?(lbFrame.scrollHeight-lbFrame.clientHeight)/2:0;
+ const [fx,fy]=MAP_FOCUS[lbMap]||[.5,.5];
+ lbFrame.scrollLeft=zoomed?lbImage.offsetWidth*fx-lbFrame.clientWidth/2:0;
+ lbFrame.scrollTop=zoomed?lbImage.offsetHeight*fy-lbFrame.clientHeight/2:0;
 }
 fitButton.onclick=()=>zoomMap(false);
 zoomButton.onclick=()=>zoomMap(true);
@@ -1565,6 +1712,7 @@ document.addEventListener('click',event=>{
  if(!button)return;
  opener=button;
  const map=button.dataset.map;
+ lbMap=map;
  const [src,caption]=MAPS[map];
  lbImage.src=src;
  lbImage.alt=caption;
@@ -1625,7 +1773,10 @@ secs.forEach(section=>entryObserver.observe(section));
 deck.addEventListener('focusin',event=>{
  const section=event.target.closest('.stop');
  if(!section)return;
- section.classList.add('in','focus-revealed');
+ // A heading focused after a mouse click keeps the section's entry motion.
+ const quietArrival=event.target.matches('h1,h2')&&!event.target.matches(':focus-visible');
+ section.classList.add('in');
+ if(!quietArrival)section.classList.add('focus-revealed');
  entryObserver.unobserve(section);
  if(event.target.matches(':focus-visible'))syncDeck();
 });

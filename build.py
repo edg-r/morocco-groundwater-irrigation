@@ -39,7 +39,8 @@ def number(value, spec='.2f'):
 
 def p_value(value):
     p = float(value)
-    return f'{p:.2e}' if 0 < p < 0.0001 else f'{p:.4f}'
+    # Very small values would need scientific notation; the CSV downloads keep full precision.
+    return '&lt; 0.001' if p < 0.0001 else f'{p:.4f}'
 
 
 WATERWAYS = {
@@ -52,13 +53,16 @@ SAMPLE_CAPTIONS = {
 }
 
 
-def head(label):
-    return f'<th scope="row" class="rowhead"><span class="rh">{escape(label)}</span></th>'
+def head(label, phone=''):
+    extra = f'<span class="phone-label"> · {escape(phone)}</span>' if phone else ''
+    return f'<th scope="row" class="rowhead"><span class="rh">{escape(label)}{extra}</span></th>'
 
 
-def row(label, cells, order, css=''):
-    values = ''.join(f'<td>{value}</td>' for value in cells)
-    return f'<tr class="{css}" data-anim style="--i:{min(order, 8)}">{head(label)}{values}</tr>'
+def row(label, cells, order, css='', phone=''):
+    """With a phone suffix, phones fold the first value column into the row label."""
+    values = ''.join(f'<td class="phone-drop">{value}</td>' if phone and i == 0 else f'<td>{value}</td>'
+                     for i, value in enumerate(cells))
+    return f'<tr class="{css}" data-anim style="--i:{min(order, 8)}">{head(label, phone)}{values}</tr>'
 
 
 def column_headings(first, labels):
@@ -118,8 +122,8 @@ def national_table(key, sample, distance, fits, terms, unmodelled):
     assert cutoffs == ['5', '5', '10', '10'] and [fit['model'] for fit in fits] == ['M1', 'M2'] * 2
     headings = (
         '<tr><th scope="col" rowspan="2" class="rowhead"><span class="rh">Term</span></th>'
-        '<th scope="colgroup" colspan="2" class="colgroup">5 km cutoff</th>'
-        '<th scope="colgroup" colspan="2" class="colgroup">10 km cutoff</th></tr><tr>'
+        '<th scope="colgroup" colspan="2" class="colgroup"><span>5 km cutoff</span></th>'
+        '<th scope="colgroup" colspan="2" class="colgroup"><span>10 km cutoff</span></th></tr><tr>'
         + ''.join(f'<th scope="col">{slot("M1 additive" if fit["model"] == "M1" else "M2 interaction")}</th>'
                   for fit in fits) + '</tr>'
     )
@@ -163,9 +167,9 @@ def interaction_table(key, sample, tests):
     return table(key, caption, headings, bodies) + note(
         'Rivers and canals: distance to the nearest mapped river or canal. Rivers only: to the nearest mapped '
         'river. A positive cutoff estimate means a smaller near-to-far decline in arid cells (index below 0.20) '
-        'than in less arid cells. A negative continuous estimate means the slope on log distance becomes more '
-        'negative as the aridity index rises (wetter cells); its units differ from the cutoff rows. '
-        'The main row is shown first on The test. Standard errors clustered by province; two-tailed.'
+        'than in less arid cells. A negative continuous estimate means the log-distance slope is lower in '
+        'wetter cells. Its units differ from the cutoff rows. The main row is the default view on The test. '
+        'Standard errors clustered by province; two-tailed.'
     )
 
 
@@ -177,7 +181,8 @@ def cutoff_table(key, sample, comparisons):
         cells = [f'{fit["cutoff_km"]} km'] + [
             number(fit[stat], spec) for stat, _, spec in FIT_STATS if stat in ('r2', 'aic', 'bic')
         ] + ['Yes' if lowest else '–']
-        rows.append(row(label, cells, len(rows), 'result-preferred' if lowest else ''))
+        rows.append(row(label, cells, len(rows), 'result-preferred' if lowest else '',
+                        phone=f'{fit["cutoff_km"]} km'))
     best = {
         distance: sorted({fit['cutoff_km'] for fit in comparisons
                           if fit['distance'] == distance and fit['preferred_by_aic'] == '1'})
@@ -188,6 +193,7 @@ def cutoff_table(key, sample, comparisons):
         for distance, cutoffs in best.items() if len(cutoffs) == 1
     )
     headings = column_headings('Specification', ['Cutoff', 'R²', 'AIC', 'BIC']).replace(
+        '<th scope="col">Cutoff</th>', '<th scope="col" class="phone-drop">Cutoff</th>').replace(
         '</tr>', '<th scope="col" class="wrap">Lowest AIC within waterway and model pair</th></tr>')
     caption = f'Fit at 5 and 10 km: models of mapped irrigated share of land, 2023/24. {SAMPLE_CAPTIONS[sample]}.'
     return table(key, caption, headings, f'<tbody>{"".join(rows)}</tbody>') + note(
@@ -231,7 +237,8 @@ def land_cover_table(means, terms, fits, all_means):
                  'Province-clustered tests have limited inferential value here.') + note(
         'Peers: other provinces’ hyper-arid cells beyond the same cutoff. Means weight each cell equally. '
         'Differences use unrounded means. pp: percentage points. Under the broader arid rule (index below 0.20), '
-        'each case mean is lower than its peer mean (Case means CSV). Treat the p-values as descriptive.'
+        'each case mean is lower than its peer mean (Case means CSV). Do not read these p-values as strong '
+        'evidence for or against a difference.'
     )
 
 
@@ -283,10 +290,14 @@ def coverage_sensitivity():
             'p': p_value(test['p_cluster']),
         }
     assert len(result) == 4
-    # The page states that both canal-inclusive restricted intervals include zero.
-    for test in read('interaction_tests'):
-        if test['sample'] == 'coverage_ge_1pct' and test['distance'] == 'river_or_canal' and test['term'] == 'arid_x_far':
-            assert float(test['ci95_low']) < 0 < float(test['ci95_high'])
+    # The sentences under the main chart state these directions and significance calls.
+    interactions = {(t['sample'], t['distance'], t['cutoff_km']): (float(t['estimate']), float(t['p_cluster']))
+                    for t in read('interaction_tests') if t['term'] == 'arid_x_far'}
+    for cutoff in ('5', '10'):
+        full, kept = (interactions[(sample, 'river_or_canal', cutoff)] for sample in SAMPLES)
+        assert kept[0] < full[0] and full[1] < 0.05 <= kept[1]
+        full, kept = (interactions[(sample, 'river', cutoff)] for sample in SAMPLES)
+        assert kept[0] > full[0] and (kept[1] < 0.05) == (cutoff == '5')
     return json.dumps(result, ensure_ascii=False)
 
 
