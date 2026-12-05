@@ -14,16 +14,17 @@
   --bg:var(--limestone); --fg:var(--ink); --fg-soft:var(--ink-soft); --line:rgba(34,38,31,.18);
   --serif:"Spectral", Georgia, "Times New Roman", serif;
   --cond:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
-  --ease:cubic-bezier(.22,.7,.2,1);
+  --ease:cubic-bezier(.22,.7,.2,1); --control-border:#55594F;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--fg);font:18px/1.6 var(--serif);transition:background-color .9s var(--ease),color .9s var(--ease);-webkit-font-smoothing:antialiased}
-body.deep{--fg:#E9ECE6;--fg-soft:#AEB6C4;--line:rgba(233,236,230,.2)}
+body.deep{--fg:#E9ECE6;--fg-soft:#AEB6C4;--line:rgba(233,236,230,.2);--control-border:#AEB6C4}
 a{color:inherit}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--irr);outline-offset:3px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- scroller ---------- */
 #deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
@@ -47,16 +48,11 @@ p{margin:0 0 14px;max-width:66ch}
 #stops button span{opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s;white-space:nowrap}
 #stops button:hover span,#stops button:focus-visible span,#stops button.on span{opacity:1;transform:none}
 #stops button.on{color:var(--fg)}
-#stops button.on i{background:var(--irr);border-color:var(--irr);transform:scale(1.25)}
+#stops button.on i{background:var(--focus);border-color:var(--focus);transform:scale(1.25)}
 #depth{position:fixed;left:18px;bottom:18px;font-family:var(--cond);font-size:13px;color:var(--fg-soft);z-index:11}
 #navbtns{position:fixed;right:20px;bottom:18px;display:flex;gap:8px;z-index:11}
-#navbtns button{border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,transparent);border-radius:999px;padding:6px 14px;cursor:pointer;font-family:var(--cond);font-size:15px}
+#navbtns button{border:1px solid var(--control-border);background:var(--bg);border-radius:999px;padding:6px 14px;cursor:pointer;font-family:var(--cond);font-size:15px}
 #navbtns button:hover{border-color:var(--fg)}
-
-/* opening: shaft draws in */
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.intro > *{animation:rise .9s var(--ease) both}
-.intro > *:nth-child(2){animation-delay:.25s}.intro > *:nth-child(3){animation-delay:.45s}.intro > *:nth-child(4){animation-delay:.65s}
 
 /* ---------- surface ---------- */
 .surface{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
@@ -66,7 +62,7 @@ p{margin:0 0 14px;max-width:66ch}
 .photo-pair{position:relative}
 .photo-pair img.alt{position:absolute;inset:0 0 auto 0;opacity:0;transition:opacity .8s var(--ease)}
 .photo-pair.flip img.alt{opacity:1}
-.pill{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:999px;padding:3px;margin:10px 0 0}
+.pill{position:relative;display:inline-flex;gap:0;border:1px solid var(--control-border);border-radius:999px;padding:3px;margin:10px 0 0}
 .pill button{border:0;background:none;border-radius:999px;padding:5px 14px;cursor:pointer;font-family:var(--cond);font-size:15px;color:var(--fg-soft)}
 .pill button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .kicker{font-family:var(--cond);font-size:17px;color:var(--fg-soft);margin-bottom:16px}
@@ -74,10 +70,10 @@ p{margin:0 0 14px;max-width:66ch}
 /* ---------- timeline ---------- */
 .tl{position:relative;margin:28px 0 22px;height:64px}
 .tl .base{position:absolute;left:0;right:0;top:31px;height:2px;background:var(--line)}
-.tl .fill{position:absolute;left:0;top:31px;height:2px;background:var(--palm);transition:width .7s var(--ease)}
+.tl .fill{position:absolute;left:0;top:31px;height:2px;background:var(--palm);transition:width 180ms var(--ease)}
 .tl button{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--fg-soft)}
 .tl button b{font-family:var(--cond);font-weight:500;font-size:16px}
-.tl button i{width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--palm);transition:transform .35s var(--ease),background .35s}
+.tl button i{width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--palm);transition:transform 180ms var(--ease),background 180ms}
 .tl button[aria-selected="true"]{color:var(--fg)}
 .tl button[aria-selected="true"] i{background:var(--palm);transform:scale(1.35)}
 .tl button.policy i{border-color:var(--flag)}
@@ -88,36 +84,36 @@ p{margin:0 0 14px;max-width:66ch}
 .card h3{margin:0 0 6px;font-size:23px;font-weight:500}
 .card p{margin-bottom:6px}
 .card .src{font-size:14px;color:var(--fg-soft)}
-.swap{animation:rise .45s var(--ease) both}
 
 /* ---------- data / nesting ---------- */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
 .nest{width:100%;max-width:440px;aspect-ratio:1;display:block}
 .nest rect{transition:opacity .5s var(--ease),stroke-width .4s}
 .layers{display:flex;flex-direction:column;gap:4px;margin-top:6px}
-.layers button{display:grid;grid-template-columns:70px 1fr;gap:14px;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:10px 12px;cursor:pointer;transition:border-color .3s,background .3s}
-.layers button[aria-pressed="true"]{border-left-color:var(--irr);background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.layers button{display:grid;grid-template-columns:70px 1fr;gap:14px;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:10px 12px;cursor:pointer;transition:background .18s}
+.layers button[aria-pressed="true"]{border-left-color:var(--focus);background:color-mix(in srgb,var(--fg) 5%,transparent)}
 
 /* ---------- steps ---------- */
 .steps{display:flex;gap:6px;margin:22px 0 18px;flex-wrap:wrap}
-.steps button{flex:1 1 120px;text-align:left;background:none;border:0;border-top:3px solid var(--line);padding:10px 4px 4px;cursor:pointer;color:var(--fg-soft);transition:border-color .35s,color .35s}
+.steps button{flex:1 1 120px;text-align:left;background:none;border:0;border-top:1px solid var(--control-border);padding:12px 4px 4px;cursor:pointer;color:var(--fg-soft)}
 .steps button .num{display:block;font-size:14px}
-.steps button[aria-selected="true"]{border-top-color:var(--palm);color:var(--fg)}
-.stepbody{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;min-height:300px}
+.steps button[aria-selected="true"]{color:var(--fg);font-weight:600}
+.stepbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;align-items:start;min-height:300px}
 .tool{font-family:var(--cond);font-size:16px;color:var(--palm);margin-bottom:8px;overflow-wrap:anywhere}
 .thumb{width:100%;border-radius:3px;cursor:zoom-in;display:block;border:1px solid var(--line)}
 
 /* ---------- compare slider ---------- */
-.compare{position:relative;width:100%;max-width:820px;aspect-ratio:1440/1181;margin:8px 0 10px;user-select:none;touch-action:none;border-radius:3px;overflow:hidden;background:var(--paper)}
+.compare{position:relative;width:100%;max-width:820px;aspect-ratio:1440/1181;margin:8px 0 10px;user-select:none;touch-action:pan-y}
+.compare-raster{position:absolute;inset:0;border-radius:3px;overflow:hidden;background:var(--paper)}
 .compare img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .compare .top{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
-.compare .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:var(--aquifer);transform:translateX(-1px)}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:var(--aquifer);box-shadow:1px 0 var(--paper),-1px 0 var(--paper);transform:translateX(-1px)}
 .compare .knob{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--paper);border:2px solid var(--aquifer);cursor:ew-resize;display:grid;place-items:center;font-family:var(--cond);font-size:14px;color:var(--aquifer)}
-.compare .tag{position:absolute;top:12px;font-family:var(--cond);font-size:15px;background:rgba(247,247,243,.92);color:var(--ink);padding:3px 9px;border-radius:3px}
+.compare .tag{position:absolute;top:12px;font-family:var(--cond);font-size:15px;background:var(--paper);color:var(--ink);padding:3px 9px;border-radius:3px}
 .compare .tag.l{left:12px}.compare .tag.r{right:12px}
-.compare .pl{position:absolute;font-family:var(--cond);font-size:18px;color:var(--aquifer);transform:translate(-50%,-50%);text-shadow:0 0 4px #fff,0 0 4px #fff}
+.compare .pl{position:absolute;font-family:var(--cond);font-size:18px;color:var(--aquifer);transform:translate(-50%,-50%);background:var(--paper);padding-inline:.25em;border-radius:2px;pointer-events:none}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--fg-soft)}
-.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px;border-radius:2px}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px;border:1px solid var(--ink-soft);border-radius:2px}
 .stat-row{display:flex;gap:36px;margin:16px 0 4px;flex-wrap:wrap}
 .stat-row div{min-width:150px}
 .stat-row .num{font-size:40px;line-height:1}
@@ -141,7 +137,7 @@ svg.chart circle.A{fill:var(--dust)}svg.chart circle.B{fill:var(--irr)}
 .rank li{display:grid;grid-template-columns:30px 220px 1fr 70px;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
 .rank li .r{font-family:var(--cond);color:var(--fg-soft)}
 .rank li .barw{display:block}
-.rank li .bar{display:block;height:12px;border-radius:2px;background:var(--fg-soft);opacity:.55}
+.rank li .bar{display:block;height:12px;border-radius:2px;background:var(--fg-soft)}
 .rank li.acted .bar{background:var(--flag);opacity:1}
 .rank li.acted .pn{color:var(--flag)}
 .rank li .v{font-family:var(--cond);text-align:right}
@@ -154,10 +150,10 @@ svg.chart circle.A{fill:var(--dust)}svg.chart circle.B{fill:var(--irr)}
 .q{break-inside:avoid;margin:0 0 18px}
 .q h3{font-size:18px;font-weight:700;margin:0 0 4px}
 .q p{font-size:16px;margin:0 0 6px}
-.q textarea{width:100%;min-height:38px;resize:vertical;font:15px/1.4 var(--serif);color:var(--fg);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:3px;padding:6px 8px}
+.q textarea{width:100%;min-height:38px;resize:vertical;font:15px/1.4 var(--serif);color:var(--fg);background:rgba(255,255,255,.06);border:1px solid var(--control-border);border-radius:3px;padding:6px 8px}
 .q textarea::placeholder{color:var(--fg-soft)}
 .actions{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
-.actions button{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 16px;cursor:pointer;font-family:var(--cond);font-size:16px}
+.actions button{border:1px solid var(--control-border);background:none;border-radius:999px;padding:6px 16px;cursor:pointer;font-family:var(--cond);font-size:16px}
 .actions button:hover{border-color:var(--fg)}
 #toast{font-family:var(--cond);font-size:15px;color:var(--irr);min-height:22px}
 
@@ -166,13 +162,14 @@ dialog{border:0;padding:0;width:min(1180px,calc(100vw - 24px));max-width:none;ma
 dialog::backdrop{background:rgba(20,26,40,.72)}
 dialog[open]{display:flex;flex-direction:column}
 dialog form{display:flex;align-items:center;gap:8px 16px;padding:8px 12px;font:17px/1.15 var(--cond);border-bottom:1px solid #d8dbd2}
-dialog button{min-height:44px;border:1px solid #b8bdb2;background:transparent;border-radius:999px;padding:4px 12px;cursor:pointer;font-family:inherit}
+dialog button{min-height:44px;border:1px solid var(--control-border);background:transparent;border-radius:999px;padding:4px 12px;cursor:pointer;font-family:inherit}
 #lbcap{flex:1;font-size:21px;font-weight:600}
-.zoom-modes{display:flex;gap:3px;padding:3px;border:1px solid #b8bdb2;border-radius:999px}
+.zoom-modes{display:flex;gap:3px;padding:3px;border:1px solid var(--control-border);border-radius:999px}
 .zoom-modes button{border-color:transparent}
 .zoom-modes button[aria-pressed="true"]{color:var(--paper);background:var(--aquifer)}
 #lbfull{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
 .map-dialog-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(215px,25%);overflow:auto}
+.map-dialog-body:focus-visible{outline-offset:-3px}
 .map-image-frame{overflow:auto;height:min(67vw,calc(100svh - 94px),750px);background:#fff}
 .map-image-frame:focus-visible{outline-offset:-3px}
 #lbimg{display:block;width:100%;height:100%;object-fit:contain}
@@ -188,14 +185,14 @@ dialog button{min-height:44px;border:1px solid #b8bdb2;background:transparent;bo
 .map-dialog-key .line{height:0;background:none;border:0;border-top:2px solid var(--swatch);border-radius:0}
 .map-dialog-key .dashed{border-top-style:dashed}
 .map-dialog-key .outline{background:transparent;border:2px solid var(--swatch)}
-.mapbtn{border:1px solid var(--line);background:none;border-radius:999px;padding:5px 14px;cursor:pointer;font-family:var(--cond);font-size:15px;margin-top:6px}
+.mapbtn{border:1px solid var(--control-border);background:none;border-radius:999px;padding:5px 14px;cursor:pointer;font-family:var(--cond);font-size:15px;margin-top:6px}
 .mapbtn:hover{border-color:var(--fg)}
 
 @media (max-width:860px){
   .stop{padding:60px 18px 70px 70px}
   #shaft{left:11px}#stops{left:6px}
   #stops button span{display:none}
-  .surface,.two,.stepbody,.chartwrap{grid-template-columns:1fr}
+  .surface,.two,.stepbody,.chartwrap{grid-template-columns:minmax(0,1fr)}
   .qs{columns:1}
   .card{grid-template-columns:1fr}
   .rank li{grid-template-columns:26px 1fr 60px}.rank li .barw{display:none}.rank li .why{grid-column:2/4}
@@ -207,14 +204,17 @@ dialog button{min-height:44px;border:1px solid #b8bdb2;background:transparent;bo
 
 /* Full results */
 .results .inner{min-width:0}
+#result-panel{display:grid;grid-template-columns:minmax(0,1fr)}
+.result-view{grid-area:1/1;min-width:0;align-self:start}
+.result-view[inert]{visibility:hidden}
 .results h2{margin-bottom:8px}
 .result-tabs{display:flex;flex-wrap:wrap;column-gap:20px;margin-bottom:10px;border-bottom:1px solid var(--line)}
 .result-tabs button{min-height:44px;padding:6px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--fg-soft);font:600 17px var(--cond);cursor:pointer}
 .result-tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--stat)}
 .result-filters{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px;font:16px var(--cond)}
 .result-filters label{display:flex;align-items:center;gap:8px}
-.result-filters label[hidden]{display:none}
-.result-filters select{min-height:44px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+.result-filters label[aria-hidden="true"]{visibility:hidden}
+.result-filters select{min-height:44px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--control-border);border-radius:4px;padding:3px 6px}
 .result-scroll{overflow-x:auto;max-width:100%}
 .result-scroll:focus-visible{outline-offset:-2px}
 .results table{border-collapse:collapse;width:100%;min-width:600px;font-size:16px;line-height:1.18;font-variant-numeric:tabular-nums}
@@ -250,13 +250,15 @@ dialog button{min-height:44px;border:1px solid #b8bdb2;background:transparent;bo
  .result-filters select{max-width:100%}
  .result-scroll-hint{display:block;margin:0 0 6px;font:15px var(--cond);color:var(--fg-soft)}
  .results th,.results td{padding-inline:8px}
- .result-downloads{gap:8px 13px}
+ .result-downloads{gap:4px 9px}
+ .result-downloads a{padding-inline:4px}
 }
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script id="katexjs" defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
-.eqbox{background:color-mix(in srgb,var(--paper) 70%,transparent);border-left:3px solid var(--palm);padding:18px 22px;border-radius:2px}
+.eqbox{background:var(--paper);color:var(--ink);border-left:3px solid var(--palm);padding:18px 22px;border-radius:2px}
+.eqbox .small{color:var(--ink-soft)}
 .eq .katex{font-size:1.32em}
 .eq .katex-display{margin:4px 0 14px;text-align:left}
 .eq .katex-display>.katex{text-align:left}
@@ -264,56 +266,55 @@ dialog button{min-height:44px;border:1px solid #b8bdb2;background:transparent;bo
 .eqterms{display:grid;gap:6px;margin:0 0 12px;font-size:15.5px}
 .eqterms>div{display:grid;grid-template-columns:44px 1fr;align-items:baseline}
 .eqterms .eqk .katex{font-size:1.15em}
-.eqterms .hl{color:#2F7A50;font-weight:500}
-@media (max-width:860px){.eq .katex{font-size:1.05em}.eq{overflow-x:auto}}
+.eqterms .hl{color:#2E6750;font-weight:500}
+#stepbody > *,#stepbody .eq{min-inline-size:0}
+.eq{max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.eq:focus-visible{outline-offset:-2px}
+/* Start the display math at the scroll origin, including when it overflows. */
+.eq .katex-display>.katex{display:inline-block;min-inline-size:100%}
+@media (max-width:860px){.eq .katex{font-size:1.05em}}
 </style>
 
 <style id="motion">
 /* ===== motion layer ===== */
 :root{--spring:cubic-bezier(.34,1.42,.5,1)}
-[data-anim]{opacity:0;transform:translateY(22px);filter:blur(3px);transition:opacity .7s var(--ease),transform .8s var(--ease),filter .7s var(--ease);transition-delay:calc(var(--i,0)*85ms)}
-.stop.in [data-anim]{opacity:1;transform:none;filter:none}
-/* The fill and text switch immediately. Only the underline travels. */
-.pill{position:relative}
-.pill .pill-indicator{position:absolute;bottom:6px;left:0;height:2px;border-radius:2px;background:var(--irr);pointer-events:none;transition:left .2s var(--ease),width .2s var(--ease)}
-/* step indicator */
+.stop:not(.results) [data-anim]{transform:translateY(10px);transition:transform 260ms var(--ease);transition-delay:calc(var(--i,0)*30ms)}
+.stop.in [data-anim],.stop [data-anim]:is(:focus,:focus-within){transform:none}
+.stop.focus-revealed [data-anim],.stop [data-anim]:is(:focus,:focus-within){transition:none}
+/* The selection fill switches instantly, with the moving underline in its own lane. */
+.pill{padding-block-end:8px}
+.pill .pill-indicator{position:absolute;bottom:3px;left:0;height:3px;border-radius:2px;background:var(--focus);pointer-events:none;transition:left 180ms var(--ease),width 180ms var(--ease)}
 #steps{position:relative}
-#steps .ind{position:absolute;top:0;height:3px;background:var(--palm);pointer-events:none;z-index:1;transition:left .5s var(--spring),width .5s var(--spring)}
-#steps .ind.cross-row{transition:none}
-.steps button{border-top-color:var(--line)!important}
-/* timeline card slides in the travel direction */
-@keyframes slideX{from{opacity:0;transform:translateX(calc(var(--dir,1)*34px))}to{opacity:1;transform:none}}
-#tlcard .swap{animation:slideX .55s var(--ease) both}
-#tlcard .swap+.swap{animation-delay:.06s}
-.tl button i{transition:transform .45s var(--spring),background .35s,box-shadow .35s}
+#steps .ind{position:absolute;top:0;height:3px;background:var(--focus);pointer-events:none;transition:left 180ms var(--ease),width 180ms var(--ease)}
+@media (max-width:860px){
+ #steps .ind{display:none}
+ #steps button[aria-selected="true"]{box-shadow:inset 0 2px var(--focus)}
+}
+@keyframes slideX{from{transform:translateX(calc(var(--dir,1)*8px))}to{transform:none}}
+#tlcard .swap,#stepbody .swap{animation:slideX 180ms var(--ease) both}
+#tlcard:focus-within .swap,#stepbody:focus-within .swap{animation:none}
 .tl button:hover i{transform:scale(1.25)}
-.tl button[aria-selected="true"] i{box-shadow:0 0 0 6px color-mix(in srgb,var(--palm) 18%,transparent)}
-/* step body */
-#stepbody .swap{animation:slideX .5s var(--ease) both}
-#stepbody .swap+.swap{animation-delay:.08s}
 .thumb{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .thumb:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 14px 34px rgba(0,0,0,.14)}
 /* rail ripple */
 @keyframes ripple{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--irr) 55%,transparent)}to{box-shadow:0 0 0 12px transparent}}
 #stops button.on i{animation:ripple 1.1s var(--ease)}
-#stops button i{transition:background .4s,transform .45s var(--spring),border-color .4s}
+#stops button i{transition:transform 180ms var(--ease)}
 #stops button:hover i{transform:scale(1.2)}
 /* buttons */
 .mapbtn,.actions button,#navbtns button{transition:transform .3s var(--spring),border-color .3s,background .3s}
 .mapbtn:hover,.actions button:hover,#navbtns button:hover{transform:translateY(-2px)}
 .mapbtn:active,.actions button:active,#navbtns button:active{transform:scale(.96)}
 /* layers list */
-.layers button{transition:border-color .35s,background .35s,transform .35s var(--spring)}
+.layers button{transition:background 180ms,transform 180ms var(--ease)}
 .layers button:hover{transform:translateX(4px)}
 .nest #nPx{transform-box:fill-box;transform-origin:center;transition:opacity .5s var(--ease),transform .6s var(--spring)}
 .nest.zoom-px #nPx{transform:scale(1.18)}
 .nest #nSel{transition:stroke-width .4s var(--spring)}
 .nest.zoom-px #nSel{stroke-width:6}
-/* photos: slow drift while visible */
-@keyframes drift{from{transform:scale(1)}to{transform:scale(1.06) translate(-1%,-1%)}}
+/* Crossfade only when the viewer switches photos. */
 .photo-pair{overflow:hidden;border-radius:3px}
-.stop.in .photo-pair img{animation:drift 14s ease-in-out infinite alternate}
-.photo-pair img.alt{transition:opacity 1s var(--ease)}
+.photo-pair img.alt{transition:opacity 220ms var(--ease)}
 /* compare */
 .compare .knob{transition:transform .3s var(--spring),box-shadow .3s}
 .compare .knob:hover,.compare.dragging .knob{transform:translate(-50%,-50%) scale(1.12);box-shadow:0 6px 18px rgba(0,0,0,.25)}
@@ -322,19 +323,21 @@ dialog button{min-height:44px;border:1px solid #b8bdb2;background:transparent;bo
 .q textarea:focus{outline:none;border-color:var(--irr);box-shadow:0 0 0 4px color-mix(in srgb,var(--irr) 22%,transparent);background:rgba(255,255,255,.1)}
 #toast{transition:opacity .4s}
 /* lightbox */
-@keyframes zoomIn{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
-dialog[open]{animation:zoomIn .45s var(--spring)}
-dialog[open]::backdrop{animation:fadeIn .4s var(--ease)}
-@keyframes fadeIn{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){[data-anim]{opacity:1!important;transform:none!important;filter:none!important}}
+dialog[open] .map-dialog-body:not(:focus-within){animation:revealMap 160ms ease-out}
+dialog[open]::backdrop{animation:fadeIn 160ms ease-out}
+@keyframes revealMap{from{opacity:.9}}
+@keyframes fadeIn{from{opacity:.65}}
+@media (prefers-reduced-motion:reduce){
+ [data-anim]{transform:none!important}
+ dialog[open]::backdrop{animation:none}
+}
 </style>
 <style>
 /* Presentation layout and shared controls */
 :root{--focus:#286248;--restriction:#EC927E;--stat:#85D4A0}
 body{transition:background-color .25s var(--ease)}
-dialog{--focus:#286248}
+dialog{--focus:#286248;--control-border:#55594F}
 body.deep{--focus:#F7F7F3}
-:focus-visible{outline-color:var(--focus)}
 #deck{scroll-behavior:auto;scroll-snap-type:y proximity}
 #stops{pointer-events:none}
 #stops button{pointer-events:auto;min-height:44px;font-size:15px}
@@ -376,7 +379,7 @@ svg.chart .lnB{stroke-dasharray:8 5}
 .data-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 42px;grid-template-areas:"summary figure" "layers figure" "detail figure";align-items:start;align-content:start;grid-template-rows:auto auto 1fr}
 .data-grid>p{grid-area:summary;margin:0}
 .layers{grid-area:layers;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.layers button{display:block;font:17px var(--cond);padding:6px 12px;border:1px solid var(--line);border-left:3px solid transparent}
+.layers button{display:block;font:17px var(--cond);padding:6px 12px;border:1px solid var(--control-border);border-left-width:3px}
 .layers button:hover{transform:none}
 .layer-figure{grid-area:figure}
 .nest{width:min(100%,360px);margin-inline:auto}
@@ -393,7 +396,6 @@ svg.chart .lnB{stroke-dasharray:8 5}
 .figure-button{display:block;text-align:left;border:0;padding:0;background:none;cursor:zoom-in}
 .figure-button .mapbtn{display:inline-flex;align-items:center;margin:0 0 8px}
 .eq .katex{font-size:clamp(.85em,1.45vw,1.14em)}
-.eq{overflow-x:auto}
 
 /* Coverage comparison */
 .coverage-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 32px;grid-template-areas:"heading heading" "map stats" "map validation" "map keys" "map more";grid-template-rows:auto auto auto auto 1fr}
@@ -401,15 +403,16 @@ svg.chart .lnB{stroke-dasharray:8 5}
 .coverage-validation{grid-area:validation}
 .coverage-map{grid-area:map}
 .coverage-keys{grid-area:keys}
+.coverage-keys .legend{color:var(--fg)}
 .coverage-more{grid-area:more;justify-self:start;align-self:start}
 .compare{--tag-inset:12px;max-width:500px;touch-action:pan-y;margin:0}
 .coverage-readout{display:flex;max-width:500px;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin:0 0 6px;color:var(--fg);font:600 17px var(--cond)}
 .coverage-readout span span{font-weight:400}
 .compare .tag{pointer-events:none}
-.compare .knob{left:clamp(27px,var(--pos),calc(100% - 27px));width:46px;height:46px;z-index:1;line-height:1}
+.compare .knob{width:46px;height:46px;z-index:1;line-height:1}
 .compare .knob span{font-size:21px;align-self:end}
 .compare .knob small{font-size:13px;align-self:start}
-.compare .knob:focus-visible{outline-offset:1px;box-shadow:0 0 0 5px var(--paper)}
+.compare .knob:focus-visible{outline-color:var(--focus);outline-offset:1px;box-shadow:0 0 0 5px var(--paper)}
 .stat-row{grid-area:stats;gap:24px;margin:0 0 14px}
 .stat-row div{min-width:0}
 .stat-row span+span{font-size:17px;color:var(--fg)}
@@ -478,7 +481,7 @@ summary{cursor:pointer;width:fit-content}
  .stop{min-height:calc(100svh - 68px - env(safe-area-inset-bottom));padding:24px 18px 28px;align-items:flex-start}
  #shaft,#stops,#depth,.shortcut-cue{display:none}
  #navbtns{inset:auto 0 0;min-height:calc(68px + env(safe-area-inset-bottom));padding:8px 18px calc(8px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;background:var(--bg);border-top:1px solid var(--line)}
- #section-picker{display:block;min-width:0;width:100%;font:17px var(--cond);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px}
+ #section-picker{display:block;min-width:0;width:100%;font:17px var(--cond);color:var(--fg);background:var(--bg);border:1px solid var(--control-border);border-radius:6px;padding:5px}
  #navbtns button,#section-picker,.pill button,.layers button,.steps button,.mapbtn,.actions button,summary,dialog button,dialog a{min-height:44px}
  summary{line-height:44px}
  .tl button b{font-size:16px}
@@ -494,7 +497,7 @@ summary{cursor:pointer;width:fit-content}
  .eqbox{padding:12px}
  .coverage-validation p{margin-bottom:9px}
  .map-key{margin-bottom:5px}
- .compare{--tag-inset:7px}
+ .compare{--tag-inset:7px;width:auto;margin-inline:10px}
  .compare .tag{font-size:14px;top:7px;padding:2px 5px}
  .compare .tag.l{left:7px}.compare .tag.r{right:7px}
  .coverage-readout{font-size:16px}
@@ -560,7 +563,7 @@ summary{cursor:pointer;width:fit-content}
     <img class="alt" src="__IMG_photo_living__" alt="A green oasis valley with palms and fields below a mud-brick village" aria-hidden="true">
    </div>
    <div class="pill" role="group" aria-label="Photo"><button aria-pressed="true" data-ph="0">Near Foum Zguid, Tata</button><button aria-pressed="false" data-ph="1">A living oasis</button></div>
-   <figcaption id="phcap">Dying palm grove near Foum Zguid, Tata Province. Road trip, summer 2024.</figcaption>
+   <figcaption id="phcap" aria-live="polite" aria-atomic="true">Dying palm grove near Foum Zguid, Tata Province. Road trip, summer 2024.</figcaption>
   </figure>
  </div>
 </section>
@@ -571,7 +574,7 @@ summary{cursor:pointer;width:fit-content}
   <h2>Irrigation policy and the watermelon boom</h2>
   <p class="lede">Morocco expanded drip subsidies in 2008 and announced a solar-pumping grant in 2013. Farmers adopted solar pumps while the grant remained inactive. Watermelon acreage grew in Zagora, and provinces began restricting planting in 2022.</p>
   <div class="tl" id="tl" role="tablist" aria-label="Timeline"><div class="base"></div><div class="fill" id="tlfill"></div></div>
-  <div id="tlcard" class="card" role="tabpanel" aria-live="polite"></div>
+  <div id="tlcard" class="card" role="tabpanel" tabindex="0" aria-live="polite"></div>
  </div>
 </section>
 
@@ -636,17 +639,20 @@ summary{cursor:pointer;width:fit-content}
     <span data-coverage="land-cover">10 m land cover 2023 <span></span></span>
    </div>
    <div class="compare" id="cmp" style="--pos:55%">
-    <img src="__IMG_se_lc__" alt="Land cover crops and trees in southeast Morocco, many patches inside Tata and Zagora">
-    <img class="top" src="__IMG_se_gmia__" alt="GMIA-NEXT irrigation for the same area, almost entirely without data in Tata and Zagora">
-    <span class="tag l" aria-hidden="true">GMIA-NEXT 2023/24</span><span class="tag r" aria-hidden="true">10 m land cover 2023</span>
-    <div class="bar" aria-hidden="true"></div>
+    <div class="compare-raster">
+     <img src="__IMG_se_lc__" alt="Land cover crops and trees in southeast Morocco, many patches inside Tata and Zagora">
+     <img class="top" src="__IMG_se_gmia__" alt="GMIA-NEXT irrigation for the same area, almost entirely without data in Tata and Zagora">
+     <span class="tag l" aria-hidden="true">GMIA-NEXT 2023/24</span><span class="tag r" aria-hidden="true">10 m land cover 2023</span>
+     <div class="bar" aria-hidden="true"></div>
+     <span class="pl" id="plT">Tata</span><span class="pl" id="plZ">Zagora</span>
+    </div>
     <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Compare the two maps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span aria-hidden="true">&#8596;</span><small aria-hidden="true">Drag</small></div>
-    <span class="pl" id="plT">Tata</span><span class="pl" id="plZ">Zagora</span>
    </div>
    <div class="actions">
     <button type="button" data-reveal="100" aria-controls="cmp" aria-pressed="false">Show irrigation map</button>
     <button type="button" data-reveal="0" aria-controls="cmp" aria-pressed="false">Show land cover</button>
    </div>
+   <p class="sr-only" id="coverage-status" role="status" aria-live="polite" aria-atomic="true"></p>
   </div>
   <div class="coverage-keys">
    <div class="map-key" data-key="irrigation" role="group" aria-labelledby="irrigation-key"><h3 id="irrigation-key">GMIA-NEXT 2023/24 key</h3>
@@ -681,7 +687,8 @@ summary{cursor:pointer;width:fit-content}
      <div class="pill" role="group" aria-label="Water layer"><button aria-pressed="true" data-w="canal">Rivers and canals</button><button aria-pressed="false" data-w="river">Rivers only</button></div>
      <div class="pill" role="group" aria-label="Cutoff"><button aria-pressed="true" data-c="5">5 km</button><button aria-pressed="false" data-c="10">10 km</button></div>
     </div>
-    <div class="readout"><div class="small">Interaction estimate (H1, two-tailed)</div><p class="effect" aria-live="polite" aria-atomic="true"><strong id="est"></strong> percentage points</p><div class="p" id="pv"></div><p class="small" id="fitnote"></p></div>
+    <div class="readout"><div class="small">Interaction estimate (H1, two-tailed)</div><p class="effect"><strong id="est"></strong> percentage points</p><div class="p" id="pv"></div><p class="small" id="fitnote"></p></div>
+    <p class="sr-only" id="model-status" role="status" aria-live="polite" aria-atomic="true"></p>
    </div>
   </div>
   <p class="small" style="margin-top:12px">Ordinary least squares on 408,531 cells, with standard errors clustered by province (69). Lines show predicted irrigated share. For the continuous aridity × log-distance interaction, p &lt; 0.001 with rivers and canals and p = 0.0991 with rivers only.</p>
@@ -705,7 +712,8 @@ summary{cursor:pointer;width:fit-content}
    </div>
   </div>
   <p class="result-scroll-hint">Scroll the table for more columns.</p>
-  <div id="result-panel" role="tabpanel" tabindex="0"></div>
+  <div id="result-panel" role="tabpanel"></div>
+  <p class="sr-only" id="results-status" role="status" aria-live="polite" aria-atomic="true"></p>
   <div class="result-downloads">
    <strong>Download R outputs (CSV)</strong>
    <a href="data/results/r_gmia_terms.csv" download>Regression terms</a>
@@ -727,11 +735,12 @@ summary{cursor:pointer;width:fit-content}
   <div class="pill" role="group" aria-label="Ranking"><button aria-pressed="true" data-r="h10">10 m land-cover proxy</button><button aria-pressed="false" data-r="g5">National irrigation map</button></div>
   <p class="small" id="rankcap"></p>
   <div class="rank-layout">
-   <aside class="rank-aside">
-    <p id="rankfinding" aria-live="polite"></p>
+   <div class="rank-aside">
+    <p id="rankfinding"></p>
+    <p class="sr-only" id="rank-status" role="status" aria-live="polite" aria-atomic="true"></p>
     <button class="mapbtn" data-map="fig6">Open the ranking map</button>
     <p class="keyline"><i></i>Province with a watermelon restriction, 2022 to 2023.</p>
-   </aside>
+   </div>
    <div class="rank-list">
     <div class="rank-meta"><span>Up to 10 provinces with positive mapped area</span><span>Area (km²)</span></div>
     <div class="rank-stage" id="rank">
@@ -767,17 +776,17 @@ summary{cursor:pointer;width:fit-content}
    <button id="lbzoom" type="button" aria-pressed="false" aria-controls="lbframe">Zoom</button>
   </div>
   <a id="lbfull" target="_blank" rel="noopener">Full-size image</a>
-  <button autofocus>Close</button>
+  <button id="lbclose" autofocus>Close</button>
  </form>
- <div class="map-dialog-body">
+ <div class="map-dialog-body" role="region" aria-label="Map and key">
   <div id="lbframe" class="map-image-frame" role="region" aria-label="Source map" aria-describedby="lbpan">
    <span id="lbpan" hidden>In Zoom view, drag the map or use the arrow keys in the map area to pan.</span>
    <img id="lbimg" width="2000" height="1414" alt="" draggable="false">
   </div>
-  <aside class="map-dialog-key" aria-label="Map key">
+  <div class="map-dialog-key">
    <h3>Map key</h3>
    <div id="lbkey"></div>
-  </aside>
+  </div>
  </div>
 </dialog>
 
@@ -821,7 +830,6 @@ function setActive(i){
  document.body.style.setProperty('--bg',section.dataset.bg);
  document.body.classList.toggle('deep',i>=5);
  section.classList.add('in');
- if(i===5)animateModel();
  [...stops.children].forEach((button,j)=>{
   button.classList.toggle('on',j===i);
   if(j===i)button.setAttribute('aria-current','step');
@@ -835,7 +843,17 @@ function setActive(i){
  if(location.hash!=='#'+section.id)history.replaceState(null,'','#'+section.id);
 }
 function syncDeck(){
- const line=deck.getBoundingClientRect().top+deck.clientHeight*.2;
+ const bounds=deck.getBoundingClientRect();
+ const focused=document.activeElement;
+ const section=focused.matches(':focus-visible')?focused.closest('.stop'):null;
+ if(section){
+  const rect=focused.getBoundingClientRect(),middle=(rect.top+rect.bottom)/2;
+  if(middle>=bounds.top&&middle<=bounds.bottom){
+   setActive(secs.indexOf(section));
+   return;
+  }
+ }
+ const line=bounds.top+deck.clientHeight*.2;
  const visible=secs.findIndex(section=>section.getBoundingClientRect().bottom>line);
  if(visible!==-1)setActive(visible);
 }
@@ -853,7 +871,7 @@ addEventListener('keydown',event=>{
  if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||document.querySelector('dialog[open]'))return;
  const onNavButton=event.target===prevBtn||event.target===nextBtn;
  if(onNavButton&&event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
- if(!onNavButton&&event.target.closest('button,a,input,textarea,select,summary,[contenteditable],[role="tablist"],[role="slider"],#result-panel'))return;
+ if(!onNavButton&&event.target.closest('button,a,input,textarea,select,summary,[contenteditable],[role="tablist"],[role="slider"],#result-panel,#stepbody,#tlcard'))return;
  const destinations={ArrowDown:cur+1,PageDown:cur+1,' ':cur+1,ArrowRight:cur+1,
   ArrowUp:cur-1,PageUp:cur-1,ArrowLeft:cur-1,Home:0,End:secs.length-1};
  if(!Object.hasOwn(destinations,event.key))return;
@@ -875,7 +893,8 @@ function configureTabs(group,panel,select){
   if(i<0||!Object.hasOwn(destinations,event.key))return;
   event.preventDefault();
   const next=destinations[event.key];
-  select(next);
+  const direction=event.key==='ArrowLeft'?-1:event.key==='ArrowRight'?1:undefined;
+  select(next,direction);
   tabs[next].focus();
  });
  return i=>{
@@ -892,26 +911,54 @@ function configureTabs(group,panel,select){
  const group=document.getElementById('result-tabs'),panel=document.getElementById('result-panel');
  const sample=document.getElementById('result-sample'),distance=document.getElementById('result-distance');
  const tabs=[...group.querySelectorAll('[role="tab"]')];
- let active=0;
- const updateTabs=configureTabs(group,panel,renderResults);
- function renderResults(i=active){
+ let active=0, current;
+ const status=document.getElementById('results-status');
+ const updateTabs=configureTabs(group,panel,i=>renderResults(i,true));
+ // Stack the views in one grid cell so its size accounts for the largest table and note.
+ const views=new Map([...panel.parentElement.querySelectorAll('template')].map(template=>{
+  const view=document.createElement('div');
+  view.className='result-view';
+  view.dataset.view=tabs.find(tab=>template.id.startsWith(tab.dataset.view)).dataset.view;
+  view.inert=true;
+  view.append(template.content.cloneNode(true));
+  panel.append(view);
+  return [template.id,view];
+ }));
+ function renderResults(i,announce){
   active=i;
   const view=tabs[i].dataset.view;
   updateTabs(i);
-  panel.dataset.view=view;
-  sample.parentElement.hidden=view==='land-cover';
-  distance.parentElement.hidden=view!=='regression';
-  let id=view;
-  if(view!=='land-cover')id+='-'+sample.value;
-  if(view==='regression')id+='-'+distance.value;
-  panel.replaceChildren(document.getElementById(id).content.cloneNode(true));
+  const showSample=view!=='land-cover',showDistance=view==='regression';
+  sample.parentElement.setAttribute('aria-hidden',!showSample);
+  distance.parentElement.setAttribute('aria-hidden',!showDistance);
+  sample.disabled=!showSample;
+  distance.disabled=!showDistance;
+  const id=[view,showSample?sample.value:null,showDistance?distance.value:null].filter(Boolean).join('-');
+  const incoming=views.get(id);
+  if(current===incoming)return;
+  if(current)current.inert=true;
+  incoming.inert=false;
+  current=incoming;
+  if(announce){
+   const labels=[incoming.querySelector('caption').textContent];
+   if(showSample)labels.push(sample.selectedOptions[0].textContent);
+   if(showDistance)labels.push(distance.selectedOptions[0].textContent);
+   status.textContent='Showing '+labels.join('. ')+'.';
+  }
  }
- sample.onchange=distance.onchange=()=>renderResults();
- renderResults();
+ sample.onchange=distance.onchange=()=>renderResults(active,true);
+ renderResults(0,false);
 }
 
 /* pill helper */
-function pill(group,attr,fn){const bs=[...group.querySelectorAll('button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr])})}
+function pill(group,attr,fn){
+ const buttons=[...group.querySelectorAll('button')];
+ buttons.forEach(button=>button.onclick=()=>{
+  if(button.getAttribute('aria-pressed')==='true')return;
+  buttons.forEach(item=>item.setAttribute('aria-pressed',item===button));
+  fn(button.dataset[attr]);
+ });
+}
 
 /* ---------- photos ---------- */
 const caps=["Dying palm grove near Foum Zguid, Tata Province. Road trip, summer 2024.","A living oasis photographed on the same trip. Research in southern Moroccan oases documents competition for groundwater between traditional water systems and newer farms (Khardi et al., 2023)."];
@@ -935,8 +982,17 @@ const tl=document.getElementById('tl');
 TL.forEach((d,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');if(d.p)b.classList.add('policy');b.innerHTML=`<b>${d.y}</b><i></i>`;tl.appendChild(b)});
 const timelinePanel=document.getElementById('tlcard');
 const selectTimeline=configureTabs(tl,timelinePanel,showTL);
-function showTL(i){const d=TL[i];selectTimeline(i);document.getElementById('tlfill').style.width=(i/TL.length*100)+'%';
- const c=document.getElementById('tlcard');c.className='card'+(d.p?' policy':'');c.innerHTML=`<div class="when swap">${d.y}</div><div class="swap"><h3>${d.t}</h3><p>${d.b}</p><div class="src">${d.s}</div></div>`}
+let timelineIndex=-1;
+function showTL(i,direction=Math.sign(i-timelineIndex)){
+ if(i===timelineIndex)return;
+ const d=TL[i];
+ timelinePanel.style.setProperty('--dir',direction);
+ timelineIndex=i;
+ selectTimeline(i);
+ document.getElementById('tlfill').style.width=(i/TL.length*100)+'%';
+ timelinePanel.className='card'+(d.p?' policy':'');
+ timelinePanel.innerHTML=`<div class="when swap">${d.y}</div><div class="swap"><h3>${d.t}</h3><p>${d.b}</p><div class="src">${d.s}</div></div>`;
+}
 showTL(0);
 /* ---------- nesting diagram ---------- */
 const cells=document.getElementById('nCells');
@@ -962,10 +1018,31 @@ const sb=document.getElementById('steps');
 ST.forEach((d,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<span class="num">Step ${i+1}</span>${d.t}`;sb.appendChild(b)});
 const methodPanel=document.getElementById('stepbody');
 const selectMethod=configureTabs(sb,methodPanel,showStep);
-function showStep(i){const d=ST[i];selectMethod(i);
- document.getElementById('stepbody').innerHTML=`<div class="swap"><div class="tool">${d.tool}</div><p>${d.b}</p></div>`+(d.m?`<div class="swap"><button class="figure-button" data-map="${d.m}" aria-label="Enlarge map: ${MAPS[d.m][1]}"><span class="mapbtn">Enlarge map</span><img class="thumb" src="${MAPS[d.m][0]}" alt=""></button></div>`:`<div class="swap eqbox"><div class="eq" id="eqMain"></div><div class="eqterms"><div><span class="eqk" data-tex="\\beta_1"></span><span>arid: aridity index below 0.20</span></div><div><span class="eqk" data-tex="\\beta_2"></span><span>far: more than 5 (or 10) km from a river or canal</span></div><div class="hl"><span class="eqk" data-tex="\\beta_3"></span><span>the test: does distance matter differently in dry land?</span></div></div><div class="eq eq-h" id="eqH"></div><div class="small">Two-tailed, α = 0.05. Standard errors clustered by province (G = 69).</div></div>`);if(!d.m)typeset()}
-function typeset(){const go=()=>{const K=window.katex;const r=(id,tex)=>{const el=document.getElementById(id);if(!el)return;if(K)K.render(tex,el,{displayMode:true,throwOnError:false});else el.textContent=tex};
- r('eqMain','\\text{irr}_i = \\beta_0 + \\beta_1\\,\\text{arid}_i + \\beta_2\\,\\text{far}_i + {\\color{#2F7A50}\\beta_3\\,(\\text{arid}_i \\times \\text{far}_i)} + \\varepsilon_i');
+let methodIndex=-1;
+const equationObserver=new ResizeObserver(entries=>{
+ for(const {target} of entries){
+  const equation=target.closest('.eq');
+  equation.tabIndex=equation.scrollWidth>equation.clientWidth?0:-1;
+ }
+});
+function showStep(i,direction=Math.sign(i-methodIndex)){
+ if(i===methodIndex)return;
+ const d=ST[i];
+ methodPanel.style.setProperty('--dir',direction);
+ methodIndex=i;
+ selectMethod(i);
+ equationObserver.disconnect();
+ if(d.m)methodPanel.removeAttribute('tabindex');
+ else methodPanel.tabIndex=0;
+ methodPanel.innerHTML=`<div class="swap"><div class="tool">${d.tool}</div><p>${d.b}</p></div>`+(d.m?`<div class="swap"><button class="figure-button" data-map="${d.m}" aria-label="Enlarge map: ${MAPS[d.m][1]}"><span class="mapbtn">Enlarge map</span><img class="thumb" src="${MAPS[d.m][0]}" alt=""></button></div>`:`<div class="swap eqbox"><div class="eq" id="eqMain" role="group" aria-label="Regression equation"></div><div class="eqterms"><div><span class="eqk" data-tex="\\beta_1"></span><span>arid: aridity index below 0.20</span></div><div><span class="eqk" data-tex="\\beta_2"></span><span>far: more than 5 (or 10) km from a river or canal</span></div><div class="hl"><span class="eqk" data-tex="\\beta_3"></span><span>the test: does distance matter differently in dry land?</span></div></div><div class="eq eq-h" id="eqH" role="group" aria-label="Hypotheses"></div><div class="small">Two-tailed, α = 0.05. Standard errors clustered by province (G = 69).</div></div>`);if(!d.m)typeset()}
+function typeset(){const go=()=>{const K=window.katex;const r=(id,tex)=>{const el=document.getElementById(id);if(!el)return;equationObserver.unobserve(el);
+ if(K)K.render(tex,el,{displayMode:true,throwOnError:false});
+ else el.textContent=tex;
+ el.tabIndex=el.scrollWidth>el.clientWidth?0:-1;
+ equationObserver.observe(el);
+ const math=el.querySelector('.katex-html');
+ if(math)equationObserver.observe(math);};
+ r('eqMain','\\text{irr}_i = \\beta_0 + \\beta_1\\,\\text{arid}_i + \\beta_2\\,\\text{far}_i + {\\color{#2E6750}\\beta_3\\,(\\text{arid}_i \\times \\text{far}_i)} + \\varepsilon_i');
  r('eqH','H_0\\!:\\ \\beta_3 = 0 \\qquad H_1\\!:\\ \\beta_3 \\neq 0');
  document.querySelectorAll('.eqk').forEach(e=>{if(K)K.render(e.dataset.tex,e,{throwOnError:false});else e.textContent=e.dataset.tex})};
  go();if(!window.katex)document.getElementById('katexjs').addEventListener('load',go,{once:true})}
@@ -1057,7 +1134,12 @@ knob.addEventListener('keydown',event=>{
  setPos(values[event.key]);
 });
 revealButtons.forEach(button=>{
- button.onclick=()=>setPos(Number(button.dataset.reveal));
+ button.onclick=()=>{
+  const value=Number(button.dataset.reveal);
+  if(value===split)return;
+  setPos(value);
+  document.getElementById('coverage-status').textContent=knob.getAttribute('aria-valuetext');
+ };
 });
 
 /* ---------- chart ---------- */
@@ -1087,12 +1169,15 @@ function drawChart(animate=false){
  pv.textContent='p = '+t.p.toFixed(4)+(t.p<.05?', significant':', not significant at 0.05');
  pv.className='p '+(t.p<.05?'sig':'nsig');
  document.getElementById('fitnote').textContent='95% interval: '+t.ci+' percentage points. '+(wsel==='canal'?'With canals, the 5 km cutoff fits better (higher R², lower AIC and BIC).':'With rivers only, the 10 km cutoff fits better.')+' Predicted mapped irrigation is lower in farther cells. The difference in percentage points is smaller for arid cells.';
- if(animate)animateModel();
-}
-function animateModel(){
- modelTransition?.cancel();
- if(!motionPreference.matches)modelTransition=document.querySelector('.chart-panel').animate(
-  [{opacity:.87},{opacity:1}],{duration:200,easing:'ease-out'});
+ if(animate){
+  const water=document.querySelector('[aria-label="Water layer"] [aria-pressed="true"]').textContent;
+  const cutoff=document.querySelector('[aria-label="Cutoff"] [aria-pressed="true"]').textContent;
+  document.getElementById('model-status').textContent=
+   `${water}, ${cutoff}. Interaction estimate: +${t.est.toFixed(2)} percentage points. ${pv.textContent}. 95% interval: ${t.ci} percentage points.`;
+  modelTransition?.cancel();
+  if(!motionPreference.matches)modelTransition=document.querySelector('.chart-panel').animate(
+   [{transform:'translateY(4px)'},{transform:'none'}],{duration:180,easing:'ease-out'});
+ }
 }
 pill(document.querySelector('[aria-label="Water layer"]'),'w',v=>{wsel=v;drawChart(true)});
 pill(document.querySelector('[aria-label="Cutoff"]'),'c',v=>{csel=v;drawChart(true)});
@@ -1112,42 +1197,28 @@ for(const [key,list] of Object.entries(rankLists)){
   return `<li class="${restriction?'acted':''}"><span class="r" aria-hidden="true">${i+1}</span><span class="province-name"><span class="pn">${name}</span>${restriction?' <span class="restricted">Restricted</span>':''}</span><span class="barw" aria-hidden="true"><span class="bar" style="width:${(value/max*100).toFixed(1)}%"></span></span><span class="v">${value.toFixed(value<1?2:1)}</span>${restriction?`<span class="why">${restriction}</span>`:''}</li>`;
  }).join('');
 }
-let activeRank,rankAnimations=[];
-const rankRowName=row=>row.querySelector('.pn').textContent;
-function rank(key){
- const incoming=rankLists[key],outgoing=activeRank;
- if(incoming===outgoing)return;
- rankAnimations.forEach(animation=>animation.cancel());
- rankAnimations=[];
- const oldPositions=new Map(Array.from(outgoing?.children??[],row=>[rankRowName(row),row.getBoundingClientRect().top]));
- document.getElementById('rankcap').textContent=CAP[key];
- document.getElementById('rankfinding').textContent=key==='h10'
+let activeRank,rankMotion;
+function rank(key,announce=false){
+ const incoming=rankLists[key];
+ const caption=document.getElementById('rankcap'),finding=document.getElementById('rankfinding');
+ caption.textContent=CAP[key];
+ finding.textContent=key==='h10'
   ?'Zagora and Tata lead the land-cover ranking.'
   :'Taroudant leads the national irrigation ranking.';
- for(const list of Object.values(rankLists)){
-  list.inert=list!==incoming;
-  if(list.inert)list.setAttribute('aria-hidden','true');
-  else list.removeAttribute('aria-hidden');
+ if(activeRank){
+  activeRank.inert=true;
+  activeRank.setAttribute('aria-hidden','true');
  }
+ incoming.inert=false;
+ incoming.removeAttribute('aria-hidden');
  activeRank=incoming;
- if(!outgoing||motionPreference.matches)return;
- const rows=[...incoming.children];
- if(rows.some(row=>oldPositions.has(rankRowName(row)))){
-  rankAnimations=rows.map(row=>{
-   const previousTop=oldPositions.get(rankRowName(row));
-   if(previousTop===undefined)return row.animate([{opacity:.7},{opacity:1}],{duration:180,easing:'ease-out'});
-   const delta=previousTop-row.getBoundingClientRect().top;
-   return row.animate([{transform:`translateY(${delta}px)`},{transform:'none'}],{duration:300,easing:'ease-out'});
-  });
- }else{
-  // Fade the outgoing ink quickly so both sets of numbers spend little time overlapping.
-  rankAnimations=[
-   outgoing.animate([{opacity:1,visibility:'visible'},{opacity:0,visibility:'visible',offset:.32},{opacity:0,visibility:'visible'}],180),
-   incoming.animate([{opacity:0},{opacity:.7,offset:.32},{opacity:1}],180),
-  ];
- }
+ if(!announce)return;
+ document.getElementById('rank-status').textContent=caption.textContent+' '+finding.textContent;
+ rankMotion?.cancel();
+ if(!motionPreference.matches)rankMotion=incoming.animate(
+  [{transform:'translateY(4px)'},{transform:'none'}],{duration:180,easing:'ease-out'});
 }
-pill(document.querySelector('[aria-label="Ranking"]'),'r',rank);rank('h10');
+pill(document.querySelector('[aria-label="Ranking"]'),'r',key=>rank(key,true));rank('h10');
 
 /* ---------- questions ---------- */
 const QS=[
@@ -1164,7 +1235,7 @@ const QS=[
 const agenda=[0,1,4,9];
 function question(i){
  const [heading,prompt]=QS[i];
- return `<div class="q"><h3 id="question-${i}">${i+1}. ${heading}</h3><p id="prompt-${i}">${prompt}</p><textarea data-i="${i}" aria-labelledby="question-${i}" aria-describedby="prompt-${i}" placeholder="Notes"></textarea></div>`;
+ return `<div class="q"><h3><label for="note-${i}">${i+1}. ${heading}</label></h3><p id="prompt-${i}">${prompt}</p><textarea id="note-${i}" data-i="${i}" aria-describedby="prompt-${i}" placeholder="Notes"></textarea></div>`;
 }
 document.getElementById('qs').innerHTML=agenda.map(question).join('');
 document.getElementById('other-qs').innerHTML=QS.map((_,i)=>agenda.includes(i)?'':question(i)).join('');
@@ -1221,6 +1292,14 @@ const mapKeys={
 };
 const lb=document.getElementById('lb');
 const lbFrame=document.getElementById('lbframe'),lbImage=document.getElementById('lbimg');
+const lbBody=lb.querySelector('.map-dialog-body');
+const closeButton=document.getElementById('lbclose');
+function syncDialogScroll(){
+ lbBody.tabIndex=lbBody.scrollHeight>lbBody.clientHeight?0:-1;
+}
+const dialogObserver=new ResizeObserver(syncDialogScroll);
+dialogObserver.observe(lbBody);
+dialogObserver.observe(document.getElementById('lbkey'));
 const fitButton=document.getElementById('lbfit'),zoomButton=document.getElementById('lbzoom');
 function zoomMap(zoomed){
  lbFrame.classList.toggle('zoomed',zoomed);
@@ -1283,10 +1362,21 @@ document.addEventListener('click',event=>{
  document.getElementById('lbfull').href=src;
  zoomMap(false);
  lb.showModal();
- lb.querySelector('.map-dialog-body').scrollTop=0;
+ lbBody.scrollTop=0;
+ syncDialogScroll();
 });
 lb.addEventListener('click',event=>{if(event.target===lb)lb.close()});
-lb.addEventListener('close',()=>opener?.focus({preventScroll:true}));
+lb.addEventListener('keydown',event=>{
+ if(event.key!=='Tab')return;
+ const last=lbFrame.tabIndex===0?lbFrame:lbBody.tabIndex===0?lbBody:closeButton;
+ if(document.activeElement!==(event.shiftKey?fitButton:last))return;
+ event.preventDefault();
+ (event.shiftKey?last:fitButton).focus();
+});
+lb.addEventListener('close',()=>{
+ // Native dialog close normally restores focus. Avoid moving it if the viewer has already tabbed on.
+ if(document.activeElement===document.body||lb.contains(document.activeElement))opener?.focus({preventScroll:true});
+});
 
 followHash();
 </script>
@@ -1295,19 +1385,26 @@ followHash();
 (()=>{
 const secs=[...document.querySelectorAll('.stop')];
 /* tag animatable children with stagger index */
-secs.forEach(s=>{const inner=s.querySelector('.inner');let els=[...inner.children];
+secs.filter(section=>!section.matches('.results')).forEach(s=>{const inner=s.querySelector('.inner');let els=[...inner.children];
  els=els.flatMap(e=>(e.classList.contains('two')||e.classList.contains('surface'))?[...e.children]:(e.matches('.two > div, .chartwrap > div')?[...e.children]:[e]));
  if(inner.classList.contains('two')||inner.classList.contains('surface'))els=[...inner.children].flatMap(c=>[...c.children]);
  els.forEach((e,i)=>{if(e.matches('script,style,template,.chartwrap'))return;e.setAttribute('data-anim','');e.style.setProperty('--i',Math.min(i,8))})});
-/* enter / leave */
 const deck=document.getElementById('deck');
 const entryObserver=new IntersectionObserver(entries=>{
- entries.forEach(({target,isIntersecting})=>{
-  if(isIntersecting)target.classList.add('in');
-  else target.classList.remove('in');
- });
-},{root:deck});
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting)continue;
+  target.classList.add('in');
+  entryObserver.unobserve(target);
+ }
+},{root:deck,threshold:.08});
 secs.forEach(section=>entryObserver.observe(section));
+deck.addEventListener('focusin',event=>{
+ const section=event.target.closest('.stop');
+ if(!section)return;
+ section.classList.add('in','focus-revealed');
+ entryObserver.unobserve(section);
+ if(event.target.matches(':focus-visible'))syncDeck();
+});
 /* The underline follows selection without animating the active label. */
 document.querySelectorAll('.pill').forEach(group=>{
  const indicator=document.createElement('span');
@@ -1330,39 +1427,17 @@ const indicator=document.createElement('span');
 indicator.className='ind';
 indicator.setAttribute('aria-hidden','true');
 st.prepend(indicator);
-let stepRow,stepGhost,stepFade;
 function placeStepIndicator(){
  const selected=st.querySelector('button[aria-selected="true"]');
- const row=selected.offsetTop;
- const acrossRows=stepRow!==undefined&&stepRow!==row;
- if(acrossRows&&!motionPreference.matches){
-  stepGhost?.remove();
-  stepFade?.cancel();
-  const ghost=stepGhost=indicator.cloneNode();
-  ghost.classList.add('cross-row');
-  st.prepend(ghost);
-  ghost.animate([{opacity:1},{opacity:0}],175).onfinish=()=>ghost.remove();
-  stepFade=indicator.animate([{opacity:0},{opacity:1}],175);
- }
- // Move straight to the new row and crossfade the old and new markers.
- indicator.classList.toggle('cross-row',acrossRows);
  indicator.style.left=selected.offsetLeft+'px';
  indicator.style.width=selected.offsetWidth+'px';
- indicator.style.top=row+'px';
- stepRow=row;
 }
 new MutationObserver(placeStepIndicator).observe(st,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
 new ResizeObserver(placeStepIndicator).observe(st);
 document.fonts.ready.then(placeStepIndicator);
 placeStepIndicator();
-/* timeline direction */
-const tl=document.getElementById('tl'),card=document.getElementById('tlcard');let last=0;
-tl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=[...tl.querySelectorAll('button')].indexOf(b);card.style.setProperty('--dir',i>=last?1:-1);last=i},true);
-document.getElementById('steps')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=[...st.querySelectorAll('button')].indexOf(b);document.getElementById('stepbody').style.setProperty('--dir',i>=(st._l||0)?1:-1);st._l=i},true);
 /* data layer zoom */
 document.querySelector('.layers')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelector('.nest').classList.toggle('zoom-px',b.dataset.l==='px')});
-/* lightbox zoom from the clicked element */
-const lb=document.getElementById('lb');document.addEventListener('click',e=>{const t=e.target.closest('[data-map]');if(!t||motionPreference.matches)return;const r=t.getBoundingClientRect();lb.style.transformOrigin=`${r.left+r.width/2-innerWidth/2+lb.offsetWidth/2}px ${r.top+r.height/2-innerHeight/2+lb.offsetHeight/2}px`});
 })();
 </script>
 </body>
