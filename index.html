@@ -838,20 +838,22 @@ svg.chart text,.chart-key{font-weight:500}
 .well-grid span{position:absolute;right:calc(100% + var(--shaft-width)/2 + 4px);top:0;transform:translateY(-50%);color:var(--ink-soft);font:500 13px/1 var(--cond)}
 .well-tick,.well-column,.well-cap{position:absolute;left:var(--x)}
 .well-tick{top:100%;width:1px;height:4px;background:#827a66}
-.well-column{bottom:0;width:var(--shaft-width);height:100%;transform:translateX(-50%);--water:#437d66;--depth:var(--aquifer);--rim:#a6d7b2}
-.well-column.after-cap{--water:#6e8384;--depth:#495c68;--rim:#d7e5e3}
+.well-column{bottom:0;width:var(--shaft-width);height:100%;transform:translateX(-50%);--water:#3f97d1;--depth:#163f6e;--rim:#c4e8fb}
+.well-column.after-cap{--water:#86b4d2;--depth:#3d6283;--rim:#e1f0f8}
 .well-shaft{position:absolute;inset:0;border:1px solid #74695266;border-bottom:0;border-radius:4px 4px 0 0;overflow:hidden;background:linear-gradient(90deg,#7c6a4f24,#faf7ee73 21%,#fff5 68%,#75674c24)}
 .well-liquid{position:absolute;inset:auto 0 0;height:var(--level);overflow:hidden;background:linear-gradient(90deg,#18253628,transparent 38%,#fff2 64%,#18253622),linear-gradient(0deg,var(--depth),var(--water))}
 .well-surface{position:absolute;top:0;left:0;width:200%;height:4px;border:0;fill:var(--rim);transform:translateX(-15%)}
 .well-column.pumping .well-surface{animation:well-wave 1.05s ease-in-out infinite alternate}
+.well-liquid::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,transparent 0 9px,#ffffff26 9px 11px,transparent 11px) 0 0/100% 16px;opacity:0;transition:opacity .4s}
+.well-column.pumping .well-liquid::before{opacity:1;animation:well-flow .55s linear infinite}
 .well-bubble{position:absolute;bottom:0;left:30%;width:4px;height:4px;border-radius:50%;background:var(--rim);opacity:0}
 .well-bubble + .well-bubble{left:68%;width:3px;height:3px}
 .well-column.pumping .well-bubble{animation:well-bubble .74s linear infinite}
 .well-column.pumping .well-bubble + .well-bubble{animation-delay:.2s}
-.well-column.bound .well-liquid{border-top:1px dashed var(--palm);background:#4fa36b45}
+.well-column.bound .well-liquid{border-top:1px dashed #2f7fb6;background:#4aa3d945}
 .well-value,.well-year{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--cond)}
-.well-value{bottom:calc(var(--level) + 4px);font-size:21px;line-height:1;font-weight:600;color:var(--palm);font-variant-numeric:tabular-nums}
-.well-column.after-cap .well-value{color:#465c63}
+.well-value{bottom:calc(var(--level) + 4px);font-size:21px;line-height:1;font-weight:600;color:#1f5f8f;font-variant-numeric:tabular-nums}
+.well-column.after-cap .well-value{color:#4a6a82}
 .well-year{top:calc(100% + 5px);font-size:15px;line-height:1;font-weight:600;color:var(--ink)}
 .well-column.season-end .well-year{transform:translateX(-80%)}
 .well-column.after-cap .well-year{top:calc(100% + 19px);left:calc(50% - 2px);transform:none}
@@ -862,6 +864,7 @@ svg.chart text,.chart-key{font-weight:500}
 .well-chart .well-caption{font:15px/1.26 var(--serif);margin:0 0 4px;max-width:none}
 .well-chart .src{font-size:13px;line-height:1.2}
 @keyframes well-wave{to{transform:translateX(-46%)}}
+@keyframes well-flow{to{background-position:0 -16px}}
 @keyframes well-bubble{0%{opacity:0;bottom:0}25%{opacity:.8}85%{opacity:.65}100%{opacity:0;bottom:100%;transform:translateX(2px)}}
 @media (min-width:861px){
  #s1 .lede{max-width:90ch;line-height:1.42}
@@ -1055,19 +1058,19 @@ svg.chart text,.chart-key{font-weight:500}
     <span data-coverage="irrigation">GMIA-NEXT 2023/24 <span></span></span>
     <span data-coverage="land-cover">10 m land cover 2023 <span></span></span>
    </div>
-   <div class="compare" id="cmp" style="--pos:100%">
+   <div class="compare" id="cmp" style="--pos:0%">
     <div class="compare-raster">
-     <img src="assets/se_lc.jpg" alt="Land cover crops and trees in southeast Morocco, many patches inside Tata and Zagora">
-     <img class="top" src="assets/se_gmia.jpg" alt="GMIA-NEXT irrigation for the same area, almost entirely without data in Tata and Zagora">
-     <span class="tag l" aria-hidden="true">GMIA-NEXT 2023/24</span><span class="tag r" aria-hidden="true">10 m land cover 2023</span>
+     <img src="assets/se_gmia.jpg" alt="GMIA-NEXT irrigation for southeast Morocco, almost entirely without data in Tata and Zagora">
+     <img class="top" src="assets/se_lc.jpg" alt="Land cover crops and trees for the same area, many patches inside Tata and Zagora">
+     <span class="tag l" aria-hidden="true">10 m land cover 2023</span><span class="tag r" aria-hidden="true">GMIA-NEXT 2023/24</span>
      <div class="bar" aria-hidden="true"></div>
      <span class="pl" id="plT">Tata</span><span class="pl" id="plZ">Zagora</span>
     </div>
-    <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Compare the two maps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span aria-hidden="true">&#8596;</span><small aria-hidden="true">Drag</small></div>
+    <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Compare the two maps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span aria-hidden="true">&#8596;</span><small aria-hidden="true">Drag</small></div>
    </div>
    <div class="actions">
-    <button type="button" data-reveal="100" aria-controls="cmp" aria-pressed="false">Show irrigation map</button>
-    <button type="button" data-reveal="0" aria-controls="cmp" aria-pressed="false">Show land cover</button>
+    <button type="button" data-reveal="0" aria-controls="cmp" aria-pressed="false">Show irrigation map</button>
+    <button type="button" data-reveal="100" aria-controls="cmp" aria-pressed="false">Show land cover</button>
    </div>
    <p class="sr-only" id="coverage-status" role="status" aria-live="polite" aria-atomic="true"></p>
   </div>
@@ -1652,7 +1655,7 @@ function playTimelineWells(){
    const eased=progress*progress*(3-2*progress);
    const amount=hectares*eased;
    column.style.setProperty('--level',100*amount/areaScale+'%');
-   column.classList.toggle('pumping',progress>0&&progress<1);
+   column.classList.toggle('pumping',!finish&&progress>0); /* keep pumping after the fill */
    labels[i].hidden=upperBound?progress<1:progress===0;
    if(!upperBound)labels[i].textContent=areaFormat.format(Math.round(amount));
   });
@@ -1789,8 +1792,8 @@ showStep(0);
 const cmp=document.getElementById('cmp'),knob=document.getElementById('knob');
 DATA.labels.forEach(l=>{const el=document.getElementById(l.name==='Tata'?'plT':'plZ');el.style.left=(l.fx*100)+'%';el.style.top=(l.fy*100)+'%'});
 const coverageLayers=[
- {name:'irrigation',tag:cmp.querySelector('.tag.l'),image:cmp.querySelector('img.top')},
- {name:'land-cover',tag:cmp.querySelector('.tag.r'),image:cmp.querySelector('img:not(.top)')},
+ {name:'land-cover',tag:cmp.querySelector('.tag.l'),image:cmp.querySelector('img.top')},
+ {name:'irrigation',tag:cmp.querySelector('.tag.r'),image:cmp.querySelector('img:not(.top)')},
 ];
 coverageLayers.forEach(layer=>{
  layer.readout=document.querySelector(`[data-coverage="${layer.name}"]`);
@@ -1817,7 +1820,7 @@ function setPos(value){
  split=p;
  cmp.style.setProperty('--pos',p+'%');
  knob.setAttribute('aria-valuenow',p);
- knob.setAttribute('aria-valuetext',p===0?'10 m land cover only':p===100?'GMIA-NEXT irrigation map only':p+'% irrigation map, '+(100-p)+'% land cover');
+ knob.setAttribute('aria-valuetext',p===100?'10 m land cover only':p===0?'GMIA-NEXT irrigation map only':p+'% land cover, '+(100-p)+'% irrigation map');
  for(const [i,layer] of coverageLayers.entries()){
   const share=i===0?p:100-p;
   layer.readout.hidden=share===0;
@@ -1830,8 +1833,8 @@ function setPos(value){
  revealButtons.forEach(button=>button.setAttribute('aria-pressed',p===Number(button.dataset.reveal)));
  placeCoverageTags();
 }
-setPos(100);
-/* Each arrival: hold on GMIA-NEXT alone (the gap), then wipe to reveal the 10 m land cover. */
+setPos(0);
+/* Each arrival: hold on GMIA-NEXT alone (the gap), then wipe left to right to reveal the 10 m land cover. */
 let revealDone=false,revealFrame,revealTimer,revealArmed=true;
 function stopReveal(){revealDone=true;clearTimeout(revealTimer);cancelAnimationFrame(revealFrame)}
 ['pointerdown','keydown'].forEach(type=>cmp.addEventListener(type,stopReveal,true));
@@ -1839,7 +1842,7 @@ revealButtons.forEach(button=>button.addEventListener('click',stopReveal,true));
 function runReveal(){
  stopReveal();
  revealDone=false;
- setPos(100);
+ setPos(0);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){revealDone=true;return}
  revealTimer=setTimeout(()=>{
   if(revealDone)return;
@@ -1847,7 +1850,7 @@ function runReveal(){
   const step=now=>{
    if(revealDone)return;
    const t=Math.min(1,(now-start)/duration),eased=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-   setPos(100-100*eased);
+   setPos(100*eased);
    if(t<1)revealFrame=requestAnimationFrame(step);
    else{revealDone=true;document.getElementById('coverage-status').textContent=knob.getAttribute('aria-valuetext')}
   };
@@ -1860,7 +1863,7 @@ new IntersectionObserver(entries=>{
  for(const entry of entries)if(entry.intersectionRatio>=.85&&revealArmed){revealArmed=false;runReveal()}
 },{threshold:.85}).observe(cmp);
 new IntersectionObserver(entries=>{
- for(const entry of entries)if(entry.intersectionRatio<.15){revealArmed=true;stopReveal();setPos(100)}
+ for(const entry of entries)if(entry.intersectionRatio<.15){revealArmed=true;stopReveal();setPos(0)}
 },{threshold:[0,.15]}).observe(cmp.closest('.stop'));
 new ResizeObserver(placeCoverageTags).observe(cmp);
 document.fonts.ready.then(placeCoverageTags);
