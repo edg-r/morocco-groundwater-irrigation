@@ -17,6 +17,7 @@
   --ease:cubic-bezier(.22,.7,.2,1);
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--fg);font:18px/1.6 var(--serif);transition:background-color .9s var(--ease),color .9s var(--ease);-webkit-font-smoothing:antialiased}
 body.deep{--fg:#E9ECE6;--fg-soft:#AEB6C4;--line:rgba(233,236,230,.2)}
@@ -66,7 +67,7 @@ p{margin:0 0 14px;max-width:66ch}
 .photo-pair img.alt{position:absolute;inset:0 0 auto 0;opacity:0;transition:opacity .8s var(--ease)}
 .photo-pair.flip img.alt{opacity:1}
 .pill{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:999px;padding:3px;margin:10px 0 0}
-.pill button{border:0;background:none;border-radius:999px;padding:5px 14px;cursor:pointer;font-family:var(--cond);font-size:15px;color:var(--fg-soft);transition:background .3s,color .3s}
+.pill button{border:0;background:none;border-radius:999px;padding:5px 14px;cursor:pointer;font-family:var(--cond);font-size:15px;color:var(--fg-soft)}
 .pill button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 .kicker{font-family:var(--cond);font-size:17px;color:var(--fg-soft);margin-bottom:16px}
 
@@ -137,10 +138,10 @@ svg.chart circle.A{fill:var(--dust)}svg.chart circle.B{fill:var(--irr)}
 
 /* ---------- ranking ---------- */
 .rank{list-style:none;margin:14px 0 0;padding:0;max-width:760px}
-.rank li{display:grid;grid-template-columns:30px 220px 1fr 70px;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);transition:transform .5s var(--ease)}
+.rank li{display:grid;grid-template-columns:30px 220px 1fr 70px;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
 .rank li .r{font-family:var(--cond);color:var(--fg-soft)}
 .rank li .barw{display:block}
-.rank li .bar{display:block;height:12px;border-radius:2px;background:var(--fg-soft);opacity:.55;transform-origin:left;transition:width .7s var(--ease)}
+.rank li .bar{display:block;height:12px;border-radius:2px;background:var(--fg-soft);opacity:.55}
 .rank li.acted .bar{background:var(--flag);opacity:1}
 .rank li.acted .pn{color:var(--flag)}
 .rank li .v{font-family:var(--cond);text-align:right}
@@ -161,12 +162,32 @@ svg.chart circle.A{fill:var(--dust)}svg.chart circle.B{fill:var(--irr)}
 #toast{font-family:var(--cond);font-size:15px;color:var(--irr);min-height:22px}
 
 /* ---------- lightbox ---------- */
-dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:#fff;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog{border:0;padding:0;width:min(1180px,calc(100vw - 24px));max-width:none;max-height:calc(100svh - 24px);overflow:hidden;background:var(--paper);color:var(--ink);border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(20,26,40,.72)}
-dialog img{display:block;max-width:96vw;max-height:88vh}
-dialog form{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-family:var(--cond);color:#22261F}
-dialog button{border:1px solid #ccc;background:#fff;border-radius:999px;padding:4px 14px;cursor:pointer;font-family:var(--cond)}
-dialog[open]{animation:rise .35s var(--ease)}
+dialog[open]{display:flex;flex-direction:column}
+dialog form{display:flex;align-items:center;gap:8px 16px;padding:8px 12px;font:17px/1.15 var(--cond);border-bottom:1px solid #d8dbd2}
+dialog button{min-height:44px;border:1px solid #b8bdb2;background:transparent;border-radius:999px;padding:4px 12px;cursor:pointer;font-family:inherit}
+#lbcap{flex:1;font-size:21px;font-weight:600}
+.zoom-modes{display:flex;gap:3px;padding:3px;border:1px solid #b8bdb2;border-radius:999px}
+.zoom-modes button{border-color:transparent}
+.zoom-modes button[aria-pressed="true"]{color:var(--paper);background:var(--aquifer)}
+#lbfull{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+.map-dialog-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(215px,25%);overflow:auto}
+.map-image-frame{overflow:auto;height:min(67vw,calc(100svh - 94px),750px);background:#fff}
+.map-image-frame:focus-visible{outline-offset:-3px}
+#lbimg{display:block;width:100%;height:100%;object-fit:contain}
+.map-image-frame.zoomed{cursor:grab}
+.map-image-frame.panning{cursor:grabbing;user-select:none}
+.map-image-frame.zoomed #lbimg{width:min(2000px,max(1250px,175%));height:auto;max-width:none}
+.map-dialog-key{padding:12px 14px;font:17px/1.2 var(--cond);border-inline-start:1px solid #d8dbd2}
+.map-dialog-key h3{font-size:19px;font-weight:600;margin:0 0 8px}
+.map-dialog-key h4{font-size:17px;font-weight:600;margin:0 0 4px}
+.map-dialog-key ul{list-style:none;padding:0;margin:0 0 10px}
+.map-dialog-key li{display:flex;align-items:center;gap:7px;padding-block:1px}
+.map-dialog-key .swatch{flex:none;width:16px;height:11px;background:var(--swatch);border:1px solid #22261f40;border-radius:2px}
+.map-dialog-key .line{height:0;background:none;border:0;border-top:2px solid var(--swatch);border-radius:0}
+.map-dialog-key .dashed{border-top-style:dashed}
+.map-dialog-key .outline{background:transparent;border:2px solid var(--swatch)}
 .mapbtn{border:1px solid var(--line);background:none;border-radius:999px;padding:5px 14px;cursor:pointer;font-family:var(--cond);font-size:15px;margin-top:6px}
 .mapbtn:hover{border-color:var(--fg)}
 
@@ -188,30 +209,36 @@ dialog[open]{animation:rise .35s var(--ease)}
 .results .inner{min-width:0}
 .results h2{margin-bottom:8px}
 .result-tabs{display:flex;flex-wrap:wrap;column-gap:20px;margin-bottom:10px;border-bottom:1px solid var(--line)}
-.result-tabs button{padding:6px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--fg-soft);font:600 17px var(--cond);cursor:pointer}
+.result-tabs button{min-height:44px;padding:6px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--fg-soft);font:600 17px var(--cond);cursor:pointer}
 .result-tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--stat)}
 .result-filters{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px;font:16px var(--cond)}
 .result-filters label{display:flex;align-items:center;gap:8px}
 .result-filters label[hidden]{display:none}
-.result-filters select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+.result-filters select{min-height:44px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
 .result-scroll{overflow-x:auto;max-width:100%}
 .result-scroll:focus-visible{outline-offset:-2px}
-.results table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px;line-height:1.25;font-variant-numeric:tabular-nums}
+.results table{border-collapse:collapse;width:100%;min-width:600px;font-size:16px;line-height:1.18;font-variant-numeric:tabular-nums}
 .results [data-view="regression"] table{min-width:460px}
 .results caption{text-align:left;padding:0 0 6px;font-weight:500}
 .results thead{border-block:1px solid var(--fg-soft)}
 .results tbody{border-bottom:1px solid var(--fg-soft)}
 .results .result-rule{border-top:1px solid var(--line)}
 .results th,.results td{padding:4px 10px;text-align:right;white-space:nowrap}
-.results th{font:500 16px/1.2 var(--cond)}
+.results th{font:500 17px/1.2 var(--cond)}
 .results th:first-child{text-align:left}
 .results sup{font-size:.7em;line-height:0;color:var(--stat)}
 .result-se{display:block;color:var(--fg-soft);font-size:.9em}
 .result-preferred{background:color-mix(in srgb,var(--stat) 11%,transparent)}
-.result-note{max-width:none;margin:8px 0 0;line-height:1.35}
+.result-note{max-width:none;margin:8px 0 0;font-size:16px;line-height:1.3}
 .result-downloads{display:flex;flex-wrap:wrap;gap:2px 13px;margin-top:9px;font:16px/1.35 var(--cond)}
+.result-downloads>*{display:inline-flex;align-items:center;min-height:44px}
 .result-downloads strong{font-weight:600;color:var(--fg-soft)}
 .result-scroll-hint{display:none}
+@media (min-width:1040px){
+ .result-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:4px;margin-bottom:9px;border-bottom:1px solid var(--line)}
+ .result-tabs{margin:0;border-bottom:0}
+ .result-filters{margin:0}
+}
 @media (min-width:861px){
  .results .inner{min-height:604px}
 }
@@ -246,14 +273,13 @@ dialog[open]{animation:rise .35s var(--ease)}
 :root{--spring:cubic-bezier(.34,1.42,.5,1)}
 [data-anim]{opacity:0;transform:translateY(22px);filter:blur(3px);transition:opacity .7s var(--ease),transform .8s var(--ease),filter .7s var(--ease);transition-delay:calc(var(--i,0)*85ms)}
 .stop.in [data-anim]{opacity:1;transform:none;filter:none}
-/* sliding pill thumb */
-.pill{position:relative;isolation:isolate}
-.pill .thumb{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:999px;background:var(--fg);z-index:-1;transition:left .45s var(--spring),width .45s var(--spring),background .6s}
-.pill button[aria-pressed="true"]{background:transparent!important}
-.pill button{transition:color .35s var(--ease)}
+/* The fill and text switch immediately. Only the underline travels. */
+.pill{position:relative}
+.pill .pill-indicator{position:absolute;bottom:6px;left:0;height:2px;border-radius:2px;background:var(--irr);pointer-events:none;transition:left .2s var(--ease),width .2s var(--ease)}
 /* step indicator */
 #steps{position:relative}
-#steps .ind{position:absolute;top:0;height:3px;background:var(--palm);transition:left .5s var(--spring),width .5s var(--spring)}
+#steps .ind{position:absolute;top:0;height:3px;background:var(--palm);pointer-events:none;z-index:1;transition:left .5s var(--spring),width .5s var(--spring)}
+#steps .ind.cross-row{transition:none}
 .steps button{border-top-color:var(--line)!important}
 /* timeline card slides in the travel direction */
 @keyframes slideX{from{opacity:0;transform:translateX(calc(var(--dir,1)*34px))}to{opacity:1;transform:none}}
@@ -291,10 +317,6 @@ dialog[open]{animation:rise .35s var(--ease)}
 /* compare */
 .compare .knob{transition:transform .3s var(--spring),box-shadow .3s}
 .compare .knob:hover,.compare.dragging .knob{transform:translate(-50%,-50%) scale(1.12);box-shadow:0 6px 18px rgba(0,0,0,.25)}
-/* ranking */
-.rank li{will-change:transform}
-.rank li .bar{transition:width .9s var(--ease)}
-.rank li .why{animation:rise .5s var(--ease) both}
 /* questions */
 .q textarea{transition:border-color .3s,box-shadow .3s,background .3s}
 .q textarea:focus{outline:none;border-color:var(--irr);box-shadow:0 0 0 4px color-mix(in srgb,var(--irr) 22%,transparent);background:rgba(255,255,255,.1)}
@@ -315,11 +337,15 @@ body.deep{--focus:#F7F7F3}
 :focus-visible{outline-color:var(--focus)}
 #deck{scroll-behavior:auto;scroll-snap-type:y proximity}
 #stops{pointer-events:none}
-#stops button{pointer-events:auto}
-#stops button span{opacity:.78;transform:none}
+#stops button{pointer-events:auto;min-height:44px;font-size:15px}
+#stops button span{opacity:1;transform:none}
+#stops button.on span{font-weight:600}
 #section-picker{display:none}
+#navbtns{align-items:center}
+.shortcut-cue{color:var(--fg-soft);font:16px var(--cond);margin-right:6px}
 #navbtns button:disabled{opacity:.48;cursor:default;transform:none}
 .pill button,.legend,.mapbtn,#navbtns button,.keyline,.rank-unit,.restricted{font-size:16px}
+.pill button,.mapbtn,#navbtns button,.actions button,.layers button,.steps button,summary{min-height:44px}
 .sig,#toast{color:var(--stat)}
 .q textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .season{margin-top:10px}
@@ -327,14 +353,15 @@ body.deep{--focus:#F7F7F3}
 /* Reveal the current model as a whole; each plot is always drawn at its final values. */
 #s5 .chartwrap{gap:32px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
 svg.chart{height:300px;display:block;overflow:hidden}
-svg.chart text{font-size:16px}
+svg.chart text{font-size:18px}
 svg.chart text.A{fill:var(--dust)}
 svg.chart text.B{fill:var(--stat)}
-.chart-key{display:flex;gap:18px;flex-wrap:wrap;font:16px var(--cond)}
-.chart-key span::before{content:"";display:inline-block;width:20px;height:3px;margin:0 7px 4px 0;background:var(--dust)}
-.chart-key span+span::before{background:var(--irr)}
-.effect{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-family:var(--cond)}
-.readout .num{font-size:52px}
+svg.chart .lnB{stroke-dasharray:8 5}
+.chart-key{display:flex;gap:18px;flex-wrap:wrap;font:18px var(--cond)}
+.chart-key span::before{content:"";display:inline-block;width:24px;margin:0 8px 4px 0;border-top:3px solid var(--dust)}
+.chart-key span+span::before{border-top:3px dashed var(--irr)}
+.effect{margin:5px 0 8px;font:500 clamp(24px,2.55vw,36px)/1.15 var(--serif)}
+.effect strong{font-weight:700}
 .readout .p{display:block;font-size:20px}
 .controls{margin-bottom:12px}
 
@@ -343,8 +370,9 @@ svg.chart text.B{fill:var(--stat)}
 .tl .base,.tl .fill{top:49px;left:calc(100% / 12);right:calc(100% / 12)}
 .tl .fill{max-width:calc(100% * 5 / 6)}
 .tl button{position:relative;transform:none;gap:3px;padding:0 2px 5px}
-.tl button b{height:40px;line-height:1.1;display:grid;place-items:center}
+.tl button b{height:40px;font-size:18px;line-height:1.1;display:grid;place-items:center}
 .card{min-height:210px}
+.card .src{font-size:16px;line-height:1.3}
 .data-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 42px;grid-template-areas:"summary figure" "layers figure" "detail figure";align-items:start;align-content:start;grid-template-rows:auto auto 1fr}
 .data-grid>p{grid-area:summary;margin:0}
 .layers{grid-area:layers;display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -363,35 +391,44 @@ svg.chart text.B{fill:var(--stat)}
 .stepbody .thumb{height:auto;max-height:270px;object-fit:contain;object-position:left;cursor:default;border:0;border-radius:0}
 .stepbody .thumb:hover{transform:none;box-shadow:none}
 .figure-button{display:block;text-align:left;border:0;padding:0;background:none;cursor:zoom-in}
-.figure-button .mapbtn{display:inline-flex;align-items:center}
+.figure-button .mapbtn{display:inline-flex;align-items:center;margin:0 0 8px}
 .eq .katex{font-size:clamp(.85em,1.45vw,1.14em)}
 .eq{overflow-x:auto}
-dialog form{gap:10px;flex-wrap:wrap}
-dialog img{max-height:calc(94svh - 100px);width:100%;object-fit:contain}
 
 /* Coverage comparison */
-.coverage-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 32px;grid-template-areas:"heading heading" "map summary" "map keys";grid-template-rows:auto auto 1fr}
+.coverage-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 32px;grid-template-areas:"heading heading" "map stats" "map validation" "map keys" "map more";grid-template-rows:auto auto auto auto 1fr}
 .coverage-grid h2{grid-area:heading}
-.coverage-summary{grid-area:summary}
+.coverage-validation{grid-area:validation}
 .coverage-map{grid-area:map}
 .coverage-keys{grid-area:keys}
-.compare{max-width:500px;touch-action:pan-y;margin:0}
+.coverage-more{grid-area:more;justify-self:start;align-self:start}
+.compare{--tag-inset:12px;max-width:500px;touch-action:pan-y;margin:0}
+.coverage-readout{display:flex;max-width:500px;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin:0 0 6px;color:var(--fg);font:600 17px var(--cond)}
+.coverage-readout span span{font-weight:400}
+.compare .tag{pointer-events:none}
 .compare .knob{left:clamp(27px,var(--pos),calc(100% - 27px));width:46px;height:46px;z-index:1;line-height:1}
 .compare .knob span{font-size:21px;align-self:end}
 .compare .knob small{font-size:13px;align-self:start}
 .compare .knob:focus-visible{outline-offset:1px;box-shadow:0 0 0 5px var(--paper)}
-.stat-row{gap:22px;margin:0 0 14px}
+.stat-row{grid-area:stats;gap:24px;margin:0 0 14px}
 .stat-row div{min-width:0}
+.stat-row span+span{font-size:17px;color:var(--fg)}
 .map-key{margin-bottom:8px}
-.map-key strong{font:600 17px var(--cond)}
+.map-key h3{margin:0;font:600 17px var(--cond)}
 .legend{font-family:var(--cond);gap:0 12px}
+.coverage-map .actions button{transition:transform .3s var(--spring),border-color .3s}
+.coverage-map .actions button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
 
 /* Rankings and agenda */
-#rankcap{margin:8px 0;max-width:none}
-.rank-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:26px}
-.rank-aside{padding-top:23px}
-.rank-unit{text-align:right;font-family:var(--cond);color:var(--fg-soft)}
+#rankcap{min-height:2.6em;margin:8px 0;max-width:none;font-size:16px;line-height:1.3}
+.rank-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);grid-template-areas:"list aside";gap:26px}
+.rank-aside{grid-area:aside;padding-top:26px}
+.rank-list{grid-area:list;min-width:0}
+.rank-meta{display:flex;justify-content:space-between;gap:0 12px;font:16px/1.25 var(--cond);color:var(--fg-soft);margin-bottom:3px}
+.rank-stage{position:relative;display:grid}
 .rank{max-width:none;margin:0}
+.rank-stage .rank{grid-area:1/1;align-self:start}
+.rank[aria-hidden="true"]{visibility:hidden;pointer-events:none}
 .rank li{grid-template-columns:22px minmax(125px,1.2fr) minmax(24px,1fr) 55px;gap:0 10px;padding:3px 0;line-height:1.18}
 .rank li .why{grid-column:2/5;margin:2px 0 0;font-family:var(--cond);font-size:16px}
 .rank li.acted .pn,.restricted{color:var(--restriction)}
@@ -399,42 +436,52 @@ dialog img{max-height:calc(94svh - 100px);width:100%;object-fit:contain}
 .restricted{font:500 16px var(--cond);margin-inline-start:5px}
 .agenda-header{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:start}
 .agenda-header .actions{grid-area:1/2/3/3;margin:0}
-.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;columns:auto}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;columns:auto}
+.qs .q{display:flex;flex-direction:column}
+.qs textarea{margin-top:auto}
 .q{margin:0 0 10px}
 .q textarea{min-height:48px}
 #other-qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:10px}
 summary{cursor:pointer;width:fit-content}
 
+@media (min-width:861px){
+ .coverage-validation summary{display:none}
+}
 @media (min-width:861px) and (max-height:800px){
  .stop{padding-block:32px 64px}
  h2{font-size:40px;margin-bottom:12px}
  .steps{margin:12px 0 14px}
  .stepbody{min-height:310px}
- .compare{max-width:460px}
+ .compare,.coverage-readout{max-width:460px}
+ .results th,.results td{padding-block:3px}
 }
 @media (max-width:860px){
  #s5 .chartwrap,.data-grid,.rank-layout,.qs,#other-qs,.agenda-header{grid-template-columns:minmax(0,1fr)}
  .agenda-header .actions{grid-area:auto;margin:0 0 12px}
- .data-grid{grid-template-areas:"summary" "layers" "figure" "detail";grid-template-rows:auto}
- .coverage-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "summary" "map" "keys";grid-template-rows:auto}
+ .data-grid{grid-template-areas:"summary" "layers" "detail" "figure";grid-template-rows:auto}
+ .coverage-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "stats" "map" "keys" "validation" "more";grid-template-rows:auto}
  .coverage-keys{margin-top:12px}
+ .rank-layout{grid-template-areas:"aside" "list"}
+ .rank[aria-hidden="true"]{position:absolute;inset:0 0 auto}
  .rank li{grid-template-columns:22px minmax(0,1fr) 52px}
+ .rank li .barw{display:block;grid-column:2;grid-row:2;margin:2px 0 3px}
+ .rank li .bar{height:4px}
+ .rank li .v{grid-column:3;grid-row:1}
  .rank li .why{grid-column:2/4}
  .rank-aside{padding-top:0}
  .inner.surface,.stepbody{gap:16px}
- .card{min-height:290px;gap:10px}
+ .card{min-height:290px;gap:10px;align-content:start}
  .stepbody{min-height:0}
 }
 @media (max-width:600px){
  #deck{height:calc(100svh - 68px - env(safe-area-inset-bottom));scroll-snap-type:y proximity}
  .stop{min-height:calc(100svh - 68px - env(safe-area-inset-bottom));padding:24px 18px 28px;align-items:flex-start}
- #shaft,#stops,#depth{display:none}
+ #shaft,#stops,#depth,.shortcut-cue{display:none}
  #navbtns{inset:auto 0 0;min-height:calc(68px + env(safe-area-inset-bottom));padding:8px 18px calc(8px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;background:var(--bg);border-top:1px solid var(--line)}
  #section-picker{display:block;min-width:0;width:100%;font:17px var(--cond);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px}
  #navbtns button,#section-picker,.pill button,.layers button,.steps button,.mapbtn,.actions button,summary,dialog button,dialog a{min-height:44px}
- dialog a{display:flex;align-items:center}
  summary{line-height:44px}
- .tl button b{font-size:15px}
+ .tl button b{font-size:16px}
  .tl button{min-width:44px}
  body{font-size:17px;line-height:1.48}
  .lede{font-size:18px}
@@ -445,19 +492,42 @@ summary{cursor:pointer;width:fit-content}
  .card .when{font-size:29px}
  .steps button{flex:1 1 90px}
  .eqbox{padding:12px}
- .coverage-summary p{margin-bottom:9px}
+ .coverage-validation p{margin-bottom:9px}
+ .map-key{margin-bottom:5px}
+ .compare{--tag-inset:7px}
  .compare .tag{font-size:14px;top:7px;padding:2px 5px}
  .compare .tag.l{left:7px}.compare .tag.r{right:7px}
+ .coverage-readout{font-size:16px}
+ .coverage-keys .legend{font-size:16px;line-height:1.4}
+ .stat-row .num{font-size:36px}
+ .stat-row{margin-bottom:8px}
  #s5 .chartwrap{gap:8px}
  svg.chart{height:238px}
+ svg.chart text,.chart-key{font-size:16px}
  .controls{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 8px}
  .controls .pill{margin-top:0}
- .layer-figure .nest{width:min(100%,298px)}
- #layer-detail{min-height:0}
- .stepbody .thumb{max-height:200px}
+ .layer-figure .nest{width:min(100%,278px)}
+ #layer-detail{min-height:80px;line-height:1.3}
+ #layer-detail p{margin-bottom:0}
+ .stepbody .thumb{max-height:174px}
+ .stepbody>div:first-child p{margin-bottom:4px}
  .q p{line-height:1.4}
  .qs{gap:8px}
  .rank-layout{gap:14px}
+ .rank-aside p{margin-bottom:7px}
+ .rank-aside .mapbtn{margin-top:2px}
+ #rankcap{min-height:0}
+ .agenda-header>p{margin-bottom:10px}
+ .qs .q{margin-bottom:4px}
+ dialog form{display:grid;grid-template-columns:max-content 1fr max-content;gap:2px 9px}
+ #lbcap{grid-column:1/-1;font-size:20px}
+ .zoom-modes{padding:0}
+ #lbfull{justify-self:center;font-size:16px}
+ .map-dialog-body{display:block}
+ .map-image-frame{height:auto;aspect-ratio:2000/1414}
+ .map-image-frame.zoomed{height:min(50svh,400px);aspect-ratio:auto}
+ .map-dialog-key{border-inline-start:0;border-top:1px solid #d8dbd2;font-size:16px}
+ .map-dialog-key ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
 }
 @media (prefers-reduced-motion:reduce){
  .mapbtn:hover,.actions button:hover,#navbtns button:hover,.compare .knob:hover{transform:none}
@@ -470,7 +540,7 @@ summary{cursor:pointer;width:fit-content}
 <div id="shaft" aria-hidden="true"><div class="water"></div></div>
 <nav id="stops" aria-label="Sections"></nav>
 <div id="depth" aria-live="polite"></div>
-<nav id="navbtns" aria-label="Section navigation"><button id="prev">Previous</button><select id="section-picker" aria-label="Current section and section picker"></select><button id="next">Next</button></nav>
+<nav id="navbtns" aria-label="Section navigation"><span class="shortcut-cue">← / → to change sections</span><button id="prev">Previous</button><select id="section-picker" aria-label="Current section and section picker"></select><button id="next">Next</button></nav>
 
 <main id="deck">
 
@@ -481,13 +551,13 @@ summary{cursor:pointer;width:fit-content}
    <div class="kicker">GPEC 443: GIS &amp; Spatial Data Analysis, final paper</div>
    <h1>Pumping the Desert</h1>
    <p class="lede opening-question">Where in Morocco is irrigated land sitting in arid zones far from rivers and canals, and so likely running on groundwater? And do the provinces that restricted watermelon stand out?</p>
-   <p>Irrigation in arid cells far from mapped rivers and canals indicates likely groundwater dependence.</p>
+   <p>In arid cells, irrigation far from mapped waterways points to likely groundwater use.</p>
    <p class="small">1 km grid, 408,615 cells, 2023/24 season, after the 2022 restrictions.</p>
   </div>
   <figure class="photo">
    <div class="photo-pair" id="pp">
     <img src="assets/photo_dying.jpg" alt="Dying date palms with brown crowns in front of a desert escarpment">
-    <img class="alt" src="assets/photo_living.jpg" alt="A green oasis valley with palms and fields below a mud-brick village">
+    <img class="alt" src="assets/photo_living.jpg" alt="A green oasis valley with palms and fields below a mud-brick village" aria-hidden="true">
    </div>
    <div class="pill" role="group" aria-label="Photo"><button aria-pressed="true" data-ph="0">Near Foum Zguid, Tata</button><button aria-pressed="false" data-ph="1">A living oasis</button></div>
    <figcaption id="phcap">Dying palm grove near Foum Zguid, Tata Province. Road trip, summer 2024.</figcaption>
@@ -517,6 +587,12 @@ summary{cursor:pointer;width:fit-content}
      <button aria-pressed="false" data-l="tile" aria-controls="layer-detail">Aridity</button>
      <button aria-pressed="false" data-l="line" aria-controls="layer-detail">Waterways</button>
    </div>
+   <div id="layer-detail" aria-live="polite">
+    <div data-layer-detail="px" hidden><strong>Irrigation, GMIA-NEXT (2023/24)</strong><p>Global Map of Irrigation Areas, next generation. 1,369 pixels per cell, irrigated if probability is 50% or more.</p></div>
+    <div data-layer-detail="cell"><strong>The grid cell</strong><p>408,615 cells, Lambert azimuthal equal-area projection. The unit of analysis.</p></div>
+    <div data-layer-detail="tile" hidden><strong>Aridity, TerraClimate (2000 to 2024)</strong><p>Rain divided by potential evaporation. Hyper-arid below 0.05, arid below 0.20.</p></div>
+    <div data-layer-detail="line" hidden><strong>Rivers (ArcAtlas) and canals (OpenStreetMap)</strong><p>Distance from cell center to the nearest one. The buffers are 5 and 10 km.</p></div>
+   </div>
    <div class="layer-figure">
     <svg class="nest" viewBox="0 0 400 400" role="img" aria-label="Schematic: a roughly 4 km aridity tile contains 16 one-kilometre cells. One cell shows 30 metre pixels. A dashed line shows distance from the cell center to a river.">
    <g id="nTile"><rect x="10" y="10" width="380" height="380" fill="#E3C58E" stroke="#22261F" stroke-width="3"/></g>
@@ -534,12 +610,6 @@ summary{cursor:pointer;width:fit-content}
    </g>
     </svg>
     <p class="small">Schematic. Green pixels are irrigated. Blue dashes show distance from the cell center to a river.</p>
-   </div>
-   <div id="layer-detail" aria-live="polite">
-    <div data-layer-detail="px" hidden><strong>Irrigation, GMIA-NEXT (2023/24)</strong><p>Global Map of Irrigation Areas, next generation. 1,369 pixels per cell, irrigated if probability is 50% or more.</p></div>
-    <div data-layer-detail="cell"><strong>The grid cell</strong><p>408,615 cells, Lambert azimuthal equal-area projection. The unit of analysis.</p></div>
-    <div data-layer-detail="tile" hidden><strong>Aridity, TerraClimate (2000 to 2024)</strong><p>Rain divided by potential evaporation. Hyper-arid below 0.05, arid below 0.20.</p></div>
-    <div data-layer-detail="line" hidden><strong>Rivers (ArcAtlas) and canals (OpenStreetMap)</strong><p>Distance from cell center to the nearest one; 5 and 10 km buffers.</p></div>
    </div>
   </div>
  </div>
@@ -559,34 +629,39 @@ summary{cursor:pointer;width:fit-content}
 <section class="stop" data-name="Blind spot" data-bg="#CBD0CC">
  <div class="inner coverage-grid">
   <h2>The irrigation map has a coverage gap in Tata and Zagora</h2>
-  <div class="coverage-summary">
-   <div class="stat-row"><div><span class="num">0</span><span>valid pixels in Tata</span></div><div><span class="num">0.067%</span><span>of Zagora covered</span></div></div>
-   <p class="small">The land-cover map provides a stand-in. In hyper-arid land, rain cannot grow crops, so crop and tree cover there must be irrigated. Where both maps exist, they agree at r = 0.62 (338 hyper-arid cells).</p>
-   <p class="small">GMIA-NEXT only scores land it first maps as cropland. Across the southeast oasis belt it has no estimate at all.</p>
-  </div>
+  <div class="stat-row"><div><span class="num">0</span><span>valid pixels in Tata</span></div><div><span class="num">0.067%</span><span>of Zagora covered</span></div></div>
   <div class="coverage-map">
+   <div class="coverage-readout" role="group" aria-label="Map layers shown">
+    <span data-coverage="irrigation">GMIA-NEXT 2023/24 <span></span></span>
+    <span data-coverage="land-cover">10 m land cover 2023 <span></span></span>
+   </div>
    <div class="compare" id="cmp" style="--pos:55%">
     <img src="assets/se_lc.jpg" alt="Land cover crops and trees in southeast Morocco, many patches inside Tata and Zagora">
     <img class="top" src="assets/se_gmia.jpg" alt="GMIA-NEXT irrigation for the same area, almost entirely without data in Tata and Zagora">
-    <span class="tag l">GMIA-NEXT 2023/24</span><span class="tag r">10 m land cover 2023</span>
-    <div class="bar"></div>
+    <span class="tag l" aria-hidden="true">GMIA-NEXT 2023/24</span><span class="tag r" aria-hidden="true">10 m land cover 2023</span>
+    <div class="bar" aria-hidden="true"></div>
     <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Compare the two maps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span aria-hidden="true">&#8596;</span><small aria-hidden="true">Drag</small></div>
     <span class="pl" id="plT">Tata</span><span class="pl" id="plZ">Zagora</span>
    </div>
    <div class="actions">
-    <button type="button" data-reveal="100">Show irrigation map</button>
-    <button type="button" data-reveal="0">Show land cover</button>
+    <button type="button" data-reveal="100" aria-controls="cmp" aria-pressed="false">Show irrigation map</button>
+    <button type="button" data-reveal="0" aria-controls="cmp" aria-pressed="false">Show land cover</button>
    </div>
   </div>
   <div class="coverage-keys">
-   <div class="map-key"><strong>Irrigation map key</strong>
+   <div class="map-key" data-key="irrigation" role="group" aria-labelledby="irrigation-key"><h3 id="irrigation-key">GMIA-NEXT 2023/24 key</h3>
    <div class="legend"><span><i style="background:#9AA0A6"></i>No GMIA-NEXT estimate</span><span><i style="background:#E7DCC3"></i>Land, no irrigation</span><span><i style="background:#7FB77E"></i>Under 5%</span><span><i style="background:#2F6B45"></i>5 to 25%</span><span><i style="background:#123B26"></i>25% or more of the cell</span></div>
    </div>
-   <div class="map-key"><strong>Land-cover key</strong>
+   <div class="map-key" data-key="land-cover" role="group" aria-labelledby="land-cover-key"><h3 id="land-cover-key">10 m land cover 2023 key</h3>
    <div class="legend"><span><i style="background:linear-gradient(90deg,#7FB77E 33%,#2F6B45 33% 66%,#123B26 66%)"></i>Crop and tree cover</span><span><i style="background:#E7DCC3"></i>Other land</span></div>
    </div>
-   <button class="mapbtn" data-map="fig1">Open the full coverage map</button>
   </div>
+  <details class="coverage-validation" id="coverage-validation" open>
+   <summary>Coverage and proxy validation</summary>
+   <p class="small">The land-cover map provides a stand-in. In hyper-arid land, rain cannot grow crops, so crop and tree cover there must be irrigated. Where both maps exist, they agree at r = 0.62 (338 hyper-arid cells).</p>
+   <p class="small">GMIA-NEXT only scores land it first maps as cropland. Across the southeast oasis belt it has no estimate at all.</p>
+  </details>
+  <button class="mapbtn coverage-more" data-map="fig1">Open the full coverage map</button>
  </div>
 </section>
 
@@ -605,7 +680,7 @@ summary{cursor:pointer;width:fit-content}
      <div class="pill" role="group" aria-label="Water layer"><button aria-pressed="true" data-w="canal">Rivers and canals</button><button aria-pressed="false" data-w="river">Rivers only</button></div>
      <div class="pill" role="group" aria-label="Cutoff"><button aria-pressed="true" data-c="5">5 km</button><button aria-pressed="false" data-c="10">10 km</button></div>
     </div>
-    <div class="readout"><div class="small">Difference in the near-to-far drop (H1, two-tailed)</div><div class="effect"><span class="num" id="est"></span> <span>percentage points</span></div><div class="p" id="pv"></div><p class="small" id="fitnote"></p></div>
+    <div class="readout"><div class="small">Near-to-far comparison (H1, two-tailed)</div><p class="effect" aria-live="polite" aria-atomic="true">The predicted drop is <strong id="est"></strong> percentage points smaller in arid cells.</p><div class="p" id="pv"></div><p class="small" id="fitnote"></p></div>
    </div>
   </div>
   <p class="small" style="margin-top:12px">Ordinary least squares on 408,531 cells; standard errors clustered by province (69). Lines show predicted irrigated share from the interaction model. Continuous version (aridity × log distance): p &lt; 0.001.</p>
@@ -616,15 +691,17 @@ summary{cursor:pointer;width:fit-content}
 <section class="stop results" data-name="Full results" data-bg="#26354A">
  <div class="inner">
   <h2>Full results</h2>
-  <div id="result-tabs" class="result-tabs" role="tablist" aria-label="Results tables">
-   <button role="tab" data-view="regression">Regression</button>
-   <button role="tab" data-view="interactions">Interaction tests</button>
-   <button role="tab" data-view="cutoffs">Cutoff fit</button>
-   <button role="tab" data-view="land-cover">Land cover</button>
-  </div>
-  <div class="result-filters">
-   <label>Sample <select id="result-sample"><option value="all">Full sample</option><option value="coverage_ge_1pct">Provinces with ≥1% coverage</option></select></label>
-   <label>Distance to <select id="result-distance"><option value="river_or_canal">Rivers and canals</option><option value="river">Rivers only</option></select></label>
+  <div class="result-toolbar">
+   <div id="result-tabs" class="result-tabs" role="tablist" aria-label="Results tables">
+    <button role="tab" data-view="regression">Regression</button>
+    <button role="tab" data-view="interactions">Interaction tests</button>
+    <button role="tab" data-view="cutoffs">Cutoff fit</button>
+    <button role="tab" data-view="land-cover">Land cover</button>
+   </div>
+   <div class="result-filters">
+    <label>Sample <select id="result-sample"><option value="all">Full sample</option><option value="coverage_ge_1pct">Provinces with ≥1% coverage</option></select></label>
+    <label>Distance to <select id="result-distance"><option value="river_or_canal">Rivers and canals</option><option value="river">Rivers only</option></select></label>
+   </div>
   </div>
   <p class="result-scroll-hint">Scroll the table for more columns.</p>
   <div id="result-panel" role="tabpanel" tabindex="0"></div>
@@ -655,14 +732,20 @@ summary{cursor:pointer;width:fit-content}
  <div class="inner">
   <h2>Province rankings depend on the mapping rule</h2>
   <div class="pill" role="group" aria-label="Ranking"><button aria-pressed="true" data-r="h10">10 m land-cover proxy</button><button aria-pressed="false" data-r="g5">National irrigation map</button></div>
-  <p class="small" id="rankcap" aria-live="polite"></p>
+  <p class="small" id="rankcap"></p>
   <div class="rank-layout">
-   <div><div class="rank-unit">Area (km²)</div><ol class="rank" id="rank"></ol></div>
    <aside class="rank-aside">
-    <p id="rankfinding"></p>
-    <p class="keyline"><i></i>Province with a watermelon restriction, 2022 to 2023.</p>
+    <p id="rankfinding" aria-live="polite"></p>
     <button class="mapbtn" data-map="fig6">Open the ranking map</button>
+    <p class="keyline"><i></i>Province with a watermelon restriction, 2022 to 2023.</p>
    </aside>
+   <div class="rank-list">
+    <div class="rank-meta"><span>Up to 10 provinces with positive mapped area</span><span>Area (km²)</span></div>
+    <div class="rank-stage" id="rank">
+     <ol class="rank" data-rank="h10" role="list" aria-label="10 m land-cover ranking"></ol>
+     <ol class="rank" data-rank="g5" role="list" aria-label="National irrigation ranking" aria-hidden="true" inert></ol>
+    </div>
+   </div>
   </div>
   <p class="small season">2023/24 post-restriction season. Irrigation in arid cells far from mapped rivers and canals indicates likely groundwater dependence.</p>
  </div>
@@ -683,7 +766,27 @@ summary{cursor:pointer;width:fit-content}
 
 </main>
 
-<dialog id="lb" aria-labelledby="lbcap"><form method="dialog"><span id="lbcap"></span><a id="lbfull" target="_blank" rel="noopener">Full-size image</a><button autofocus>Close</button></form><img id="lbimg" alt=""></dialog>
+<dialog id="lb" aria-labelledby="lbcap">
+ <form method="dialog">
+  <span id="lbcap"></span>
+  <div class="zoom-modes" role="group" aria-label="Map view">
+   <button id="lbfit" type="button" aria-pressed="true" aria-controls="lbframe">Fit</button>
+   <button id="lbzoom" type="button" aria-pressed="false" aria-controls="lbframe">Zoom</button>
+  </div>
+  <a id="lbfull" target="_blank" rel="noopener">Full-size image</a>
+  <button autofocus>Close</button>
+ </form>
+ <div class="map-dialog-body">
+  <div id="lbframe" class="map-image-frame" role="region" aria-label="Source map" aria-describedby="lbpan">
+   <span id="lbpan" hidden>In Zoom view, drag the map or use the arrow keys in the map area to pan.</span>
+   <img id="lbimg" width="2000" height="1414" alt="" draggable="false">
+  </div>
+  <aside class="map-dialog-key" aria-label="Map key">
+   <h3>Map key</h3>
+   <div id="lbkey"></div>
+  </aside>
+ </div>
+</dialog>
 
 <script>
 const MAPS={fig1:["assets/fig1_gmia_coverage.jpg","GMIA-NEXT coverage"],fig2:["assets/fig2_irrigated_share.jpg","Irrigated share, 1 km"],fig3:["assets/fig3_aridity_rivers.jpg","Aridity classes and rivers"],fig4:["assets/fig4_distance_water.jpg","Distance to rivers and canals"],fig5:["assets/fig5_tata_zagora.jpg","Tata and Zagora, 10 m land cover"],fig6:["assets/fig6_province_ranking.jpg","Ranking by province"]};
@@ -752,10 +855,12 @@ addEventListener('resize',syncDeck);
 addEventListener('hashchange',followHash);
 prevBtn.onclick=event=>go(cur-1,event.detail===0);
 nextBtn.onclick=event=>go(cur+1,event.detail===0);
-picker.onchange=()=>go(Number(picker.value));
+picker.onchange=()=>go(Number(picker.value),true);
 addEventListener('keydown',event=>{
- if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||document.querySelector('dialog[open]')||
-    event.target.closest('button,a,input,textarea,select,summary,[contenteditable],[role="tablist"],[role="slider"],.result-scroll'))return;
+ if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||document.querySelector('dialog[open]'))return;
+ const onNavButton=event.target===prevBtn||event.target===nextBtn;
+ if(onNavButton&&event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+ if(!onNavButton&&event.target.closest('button,a,input,textarea,select,summary,[contenteditable],[role="tablist"],[role="slider"],#result-panel'))return;
  const destinations={ArrowDown:cur+1,PageDown:cur+1,' ':cur+1,ArrowRight:cur+1,
   ArrowUp:cur-1,PageUp:cur-1,ArrowLeft:cur-1,Home:0,End:secs.length-1};
  if(!Object.hasOwn(destinations,event.key))return;
@@ -817,7 +922,13 @@ function pill(group,attr,fn){const bs=[...group.querySelectorAll('button')];bs.f
 
 /* ---------- photos ---------- */
 const caps=["Dying palm grove near Foum Zguid, Tata Province. Road trip, summer 2024.","A living oasis on the same trip, for contrast. The old oases and the new farms draw on the same aquifer."];
-pill(document.querySelector('.surface .pill'),'ph',v=>{document.getElementById('pp').classList.toggle('flip',v==='1');document.getElementById('phcap').textContent=caps[+v]});
+const photoPair=document.getElementById('pp');
+pill(document.querySelector('.surface .pill'),'ph',v=>{
+ const i=Number(v);
+ photoPair.classList.toggle('flip',i===1);
+ [...photoPair.children].forEach((photo,j)=>photo.setAttribute('aria-hidden',j!==i));
+ document.getElementById('phcap').textContent=caps[i];
+});
 
 /* ---------- timeline ---------- */
 const TL=[
@@ -859,7 +970,7 @@ ST.forEach((d,i)=>{const b=document.createElement('button');b.setAttribute('role
 const methodPanel=document.getElementById('stepbody');
 const selectMethod=configureTabs(sb,methodPanel,showStep);
 function showStep(i){const d=ST[i];selectMethod(i);
- document.getElementById('stepbody').innerHTML=`<div class="swap"><div class="tool">${d.tool}</div><p>${d.b}</p></div>`+(d.m?`<div class="swap"><button class="figure-button" data-map="${d.m}" aria-label="Enlarge map: ${MAPS[d.m][1]}"><img class="thumb" src="${MAPS[d.m][0]}" alt=""><span class="mapbtn">Enlarge map</span></button></div>`:`<div class="swap eqbox"><div class="eq" id="eqMain"></div><div class="eqterms"><div><span class="eqk" data-tex="\\beta_1"></span><span>arid: aridity index below 0.20</span></div><div><span class="eqk" data-tex="\\beta_2"></span><span>far: more than 5 (or 10) km from a river or canal</span></div><div class="hl"><span class="eqk" data-tex="\\beta_3"></span><span>the test: does distance matter differently in dry land?</span></div></div><div class="eq eq-h" id="eqH"></div><div class="small">Two-tailed, α = 0.05. Standard errors clustered by province (G = 69).</div></div>`);if(!d.m)typeset()}
+ document.getElementById('stepbody').innerHTML=`<div class="swap"><div class="tool">${d.tool}</div><p>${d.b}</p></div>`+(d.m?`<div class="swap"><button class="figure-button" data-map="${d.m}" aria-label="Enlarge map: ${MAPS[d.m][1]}"><span class="mapbtn">Enlarge map</span><img class="thumb" src="${MAPS[d.m][0]}" alt=""></button></div>`:`<div class="swap eqbox"><div class="eq" id="eqMain"></div><div class="eqterms"><div><span class="eqk" data-tex="\\beta_1"></span><span>arid: aridity index below 0.20</span></div><div><span class="eqk" data-tex="\\beta_2"></span><span>far: more than 5 (or 10) km from a river or canal</span></div><div class="hl"><span class="eqk" data-tex="\\beta_3"></span><span>the test: does distance matter differently in dry land?</span></div></div><div class="eq eq-h" id="eqH"></div><div class="small">Two-tailed, α = 0.05. Standard errors clustered by province (G = 69).</div></div>`);if(!d.m)typeset()}
 function typeset(){const go=()=>{const K=window.katex;const r=(id,tex)=>{const el=document.getElementById(id);if(!el)return;if(K)K.render(tex,el,{displayMode:true,throwOnError:false});else el.textContent=tex};
  r('eqMain','\\text{irr}_i = \\beta_0 + \\beta_1\\,\\text{arid}_i + \\beta_2\\,\\text{far}_i + {\\color{#2F7A50}\\beta_3\\,(\\text{arid}_i \\times \\text{far}_i)} + \\varepsilon_i');
  r('eqH','H_0\\!:\\ \\beta_3 = 0 \\qquad H_1\\!:\\ \\beta_3 \\neq 0');
@@ -870,30 +981,80 @@ showStep(0);
 /* ---------- compare slider ---------- */
 const cmp=document.getElementById('cmp'),knob=document.getElementById('knob');
 DATA.labels.forEach(l=>{const el=document.getElementById(l.name==='Tata'?'plT':'plZ');el.style.left=(l.fx*100)+'%';el.style.top=(l.fy*100)+'%'});
+const coverageLayers=[
+ {name:'irrigation',tag:cmp.querySelector('.tag.l'),image:cmp.querySelector('img.top')},
+ {name:'land-cover',tag:cmp.querySelector('.tag.r'),image:cmp.querySelector('img:not(.top)')},
+];
+coverageLayers.forEach(layer=>{
+ layer.readout=document.querySelector(`[data-coverage="${layer.name}"]`);
+ layer.key=document.querySelector(`[data-key="${layer.name}"]`);
+});
+const revealButtons=[...document.querySelectorAll('[data-reveal]')];
+const coverageCompact=matchMedia('(max-width: 860px)');
+const coverageValidation=document.getElementById('coverage-validation');
+const syncCoverageValidation=()=>{coverageValidation.open=!coverageCompact.matches};
+coverageCompact.addEventListener('change',syncCoverageValidation);
+syncCoverageValidation();
+let split;
+function placeCoverageTags(){
+ const inset=parseFloat(getComputedStyle(cmp).getPropertyValue('--tag-inset'));
+ for(const [i,layer] of coverageLayers.entries()){
+  const share=i===0?split:100-split;
+  const width=cmp.clientWidth*share/100;
+  layer.tag.style.visibility=share>0&&width>=layer.tag.offsetWidth+2*inset?'visible':'hidden';
+ }
+}
 function setPos(value){
  const p=Math.round(Math.max(0,Math.min(100,value)));
+ if(p===split)return;
+ split=p;
  cmp.style.setProperty('--pos',p+'%');
  knob.setAttribute('aria-valuenow',p);
- knob.setAttribute('aria-valuetext',p+'% irrigation map, '+(100-p)+'% land cover');
+ knob.setAttribute('aria-valuetext',p===0?'10 m land cover only':p===100?'GMIA-NEXT irrigation map only':p+'% irrigation map, '+(100-p)+'% land cover');
+ for(const [i,layer] of coverageLayers.entries()){
+  const share=i===0?p:100-p;
+  layer.readout.hidden=layer.key.hidden=share===0;
+  layer.readout.lastElementChild.textContent=share===100?'· only':`· ${share}%`;
+  layer.image.setAttribute('aria-hidden',share===0);
+ }
+ revealButtons.forEach(button=>button.setAttribute('aria-pressed',p===Number(button.dataset.reveal)));
+ placeCoverageTags();
 }
 setPos(55);
-let dragPointer=null;
+new ResizeObserver(placeCoverageTags).observe(cmp);
+document.fonts.ready.then(placeCoverageTags);
+let drag;
 cmp.addEventListener('pointerdown',event=>{
- if(!event.isPrimary||event.button!==0)return;
- dragPointer=event.pointerId;
+ if(drag||!event.isPrimary||event.button!==0)return;
+ const fromKnob=knob.contains(event.target);
+ drag={id:event.pointerId,x:event.clientX,y:event.clientY,axis:event.pointerType==='mouse'?'x':null,fromKnob};
  cmp.setPointerCapture(event.pointerId);
- cmp.classList.add('dragging');
- move(event);
+ if(drag.axis==='x'){
+  cmp.classList.add('dragging');
+  if(!fromKnob)revealAt(event.clientX);
+ }
 });
-cmp.addEventListener('pointermove',event=>{if(event.pointerId===dragPointer)move(event)});
+cmp.addEventListener('pointermove',event=>{
+ if(event.pointerId!==drag?.id)return;
+ if(!drag.axis){
+  const dx=Math.abs(event.clientX-drag.x),dy=Math.abs(event.clientY-drag.y);
+  if(dx-dy>=8)drag.axis='x';
+  else if(dy-dx>=8)drag.axis='y';
+ }
+ if(drag.axis==='x'){
+  cmp.classList.add('dragging');
+  revealAt(event.clientX);
+ }
+});
 ['pointerup','pointercancel','lostpointercapture'].forEach(type=>cmp.addEventListener(type,event=>{
- if(event.pointerId!==dragPointer)return;
- dragPointer=null;
+ if(event.pointerId!==drag?.id)return;
+ if(type==='pointerup'&&!drag.axis&&!drag.fromKnob&&Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<8)revealAt(event.clientX);
+ drag=null;
  cmp.classList.remove('dragging');
 }));
-function move(event){
+function revealAt(x){
  const rect=cmp.getBoundingClientRect();
- setPos((event.clientX-rect.left)/rect.width*100);
+ setPos((x-rect.left)/rect.width*100);
 }
 knob.addEventListener('keydown',event=>{
  const v=Number(knob.getAttribute('aria-valuenow'));
@@ -902,7 +1063,7 @@ knob.addEventListener('keydown',event=>{
  event.preventDefault();
  setPos(values[event.key]);
 });
-document.querySelectorAll('[data-reveal]').forEach(button=>{
+revealButtons.forEach(button=>{
  button.onclick=()=>setPos(Number(button.dataset.reveal));
 });
 
@@ -913,8 +1074,8 @@ let wsel='canal',csel='5',modelTransition;
 const ch=document.getElementById('chart');
 function renderPlot(t){
  const width=Math.max(240,ch.clientWidth),height=ch.clientHeight;
- const left=42,right=width-16,xNear=left+(right-left)*.2,xFar=left+(right-left)*.8;
- const bottom=height-38,y=v=>bottom-v/32*(bottom-45);
+ const left=50,right=width-16,xNear=left+(right-left)*.2,xFar=left+(right-left)*.8;
+ const bottom=height-36,y=v=>bottom-v/32*(bottom-51);
  const near='Near (≤ '+csel+' km)',far='Far (> '+csel+' km)';
  const percent=v=>v.toFixed(2)+'%';
  ch.setAttribute('viewBox',`0 0 ${width} ${height}`);
@@ -928,17 +1089,17 @@ function renderPlot(t){
 function drawChart(animate=false){
  const t=M[wsel+csel];
  renderPlot(t);
- document.getElementById('est').textContent='+'+t.est.toFixed(1);
+ document.getElementById('est').textContent=t.est.toFixed(1);
  const pv=document.getElementById('pv');
  pv.textContent='p = '+t.p.toFixed(4)+(t.p<.05?', significant':', not significant at 0.05');
  pv.className='p '+(t.p<.05?'sig':'nsig');
- document.getElementById('fitnote').textContent=(wsel==='canal'?'With canals, the 5 km cutoff fits better (higher R², lower AIC and BIC).':'With rivers only, the 10 km cutoff fits better.')+' 95% interval: '+t.ci+' pp. Wetter cells lose irrigation away from water; arid cells barely change.';
+ document.getElementById('fitnote').textContent='95% interval: '+t.ci+' percentage points. '+(wsel==='canal'?'With canals, the 5 km cutoff fits better (higher R², lower AIC and BIC).':'With rivers only, the 10 km cutoff fits better.');
  if(animate)animateModel();
 }
 function animateModel(){
  modelTransition?.cancel();
- if(!motionPreference.matches)modelTransition=document.querySelector('.chartwrap').animate(
-  [{opacity:.68},{opacity:1}],{duration:250,easing:'ease-out'});
+ if(!motionPreference.matches)modelTransition=document.querySelector('.chart-panel').animate(
+  [{opacity:.87},{opacity:1}],{duration:200,easing:'ease-out'});
 }
 pill(document.querySelector('[aria-label="Water layer"]'),'w',v=>{wsel=v;drawChart(true)});
 pill(document.querySelector('[aria-label="Cutoff"]'),'c',v=>{csel=v;drawChart(true)});
@@ -949,13 +1110,50 @@ new ResizeObserver(()=>renderPlot(M[wsel+csel])).observe(ch);
 const ACT={"Zagora":"Cap of 0.5 to 1 ha per holding, October 2022","Tata":"Ban outside oasis zones, November 2022","Guelmim":"Planting ban, January 2023","Errachidia":"Planting ban, February 2023","Tinghir":"Planting ban, December 2023","Chichaoua":"Cap of 5 ha per well, February 2022"};
 const clean=p=>p.replace(/^(Province|Prefecture) (de |d |of )?/,'').replace(/ (Province|Prefecture)$/,'').replace('Fes','Fès');
 const CAP={h10:"Crop and tree cover (km²) in hyper-arid cells more than 10 km from any river or canal. Only nine provinces have hyper-arid land.",g5:"GMIA-NEXT irrigated area (km²) in arid cells more than 5 km from any river or canal. Tata has no estimate."};
-function rank(key){const rows=DATA.prov.filter(d=>d[key]!=null&&d[key]>0).sort((a,b)=>b[key]-a[key]).slice(0,10);const mx=rows[0][key];
+const rankLists=Object.fromEntries([...document.querySelectorAll('[data-rank]')].map(list=>[list.dataset.rank,list]));
+for(const [key,list] of Object.entries(rankLists)){
+ const rows=DATA.prov.filter(d=>d[key]!=null&&d[key]>0).sort((a,b)=>b[key]-a[key]).slice(0,10);
+ const max=rows[0][key];
+ list.innerHTML=rows.map((d,i)=>{
+  const name=clean(d.p),restriction=ACT[name],value=d[key];
+  return `<li class="${restriction?'acted':''}"><span class="r" aria-hidden="true">${i+1}</span><span class="province-name"><span class="pn">${name}</span>${restriction?' <span class="restricted">Restricted</span>':''}</span><span class="barw" aria-hidden="true"><span class="bar" style="width:${(value/max*100).toFixed(1)}%"></span></span><span class="v">${value>=10?value.toFixed(0):value>=1?value.toFixed(1):value.toFixed(2)}</span>${restriction?`<span class="why">${restriction}</span>`:''}</li>`;
+ }).join('');
+}
+let activeRank,rankAnimations=[];
+const rankRowName=row=>row.querySelector('.pn').textContent;
+function rank(key){
+ const incoming=rankLists[key],outgoing=activeRank;
+ if(incoming===outgoing)return;
+ rankAnimations.forEach(animation=>animation.cancel());
+ rankAnimations=[];
+ const oldPositions=new Map(Array.from(outgoing?.children??[],row=>[rankRowName(row),row.getBoundingClientRect().top]));
  document.getElementById('rankcap').textContent=CAP[key];
  document.getElementById('rankfinding').textContent=key==='h10'
-  ?'Tata and Zagora appear in the land-cover ranking.'
+  ?'Zagora and Tata lead the land-cover ranking.'
   :'Taroudant leads the national irrigation ranking.';
- document.getElementById('rank').innerHTML=rows.map((d,i)=>{const nm=clean(d.p);const a=ACT[nm];return `<li class="${a?'acted':''}"><span class="r">${i+1}</span><span class="province-name"><span class="pn">${nm}</span>${a?` <span class="restricted">Restricted</span>`:''}</span><span class="barw"><span class="bar" style="width:0" data-w="${(d[key]/mx*100).toFixed(1)}%"></span></span><span class="v">${d[key]>=10?d[key].toFixed(0):d[key]>=1?d[key].toFixed(1):d[key].toFixed(2)}</span>${a?`<span class="why">${a}</span>`:''}</li>`}).join('');
- requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#rank .bar').forEach(b=>b.style.width=b.dataset.w)))}
+ for(const list of Object.values(rankLists)){
+  list.inert=list!==incoming;
+  if(list.inert)list.setAttribute('aria-hidden','true');
+  else list.removeAttribute('aria-hidden');
+ }
+ activeRank=incoming;
+ if(!outgoing||motionPreference.matches)return;
+ const rows=[...incoming.children];
+ if(rows.some(row=>oldPositions.has(rankRowName(row)))){
+  rankAnimations=rows.map(row=>{
+   const previousTop=oldPositions.get(rankRowName(row));
+   if(previousTop===undefined)return row.animate([{opacity:.7},{opacity:1}],{duration:180,easing:'ease-out'});
+   const delta=previousTop-row.getBoundingClientRect().top;
+   return row.animate([{transform:`translateY(${delta}px)`},{transform:'none'}],{duration:300,easing:'ease-out'});
+  });
+ }else{
+  // Fade the outgoing ink quickly so both sets of numbers spend little time overlapping.
+  rankAnimations=[
+   outgoing.animate([{opacity:1,visibility:'visible'},{opacity:0,visibility:'visible',offset:.32},{opacity:0,visibility:'visible'}],180),
+   incoming.animate([{opacity:0},{opacity:.7,offset:.32},{opacity:1}],180),
+  ];
+ }
+}
 pill(document.querySelector('[aria-label="Ranking"]'),'r',rank);rank('h10');
 
 /* ---------- questions ---------- */
@@ -973,7 +1171,7 @@ const QS=[
 const agenda=[0,1,4,9];
 function question(i){
  const [heading,prompt]=QS[i];
- return `<div class="q"><h3 id="question-${i}">${i+1}. ${heading}</h3><p>${prompt}</p><textarea data-i="${i}" aria-labelledby="question-${i}" placeholder="Notes"></textarea></div>`;
+ return `<div class="q"><h3 id="question-${i}">${i+1}. ${heading}</h3><p id="prompt-${i}">${prompt}</p><textarea data-i="${i}" aria-labelledby="question-${i}" aria-describedby="prompt-${i}" placeholder="Notes"></textarea></div>`;
 }
 document.getElementById('qs').innerHTML=agenda.map(question).join('');
 document.getElementById('other-qs').innerHTML=QS.map((_,i)=>agenda.includes(i)?'':question(i)).join('');
@@ -986,19 +1184,113 @@ document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a
 document.getElementById('clear').onclick=()=>{if(!confirm('Clear all notes?'))return;document.querySelectorAll('.q textarea').forEach(t=>{t.value='';store.set('ta-note-'+t.dataset.i,'')});toast('Notes cleared.')};
 
 /* ---------- lightbox ---------- */
+const tataZagoraKey=['Tata and Zagora','#d92120','outline'];
+const riverKey=['River (ArcAtlas)','#2567ac','line'];
+const canalKey=['Canal (OpenStreetMap)','#05a3a4','line'];
+const bufferKeys=[['5 km buffer edge','#777','line'],['10 km buffer edge','#a952b0','line dashed']];
+const mapKeys={
+ fig1:[
+  ['Valid GMIA-NEXT pixels (% of cell land)',[
+   ['0 (no GMIA-NEXT estimate)','#cfcfcf'],['>0 to <1','#fff0c7'],['1 to <10','#f6b66c'],['10 to <50','#b45b7b'],['50 to 100','#4a1f64'],tataZagoraKey
+  ]]
+ ],
+ fig2:[
+  ['Irrigated land (% of cell land)',[
+   ['0','#f2efe6'],['>0 to <0.5','#c8e9b4'],['0.5 to <2','#7fcebb'],['2 to <5','#41b7c5'],['5 to <25','#235fa8'],['25 to 100','#091b59'],['No GMIA-NEXT estimate','#cfcfcf'],tataZagoraKey
+  ]]
+ ],
+ fig3:[
+  ['Aridity index (P / PET)',[
+   ['Hyper-arid (<0.05)','#8c510b'],['Arid (0.05 to <0.20)','#d08b3e'],['Semi-arid (0.20 to <0.50)','#efcf9c'],['Dry subhumid (0.50 to 0.65)','#cfe3b0'],['Humid (>0.65)','#4d9a52'],['No climate data','#cfcfcf'],riverKey,tataZagoraKey
+  ]]
+ ],
+ fig4:[
+  ['Distance from cell centroid (km)',[
+   ['0 to 5','#fffbe7'],['>5 to 10','#ffe7b1'],['>10 to 25','#f7c179'],['>25 to 50','#e08a5b'],['>50 to 100','#b0574f']
+  ]],
+  ['Waterways and buffers',[riverKey,canalKey,...bufferKeys]]
+ ],
+ fig5:[
+  ['Land cover (Impact Observatory 2023)',[
+   ['Other cover','#eee7cd'],['Cropland','#b35807'],['Tree cover (includes oasis palms)','#1c7837']
+  ]],
+  ['Waterways and buffers',[riverKey,canalKey,...bufferKeys]],
+  ['Outlines',[['Province boundary','#4a4a4a','outline'],['Detail window (6 × 6 km)','#d92120','outline']]]
+ ],
+ fig6:[
+  ['GMIA-NEXT irrigated area (km²)',[
+   ['0','#fff6ed'],['>0 to <1','#fdd49e'],['1 to <5','#fcbb83'],['5 to <25','#f06449'],['25 to <100','#b30101'],['100 or more','#5c0100'],['No GMIA-NEXT estimate','#8f8f8f'],['No cells with index <0.20','#fff']
+  ]],
+  ['10 m crop and tree cover (km²)',[
+   ['0','#f7fcf5'],['>0 to <1','#d9f0d3'],['1 to <5','#a5db9f'],['5 to <25','#5bad61'],['25 to <100','#1d7737'],['No hyper-arid cells','#fff'],tataZagoraKey
+  ]]
+ ]
+};
 const lb=document.getElementById('lb');
+const lbFrame=document.getElementById('lbframe'),lbImage=document.getElementById('lbimg');
+const fitButton=document.getElementById('lbfit'),zoomButton=document.getElementById('lbzoom');
+function zoomMap(zoomed){
+ lbFrame.classList.toggle('zoomed',zoomed);
+ fitButton.setAttribute('aria-pressed',!zoomed);
+ zoomButton.setAttribute('aria-pressed',zoomed);
+ if(zoomed)lbFrame.tabIndex=0;
+ else lbFrame.removeAttribute('tabindex');
+ lbFrame.scrollLeft=zoomed?(lbFrame.scrollWidth-lbFrame.clientWidth)/2:0;
+ lbFrame.scrollTop=zoomed?(lbFrame.scrollHeight-lbFrame.clientHeight)/2:0;
+}
+fitButton.onclick=()=>zoomMap(false);
+zoomButton.onclick=()=>zoomMap(true);
+let pan;
+lbFrame.addEventListener('pointerdown',event=>{
+ if(event.pointerType!=='mouse'||event.button!==0||event.target!==lbImage||!lbFrame.classList.contains('zoomed'))return;
+ pan={id:event.pointerId,x:event.clientX,y:event.clientY,left:lbFrame.scrollLeft,top:lbFrame.scrollTop};
+ lbFrame.setPointerCapture(event.pointerId);
+ lbFrame.classList.add('panning');
+});
+lbFrame.addEventListener('pointermove',event=>{
+ if(event.pointerId!==pan?.id)return;
+ lbFrame.scrollLeft=pan.left+pan.x-event.clientX;
+ lbFrame.scrollTop=pan.top+pan.y-event.clientY;
+});
+lbFrame.addEventListener('lostpointercapture',()=>{
+ pan=null;
+ lbFrame.classList.remove('panning');
+});
+lbFrame.addEventListener('keydown',event=>{
+ if(!lbFrame.classList.contains('zoomed'))return;
+ const steps={ArrowLeft:[-48,0],ArrowRight:[48,0],ArrowUp:[0,-48],ArrowDown:[0,48]};
+ if(!Object.hasOwn(steps,event.key))return;
+ event.preventDefault();
+ const [left,top]=steps[event.key];
+ lbFrame.scrollBy({left,top,behavior:'instant'});
+});
 let opener;
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-map]');
  if(!button)return;
  opener=button;
- const [src,caption]=MAPS[button.dataset.map];
- const img=document.getElementById('lbimg');
- img.src=src;
- img.alt=caption;
+ const map=button.dataset.map;
+ const [src,caption]=MAPS[map];
+ lbImage.src=src;
+ lbImage.alt=caption;
+ document.getElementById('lbkey').replaceChildren(...mapKeys[map].flatMap(([heading,items])=>{
+  const title=document.createElement('h4'),list=document.createElement('ul');
+  title.textContent=heading;
+  for(const [label,color,style=''] of items){
+   const item=document.createElement('li'),swatch=document.createElement('span');
+   swatch.className='swatch '+style;
+   swatch.setAttribute('aria-hidden','true');
+   swatch.style.setProperty('--swatch',color);
+   item.append(swatch,label);
+   list.append(item);
+  }
+  return [title,list];
+ }));
  document.getElementById('lbcap').textContent=caption;
  document.getElementById('lbfull').href=src;
+ zoomMap(false);
  lb.showModal();
+ lb.querySelector('.map-dialog-body').scrollTop=0;
 });
 lb.addEventListener('click',event=>{if(event.target===lb)lb.close()});
 lb.addEventListener('close',()=>opener?.focus({preventScroll:true}));
@@ -1023,28 +1315,59 @@ const entryObserver=new IntersectionObserver(entries=>{
  });
 },{root:deck});
 secs.forEach(section=>entryObserver.observe(section));
-/* sliding pill thumbs */
-document.querySelectorAll('.pill').forEach(p=>{const th=document.createElement('span');th.className='thumb';p.prepend(th);
- const place=()=>{const b=p.querySelector('button[aria-pressed="true"]');if(!b)return;th.style.left=b.offsetLeft+'px';th.style.width=b.offsetWidth+'px'};
- new MutationObserver(place).observe(p,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});place();addEventListener('resize',place);document.fonts&&document.fonts.ready.then(place);
- new IntersectionObserver(()=>place()).observe(p)});
+/* The underline follows selection without animating the active label. */
+document.querySelectorAll('.pill').forEach(group=>{
+ const indicator=document.createElement('span');
+ indicator.className='pill-indicator';
+ indicator.setAttribute('aria-hidden','true');
+ group.prepend(indicator);
+ const place=()=>{
+  const selected=group.querySelector('button[aria-pressed="true"]');
+  indicator.style.left=(selected.offsetLeft+14)+'px';
+  indicator.style.width=(selected.offsetWidth-28)+'px';
+ };
+ new MutationObserver(place).observe(group,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+ new ResizeObserver(place).observe(group);
+ document.fonts.ready.then(place);
+ place();
+});
 /* step indicator */
-const st=document.getElementById('steps');if(st){const ind=document.createElement('span');ind.className='ind';st.prepend(ind);
- const place=()=>{const b=st.querySelector('button[aria-selected="true"]');if(!b)return;ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px';ind.style.top=b.offsetTop+'px'};
- new MutationObserver(place).observe(st,{subtree:true,attributes:true,attributeFilter:['aria-selected']});place();addEventListener('resize',place);document.fonts&&document.fonts.ready.then(place);new IntersectionObserver(()=>place()).observe(st)}
+const st=document.getElementById('steps');
+const indicator=document.createElement('span');
+indicator.className='ind';
+indicator.setAttribute('aria-hidden','true');
+st.prepend(indicator);
+let stepRow,stepGhost,stepFade;
+function placeStepIndicator(){
+ const selected=st.querySelector('button[aria-selected="true"]');
+ const row=selected.offsetTop;
+ const acrossRows=stepRow!==undefined&&stepRow!==row;
+ if(acrossRows&&!motionPreference.matches){
+  stepGhost?.remove();
+  stepFade?.cancel();
+  const ghost=stepGhost=indicator.cloneNode();
+  ghost.classList.add('cross-row');
+  st.prepend(ghost);
+  ghost.animate([{opacity:1},{opacity:0}],175).onfinish=()=>ghost.remove();
+  stepFade=indicator.animate([{opacity:0},{opacity:1}],175);
+ }
+ // Move straight to the new row and crossfade the old and new markers.
+ indicator.classList.toggle('cross-row',acrossRows);
+ indicator.style.left=selected.offsetLeft+'px';
+ indicator.style.width=selected.offsetWidth+'px';
+ indicator.style.top=row+'px';
+ stepRow=row;
+}
+new MutationObserver(placeStepIndicator).observe(st,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+new ResizeObserver(placeStepIndicator).observe(st);
+document.fonts.ready.then(placeStepIndicator);
+placeStepIndicator();
 /* timeline direction */
 const tl=document.getElementById('tl'),card=document.getElementById('tlcard');let last=0;
 tl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=[...tl.querySelectorAll('button')].indexOf(b);card.style.setProperty('--dir',i>=last?1:-1);last=i},true);
 document.getElementById('steps')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=[...st.querySelectorAll('button')].indexOf(b);document.getElementById('stepbody').style.setProperty('--dir',i>=(st._l||0)?1:-1);st._l=i},true);
 /* data layer zoom */
 document.querySelector('.layers')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelector('.nest').classList.toggle('zoom-px',b.dataset.l==='px')});
-/* ranking FLIP + staggered bars */
-const rank=document.getElementById('rank');let rects={};
-document.querySelector('[aria-label="Ranking"]').addEventListener('click',()=>{rects={};rank.querySelectorAll('li').forEach(li=>rects[li.querySelector('.pn').textContent]=li.getBoundingClientRect().top)},true);
-new MutationObserver(()=>{rank.querySelectorAll('li').forEach((li,i)=>{const b=li.querySelector('.bar');if(b)b.style.transitionDelay=(i*55)+'ms';
-  const nm=li.querySelector('.pn').textContent;const top=li.getBoundingClientRect().top;
-  if(!motionPreference.matches&&rects[nm]!=null){const dy=rects[nm]-top;li.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:650,easing:'cubic-bezier(.22,.7,.2,1)'})}
-  else if(!motionPreference.matches){li.animate([{opacity:0,transform:'translateX(-14px)'},{opacity:1,transform:'none'}],{duration:500,delay:i*45,easing:'cubic-bezier(.22,.7,.2,1)',fill:'backwards'})}});rects={}}).observe(rank,{childList:true});
 /* lightbox zoom from the clicked element */
 const lb=document.getElementById('lb');document.addEventListener('click',e=>{const t=e.target.closest('[data-map]');if(!t||motionPreference.matches)return;const r=t.getBoundingClientRect();lb.style.transformOrigin=`${r.left+r.width/2-innerWidth/2+lb.offsetWidth/2}px ${r.top+r.height/2-innerHeight/2+lb.offsetHeight/2}px`});
 })();
