@@ -183,6 +183,48 @@ dialog[open]{animation:rise .35s var(--ease)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   #deck{scroll-behavior:auto}
 }
+
+/* Full results */
+.results .inner{min-width:0}
+.results h2{margin-bottom:8px}
+.result-tabs{display:flex;flex-wrap:wrap;column-gap:20px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.result-tabs button{padding:6px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--fg-soft);font:600 17px var(--cond);cursor:pointer}
+.result-tabs button[aria-selected="true"]{color:var(--fg);border-color:var(--stat)}
+.result-filters{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px;font:16px var(--cond)}
+.result-filters label{display:flex;align-items:center;gap:8px}
+.result-filters label[hidden]{display:none}
+.result-filters select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+.result-scroll{overflow-x:auto;max-width:100%}
+.result-scroll:focus-visible{outline-offset:-2px}
+.results table{border-collapse:collapse;width:100%;min-width:600px;font-size:15px;line-height:1.25;font-variant-numeric:tabular-nums}
+.results [data-view="regression"] table{min-width:460px}
+.results caption{text-align:left;padding:0 0 6px;font-weight:500}
+.results thead{border-block:1px solid var(--fg-soft)}
+.results tbody{border-bottom:1px solid var(--fg-soft)}
+.results .result-rule{border-top:1px solid var(--line)}
+.results th,.results td{padding:4px 10px;text-align:right;white-space:nowrap}
+.results th{font:500 16px/1.2 var(--cond)}
+.results th:first-child{text-align:left}
+.results sup{font-size:.7em;line-height:0;color:var(--stat)}
+.result-se{display:block;color:var(--fg-soft);font-size:.9em}
+.result-preferred{background:color-mix(in srgb,var(--stat) 11%,transparent)}
+.result-note{max-width:none;margin:8px 0 0;line-height:1.35}
+.result-downloads{display:flex;flex-wrap:wrap;gap:2px 13px;margin-top:9px;font:16px/1.35 var(--cond)}
+.result-downloads strong{font-weight:600;color:var(--fg-soft)}
+.result-scroll-hint{display:none}
+@media (min-width:861px){
+ .results .inner{min-height:604px}
+}
+@media (max-width:600px){
+ .result-tabs{gap:0 14px}
+ .result-tabs button,.result-filters select{min-height:44px}
+ .result-filters{gap:8px 12px}
+ .result-filters label{display:grid;gap:2px;min-width:0}
+ .result-filters select{max-width:100%}
+ .result-scroll-hint{display:block;margin:0 0 6px;font:15px var(--cond);color:var(--fg-soft)}
+ .results th,.results td{padding-inline:8px}
+ .result-downloads{gap:8px 13px}
+}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script id="katexjs" defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -571,6 +613,36 @@ summary{cursor:pointer;width:fit-content}
 </section>
 
 <!-- 6 -->
+<section class="stop results" data-name="Full results" data-bg="#26354A">
+ <div class="inner">
+  <h2>Full results</h2>
+  <div id="result-tabs" class="result-tabs" role="tablist" aria-label="Results tables">
+   <button role="tab" data-view="regression">Regression</button>
+   <button role="tab" data-view="interactions">Interaction tests</button>
+   <button role="tab" data-view="cutoffs">Cutoff fit</button>
+   <button role="tab" data-view="land-cover">Land cover</button>
+  </div>
+  <div class="result-filters">
+   <label>Sample <select id="result-sample">__RESULT_SAMPLES__</select></label>
+   <label>Distance to <select id="result-distance">__RESULT_DISTANCES__</select></label>
+  </div>
+  <p class="result-scroll-hint">Scroll the table for more columns.</p>
+  <div id="result-panel" role="tabpanel" tabindex="0"></div>
+  <div class="result-downloads">
+   <strong>Download R outputs (CSV)</strong>
+   <a href="data/results/r_gmia_terms.csv" download>Regression terms</a>
+   <a href="data/results/r_gmia_fit.csv" download>Model fit</a>
+   <a href="data/results/r_interaction_tests.csv" download>Interaction tests</a>
+   <a href="data/results/r_cutoff_fit_comparison.csv" download>Cutoff fit</a>
+   <a href="data/results/r_lc_terms.csv" download>Land-cover terms</a>
+   <a href="data/results/r_lc_fit.csv" download>Land-cover fit</a>
+   <a href="data/results/r_case_means.csv" download>Case means</a>
+  </div>
+  __RESULT_TABLES__
+ </div>
+</section>
+
+<!-- 7 -->
 <section class="stop" data-name="Provinces" data-bg="#22304A">
  <div class="inner">
   <h2>Province rankings depend on the mapping rule</h2>
@@ -588,7 +660,7 @@ summary{cursor:pointer;width:fit-content}
  </div>
 </section>
 
-<!-- 7 -->
+<!-- 8 -->
 <section class="stop" data-name="Questions" data-bg="#1C2740">
  <div class="inner">
   <div class="agenda-header"><h2>Questions for the TA</h2>
@@ -675,7 +747,7 @@ nextBtn.onclick=event=>go(cur+1,event.detail===0);
 picker.onchange=()=>go(Number(picker.value));
 addEventListener('keydown',event=>{
  if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||document.querySelector('dialog[open]')||
-    event.target.closest('button,a,input,textarea,select,summary,[contenteditable],[role="tablist"],[role="slider"]'))return;
+    event.target.closest('button,a,input,textarea,select,summary,[contenteditable],[role="tablist"],[role="slider"],.result-scroll'))return;
  const destinations={ArrowDown:cur+1,PageDown:cur+1,' ':cur+1,ArrowRight:cur+1,
   ArrowUp:cur-1,PageUp:cur-1,ArrowLeft:cur-1,Home:0,End:secs.length-1};
  if(!Object.hasOwn(destinations,event.key))return;
@@ -707,6 +779,29 @@ function configureTabs(group,panel,select){
   });
   panel.setAttribute('aria-labelledby',tabs[i].id);
  };
+}
+
+/* ---------- full results ---------- */
+{
+ const group=document.getElementById('result-tabs'),panel=document.getElementById('result-panel');
+ const sample=document.getElementById('result-sample'),distance=document.getElementById('result-distance');
+ const tabs=[...group.querySelectorAll('[role="tab"]')];
+ let active=0;
+ const updateTabs=configureTabs(group,panel,renderResults);
+ function renderResults(i=active){
+  active=i;
+  const view=tabs[i].dataset.view;
+  updateTabs(i);
+  panel.dataset.view=view;
+  sample.parentElement.hidden=view==='land-cover';
+  distance.parentElement.hidden=view!=='regression';
+  let id=view;
+  if(view!=='land-cover')id+='-'+sample.value;
+  if(view==='regression')id+='-'+distance.value;
+  panel.replaceChildren(document.getElementById(id).content.cloneNode(true));
+ }
+ sample.onchange=distance.onchange=()=>renderResults();
+ renderResults();
 }
 
 /* pill helper */
@@ -910,7 +1005,7 @@ const secs=[...document.querySelectorAll('.stop')];
 secs.forEach(s=>{const inner=s.querySelector('.inner');let els=[...inner.children];
  els=els.flatMap(e=>(e.classList.contains('two')||e.classList.contains('surface'))?[...e.children]:(e.matches('.two > div, .chartwrap > div')?[...e.children]:[e]));
  if(inner.classList.contains('two')||inner.classList.contains('surface'))els=[...inner.children].flatMap(c=>[...c.children]);
- els.forEach((e,i)=>{if(e.matches('script,style,.chartwrap'))return;e.setAttribute('data-anim','');e.style.setProperty('--i',Math.min(i,8))})});
+ els.forEach((e,i)=>{if(e.matches('script,style,template,.chartwrap'))return;e.setAttribute('data-anim','');e.style.setProperty('--i',Math.min(i,8))})});
 /* enter / leave */
 const deck=document.getElementById('deck');
 const entryObserver=new IntersectionObserver(entries=>{
