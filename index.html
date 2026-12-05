@@ -96,15 +96,6 @@ p{margin:0 0 14px;max-width:66ch}
 .layers button{display:grid;grid-template-columns:70px 1fr;gap:14px;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:10px 12px;cursor:pointer;transition:background .18s}
 .layers button[aria-pressed="true"]{border-left-color:var(--focus);background:color-mix(in srgb,var(--fg) 5%,transparent)}
 
-/* ---------- steps ---------- */
-.steps{display:flex;gap:6px;margin:22px 0 18px;flex-wrap:wrap}
-.steps button{flex:1 1 120px;text-align:left;background:none;border:0;border-top:1px solid var(--control-border);padding:12px 4px 4px;cursor:pointer;color:var(--fg-soft)}
-.steps button .num{display:block;font-size:14px}
-.steps button[aria-selected="true"]{color:var(--fg);font-weight:600}
-.stepbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;align-items:start;min-height:300px}
-.tool{font-family:var(--cond);font-size:16px;color:var(--palm);margin-bottom:8px;overflow-wrap:anywhere}
-.thumb{width:100%;border-radius:3px;cursor:zoom-in;display:block;border:1px solid var(--line)}
-
 /* ---------- compare slider ---------- */
 .compare{position:relative;width:100%;max-width:820px;aspect-ratio:1440/1181;margin:8px 0 10px;user-select:none;touch-action:pan-y}
 .compare-raster{position:absolute;inset:0;border-radius:3px;overflow:hidden;background:var(--paper)}
@@ -186,7 +177,7 @@ dialog button{min-height:44px;border:1px solid var(--control-border);background:
   .stop{padding:60px 18px 70px 70px}
   #shaft{left:11px}#stops{left:6px}
   #stops button span{display:none}
-  .surface,.two,.stepbody,.chartwrap{grid-template-columns:minmax(0,1fr)}
+  .surface,.two,.chartwrap{grid-template-columns:minmax(0,1fr)}
   .qs{columns:1}
   .card{grid-template-columns:1fr}
   .rank li{grid-template-columns:26px 1fr 60px}.rank li .barw{display:none}.rank li .why{grid-column:2/4}
@@ -261,7 +252,6 @@ dialog button{min-height:44px;border:1px solid var(--control-border);background:
 .eqterms>div{display:grid;grid-template-columns:44px 1fr;align-items:baseline}
 .eqterms .eqk .katex{font-size:1.15em}
 .eqterms .hl{color:#2E6750;font-weight:500}
-#stepbody > *,#stepbody .eq{min-inline-size:0}
 .eq{max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain}
 .eq:focus-visible{outline-offset:-2px}
 /* Start the display math at the scroll origin, including when it overflows. */
@@ -278,18 +268,10 @@ dialog button{min-height:44px;border:1px solid var(--control-border);background:
 /* The selection fill switches instantly, with the moving underline in its own lane. */
 .pill{padding-block-end:8px}
 .pill .pill-indicator{position:absolute;bottom:3px;left:0;height:3px;border-radius:2px;background:var(--focus);pointer-events:none;transition:left 180ms var(--ease),width 180ms var(--ease)}
-#steps{position:relative}
-#steps .ind{position:absolute;top:0;height:3px;background:var(--focus);pointer-events:none;transition:left 180ms var(--ease),width 180ms var(--ease)}
-@media (max-width:860px){
- #steps .ind{display:none}
- #steps button[aria-selected="true"]{box-shadow:inset 0 2px var(--focus)}
-}
 @keyframes slideX{from{transform:translateX(calc(var(--dir,1)*8px))}to{transform:none}}
-#tlcard .swap,#stepbody .swap{animation:slideX 180ms var(--ease) both}
-#tlcard:focus-within .swap,#stepbody:focus-within .swap{animation:none}
+#tlcard .swap,.method-text .swap{animation:slideX 180ms var(--ease) both}
+#tlcard:focus-within .swap,.method-text:focus-within .swap{animation:none}
 .tl button:hover i{transform:scale(1.25)}
-.thumb{transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.thumb:hover{transform:translateY(-3px) scale(1.01);box-shadow:0 14px 34px rgba(0,0,0,.14)}
 /* rail ripple */
 @keyframes ripple{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--irr) 55%,transparent)}to{box-shadow:0 0 0 12px transparent}}
 #stops button.on i{animation:ripple 1.1s var(--ease)}
@@ -422,12 +404,6 @@ svg.chart .lnB{stroke-dasharray:8 5}
  @keyframes cell-pixels-in{from{opacity:.36}to{opacity:1}}
  @keyframes cell-line-in{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}
 }
-.steps button{font:17px/1.14 var(--cond)}
-.steps button .num{font-size:16px}
-.stepbody .thumb{height:auto;max-height:270px;object-fit:contain;object-position:left;cursor:default;border:0;border-radius:0}
-.stepbody .thumb:hover{transform:none;box-shadow:none}
-.figure-button{display:block;text-align:left;border:0;padding:0;background:none;cursor:zoom-in}
-.figure-button .mapbtn{display:inline-flex;align-items:center;margin:0 0 8px}
 .eq .katex{font-size:clamp(.85em,1.45vw,1.14em)}
 
 /* Coverage comparison */
@@ -486,8 +462,6 @@ summary{cursor:pointer;width:fit-content}
 @media (min-width:861px) and (max-height:800px){
  .stop{padding-block:32px 64px}
  h2{font-size:40px;margin-bottom:12px}
- .steps{margin:12px 0 14px}
- .stepbody{min-height:310px}
  .compare,.coverage-readout{max-width:460px}
  .results th,.results td{padding-block:3px}
 }
@@ -505,9 +479,8 @@ summary{cursor:pointer;width:fit-content}
  .rank li .v{grid-column:3;grid-row:1}
  .rank li .why{grid-column:2/4}
  .rank-aside{padding-top:0}
- .inner.surface,.stepbody{gap:16px}
+ .inner.surface{gap:16px}
  .card{min-height:290px;gap:10px;align-content:start}
- .stepbody{min-height:0}
 }
 @media (max-width:600px){
  #deck{height:calc(100svh - 68px - env(safe-area-inset-bottom));scroll-snap-type:y proximity}
@@ -526,7 +499,6 @@ summary{cursor:pointer;width:fit-content}
  .photo-pair{max-height:174px}
  .photo-pair img{height:174px;object-fit:cover}
  .card .when{font-size:29px}
- .steps button{flex:1 1 90px}
  .eqbox{padding:12px}
  .coverage-validation p{margin-bottom:9px}
  .map-key{margin-bottom:5px}
@@ -555,8 +527,6 @@ summary{cursor:pointer;width:fit-content}
  .layer-figure figcaption{font-size:13px}
  .cell-row{grid-template-columns:.85fr 1.35fr 1fr;gap:7px 8px;margin-top:9px;padding:7px 8px}
  .cell-row dd{font-size:15px}
- .stepbody .thumb{max-height:174px}
- .stepbody>div:first-child p{margin-bottom:4px}
  .q p{line-height:1.4}
  .qs{gap:8px}
  .rank-layout{gap:14px}
@@ -580,15 +550,91 @@ summary{cursor:pointer;width:fit-content}
 </style>
 <style>
 /* Method */
-.method-lede{max-width:none;font-size:18px;margin-bottom:0}
-#s3 .steps button{flex-basis:170px}
-.ops{list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.32}
-.ops li{margin-bottom:5px}
+.method.stop{padding-block:clamp(24px,calc((100svh - 580px)*.18),60px) 74px;align-items:start}
+.method > .inner{max-width:1320px;min-width:0}
+.method h2{margin-bottom:5px}
+.method-lede{max-width:none;font-size:18px;line-height:1.35;margin:0}
+.method-layout{display:grid;margin-top:clamp(12px,2svh,20px);gap:12px clamp(22px,2.5vw,36px);min-height:0}
+.steps{position:relative;display:grid;gap:3px}
+.steps button{display:grid;grid-template-columns:36px 1fr;align-items:center;gap:8px;text-align:left;
+ border:0;border-left:3px solid transparent;border-radius:0 3px 3px 0;padding:5px 8px;background:none;
+ color:var(--fg-soft);font:17px/1.15 var(--cond);cursor:pointer}
+.steps button .num{font-size:15px}
+.steps button:hover,.steps button[aria-selected="true"]{background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.steps button[aria-selected="true"]{color:var(--fg);font-weight:600}
+.steps button:focus-visible{outline-offset:-2px}
+#steps .ind{position:absolute;inset:0 auto auto 0;width:3px;background:var(--focus);border-radius:2px;
+ pointer-events:none;transition:transform 200ms var(--ease),height 200ms var(--ease)}
+.stepbody,.method-copy{display:grid;min-width:0;min-height:0}
+.method-hero{display:flex;flex-direction:column;align-self:start;min-width:0;max-height:100%;margin:0}
+.method-map{position:relative;flex:0 1 auto;width:100%;min-height:0;aspect-ratio:2000/1414;
+ padding:0;border:1px solid var(--line);border-radius:5px;background:white;color:var(--ink);
+ box-shadow:0 6px 20px rgba(34,38,31,.12);overflow:hidden;cursor:zoom-in}
+.method-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;
+ transition:opacity 240ms var(--ease)}
+.method-map img.active{opacity:1}
+.method-map-label{position:absolute;z-index:1;inset:9px 9px auto auto;border:1px solid var(--control-border);
+ border-radius:999px;padding:5px 11px;background:var(--paper);font:600 15px/1.15 var(--cond)}
+.method-map:hover .method-map-label{background:var(--ink);color:var(--paper)}
+.method-hero figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+ gap:0 12px;min-height:28px;margin-top:4px;font:16px/1.2 var(--cond);color:var(--fg-soft)}
+.method-extra{border:0;padding:5px 0;background:none;color:var(--fg);text-align:left;text-decoration:underline;
+ text-underline-offset:3px;cursor:pointer}
+.method-text{min-height:0}
+.method-text:focus-visible,.repro:focus-visible{outline-offset:-2px}
+.tool{font:600 16px/1.2 var(--cond);color:var(--palm);margin:0 0 7px;overflow-wrap:anywhere}
+.ops{list-style:none;margin:0;padding:0;font-size:15.5px;line-height:1.34}
+.ops li{margin-bottom:6px}
 .ops b{font-weight:700}
 .ops code{font:15px var(--cond);color:var(--palm);overflow-wrap:anywhere}
-#stepbody .swap>p{font-size:16px;line-height:1.38;margin-bottom:9px}
+.method-text p{font-size:16px;line-height:1.38;margin-bottom:9px}
+.method-text :is(li,p):last-child{margin-bottom:0}
+.method .eqbox{min-width:0;align-self:start}
+.method .eq .katex{font-size:clamp(.95em,1.55vw,1.28em)}
+.repro{border-top:1px solid var(--line);min-width:0}
 .repro summary{font:16px var(--cond);display:list-item;line-height:44px}
-.repro p{max-width:none;margin:0}
+.repro p{max-width:none;margin:0;padding-bottom:3px;font-size:15px;line-height:1.34}
+@media (min-width:900px){
+ .method.stop{height:100svh;padding-inline:clamp(116px,9vw,132px) clamp(20px,2.1vw,32px)}
+ .method > .inner{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+ .method-layout{grid-template-columns:minmax(0,39fr) minmax(0,61fr);grid-template-rows:auto minmax(0,1fr)}
+ .steps{grid-area:1/1;z-index:1}
+ .steps button{min-height:40px}
+ .stepbody{grid-area:1/1/3/3;grid-template:subgrid / subgrid}
+ .method-hero,.method .eqbox{grid-area:1/2/3}
+ .method-copy{grid-area:2/1;display:flex;flex-direction:column;gap:10px}
+ .method-text{overflow:hidden auto;padding-right:9px;scrollbar-gutter:stable}
+ .method-text-content{display:flow-root;padding-bottom:3px}
+ .method-text::-webkit-scrollbar{width:7px}
+ .method-text::-webkit-scrollbar-thumb{background:var(--control-border);border-radius:7px}
+ .repro[open]{max-height:48%;min-height:44px;overflow:auto}
+}
+@media (min-width:900px) and (max-height:760px){
+ .steps button{min-height:36px}
+ .tool{margin-bottom:5px}
+ .ops,.method-text p{font-size:15px;line-height:1.27}
+ .ops li{margin-bottom:4px}
+ .method-copy{gap:8px}
+}
+@media (width < 900px){
+ .method.stop{padding-block:28px 74px}
+ .method-layout,.stepbody,.method-copy{gap:12px}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps button{grid-template-columns:auto 1fr;font-size:16px}
+ .steps button[aria-selected="true"]{border-left-color:var(--focus)}
+ #steps .ind{display:none}
+}
+@media (max-width:1100px){
+ .method-map-label{inset:6px 6px auto auto;display:grid;place-items:center;width:28px;height:28px;padding:0;font-size:0}
+ .method-map-label::before{content:"↗";font:600 18px/1 system-ui}
+}
+@media (max-width:600px){
+ .method.stop{padding-block:20px 28px}
+ .method-lede{font-size:17px}
+ .steps button{display:block}
+ .steps button .num{display:block;margin-bottom:2px}
+ .method .eq .katex-display>.katex{white-space:normal}
+}
 
 /* Essential evidence type, sized for a compressed screen share */
 .coverage-keys .legend{font-size:17px;font-weight:500;line-height:1.35}
@@ -707,9 +753,6 @@ svg.chart text,.chart-key{font-weight:500}
  #s6.stop{padding-top:22px}
  .result-toolbar{margin-bottom:7px}
  .results th,.results td{padding-block:2px}
- #s3 .steps{margin:10px 0 12px}
- #s3 .stepbody{min-height:330px}
- #s3 .stepbody .thumb{max-height:260px}
 }
 /* Shorter shared windows: tighter rows, with a clear lane at the bottom for the controls. */
 @media (min-width:861px) and (max-height:700px){
@@ -721,15 +764,6 @@ svg.chart text,.chart-key{font-weight:500}
  .intro .opening-question{margin-top:12px;font-size:19px}
  .intro .photo{width:100%;max-width:430px}
  .intro .pill{margin-top:4px}
- #s3 .stepbody{min-height:290px}
- #s3 .stepbody .thumb{max-height:204px}
- #s3 .steps{margin:6px 0 8px}
- #s3 h2{margin-bottom:4px}
- .ops{font-size:15px;line-height:1.25}
- .ops li{margin-bottom:3px}
- .tool{margin-bottom:4px}
- .repro summary{line-height:36px;min-height:36px}
- .repro p{font-size:14.5px;line-height:1.3}
  .compare,.coverage-readout{max-width:420px}
  .stat-row{margin-bottom:8px}
  .stat-row .num{font-size:34px}
@@ -987,13 +1021,26 @@ svg.chart text,.chart-key{font-weight:500}
 </section>
 
 <!-- 3 -->
-<section class="stop" data-name="Method" data-bg="#DCD8CD">
+<section class="stop method" data-name="Method" data-bg="#DCD8CD">
  <div class="inner">
-  <h2>Building the analysis grid and fitting the models</h2>
-  <p class="lede method-lede">QGIS Processing built the grid, Python counted the 10 m land cover, and R fitted the models.</p>
-  <div class="steps" role="tablist" aria-label="Method steps" id="steps"></div>
-  <div class="stepbody" id="stepbody" role="tabpanel" aria-live="polite"></div>
-  <details class="repro"><summary>Reproducibility note</summary><p class="small">A first pass in Python matched the QGIS grid to within rounding: 24,680.36 km² of irrigation in both. R reproduces the Python national coefficients to within 0.0001 percentage points. These check implementation consistency, leaving the source maps unvalidated.</p></details>
+  <header>
+   <h2>Building the analysis grid and fitting the models</h2>
+   <p class="lede method-lede">QGIS Processing built the grid, Python counted the 10 m land cover, and R fitted the models.</p>
+  </header>
+  <div class="method-layout">
+   <div class="steps" role="tablist" aria-label="Method steps" aria-orientation="vertical" id="steps"></div>
+   <div class="stepbody" id="stepbody" role="tabpanel">
+    <figure class="method-hero" hidden>
+     <button type="button" class="method-map" aria-haspopup="dialog" title="Enlarge map"><span class="method-map-label">Enlarge map</span></button>
+     <figcaption><span class="method-caption"></span><button type="button" class="method-extra" aria-haspopup="dialog" hidden>Enlarge the aridity map</button></figcaption>
+    </figure>
+    <div class="eqbox" hidden></div>
+    <div class="method-copy">
+     <div class="method-text" role="group" aria-label="Part details"><div class="method-text-content" aria-live="polite"></div></div>
+     <details class="repro"><summary>Reproducibility note</summary><p class="small">A first pass in Python matched the QGIS grid to within rounding: 24,680.36 km² of irrigation in both. R reproduces the Python national coefficients to within 0.0001 percentage points. These check implementation consistency, leaving the source maps unvalidated.</p></details>
+    </div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -1352,6 +1399,7 @@ addEventListener('keydown',event=>{
  if(target.closest('select')&&!(target.matches('[data-pointer]')&&Object.hasOwn(TURNS,key)))return;
  // A region that scrolls keeps its arrows. The page keys still turn sections.
  if(target.matches('.result-scroll[tabindex="0"],.eq[tabindex="0"]')&&key!=='PageUp'&&key!=='PageDown')return;
+ if(target.matches('.method-text[tabindex="0"]:focus-visible')&&(key==='ArrowUp'||key==='ArrowDown'))return;
  // Inside a section taller than the window, Up and PageUp return to its top before leaving it.
  if(key==='ArrowUp'||key==='PageUp'){
   const above=deck.getBoundingClientRect().top-secs[cur].getBoundingClientRect().top;
@@ -1379,13 +1427,16 @@ function configureTabs(group,panel,select){
  });
  group.addEventListener('keydown',event=>{
   const i=tabs.indexOf(event.target);
-  const destinations={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,
-   Home:0,End:tabs.length-1};
-  if(i<0||!Object.hasOwn(destinations,event.key))return;
+  if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||i<0)return;
+  const vertical=group.getAttribute('aria-orientation')==='vertical';
+  const previous=event.key==='ArrowLeft'||(vertical&&event.key==='ArrowUp');
+  const following=event.key==='ArrowRight'||(vertical&&event.key==='ArrowDown');
+  const direction=previous?-1:following?1:0;
+  const ends={Home:0,End:tabs.length-1};
+  if(!direction&&!Object.hasOwn(ends,event.key))return;
+  const next=direction?(i+direction+tabs.length)%tabs.length:ends[event.key];
   event.preventDefault();
-  const next=destinations[event.key];
-  const direction=event.key==='ArrowLeft'?-1:event.key==='ArrowRight'?1:undefined;
-  select(next,direction);
+  select(next,direction||undefined);
   tabs[next].focus();
  });
  return i=>{
@@ -1658,8 +1709,33 @@ const ST=[
   "<b>Settings:</b> CR1 correction; two-tailed t tests with clusters − 1 degrees of freedom.",
   "<b>Sensitivity:</b> rivers only, 10 km, a continuous aridity × log-distance term, and provinces with at least 1% irrigation-map coverage."]}];
 const sb=document.getElementById('steps');
-ST.forEach((d,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<span class="num">Part ${i+1}</span>${d.t}`;sb.appendChild(b)});
+ST.forEach((d,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<span class="num">Part ${i+1}</span><span>${d.t}</span>`;sb.appendChild(b)});
+const methodWide=matchMedia('(min-width: 900px)');
+function syncMethodOrientation(){sb.setAttribute('aria-orientation',methodWide.matches?'vertical':'horizontal')}
+methodWide.addEventListener('change',syncMethodOrientation);
+syncMethodOrientation();
 const methodPanel=document.getElementById('stepbody');
+const methodText=methodPanel.querySelector('.method-text');
+const methodTextContent=methodText.firstElementChild;
+const methodHero=methodPanel.querySelector('.method-hero');
+const methodMap=methodHero.querySelector('.method-map');
+const methodCaption=methodHero.querySelector('.method-caption');
+const methodExtra=methodHero.querySelector('.method-extra');
+const methodEquation=methodPanel.querySelector('.eqbox');
+const methodImages=ST.filter(d=>d.m).map(d=>{
+ const image=document.createElement('img');
+ image.src=MAPS[d.m][0];
+ image.alt='';
+ image.loading='lazy';
+ image.dataset.figure=d.m;
+ methodMap.prepend(image);
+ return image;
+});
+const methodScrollObserver=new ResizeObserver(()=>{
+ methodText.tabIndex=methodText.scrollHeight>methodText.clientHeight?0:-1;
+});
+methodScrollObserver.observe(methodText);
+methodScrollObserver.observe(methodTextContent);
 const selectMethod=configureTabs(sb,methodPanel,showStep);
 let methodIndex=-1;
 const equationObserver=new ResizeObserver(entries=>{
@@ -1675,12 +1751,26 @@ function showStep(i,direction=Math.sign(i-methodIndex)){
  methodIndex=i;
  selectMethod(i);
  equationObserver.disconnect();
- if(d.m)methodPanel.removeAttribute('tabindex');
- else methodPanel.tabIndex=0;
- const text=`<div class="swap"><div class="tool">${d.tool}</div>`+(d.m?`<ul class="ops">${d.b.map(item=>`<li>${item}</li>`).join('')}</ul>`:d.b.map(item=>`<p>${item}</p>`).join(''))+'</div>';
- const figure=d.m?`<div class="swap"><button class="figure-button" data-map="${d.m}" aria-label="Enlarge map: ${MAPS[d.m][1]}"><span class="mapbtn">Enlarge map</span><img class="thumb" src="${MAPS[d.m][0]}" alt=""></button>${d.extra?`<button class="mapbtn" data-map="${d.extra}">Enlarge the aridity map</button>`:''}</div>`
-  :`<div class="swap eqbox"><div class="eq" id="eqMain" role="group" aria-label="Regression equation"></div><div class="eqterms"><div><span class="eqk" data-tex="\\text{irr}_i"></span><span>mapped irrigated share of land in cell <i>i</i>, in percentage points</span></div><div><span class="eqk" data-tex="\\beta_1"></span><span>coefficient on arid: aridity index below 0.20</span></div><div><span class="eqk" data-tex="\\beta_2"></span><span>coefficient on far: beyond 5 (or 10) km from a river or canal</span></div><div class="hl"><span class="eqk" data-tex="\\beta_3"></span><span>coefficient on arid × far, the interaction tested</span></div></div><div class="eq eq-h" id="eqH" role="group" aria-label="Hypotheses"></div><div class="small">Two-tailed, α = 0.05. Standard errors clustered by province (G = 69).</div></div>`;
- methodPanel.innerHTML=text+figure;if(!d.m)typeset()}
+ methodTextContent.innerHTML=`<div class="swap"><div class="tool">${d.tool}</div>`+
+  (d.m?`<ul class="ops">${d.b.map(item=>`<li>${item}</li>`).join('')}</ul>`:d.b.map(item=>`<p>${item}</p>`).join(''))+'</div>';
+ methodText.scrollTop=0;
+ methodHero.hidden=!d.m;
+ methodEquation.hidden=!!d.m;
+ if(d.m){
+  methodPanel.removeAttribute('tabindex');
+  const caption=MAPS[d.m][1];
+  methodMap.dataset.map=d.m;
+  methodMap.setAttribute('aria-label','Enlarge map: '+caption);
+  methodCaption.textContent=caption;
+  methodExtra.hidden=!d.extra;
+  methodExtra.dataset.map=d.extra||'';
+  methodImages.forEach(image=>image.classList.toggle('active',image.dataset.figure===d.m));
+ }else{
+  methodPanel.tabIndex=0;
+  methodEquation.innerHTML=`<div class="eq" id="eqMain" role="group" aria-label="Regression equation"></div><div class="eqterms"><div><span class="eqk" data-tex="\\text{irr}_i"></span><span>mapped irrigated share of land in cell <i>i</i>, in percentage points</span></div><div><span class="eqk" data-tex="\\beta_1"></span><span>coefficient on arid: aridity index below 0.20</span></div><div><span class="eqk" data-tex="\\beta_2"></span><span>coefficient on far: beyond 5 (or 10) km from a river or canal</span></div><div class="hl"><span class="eqk" data-tex="\\beta_3"></span><span>coefficient on arid × far, the interaction tested</span></div></div><div class="eq eq-h" id="eqH" role="group" aria-label="Hypotheses"></div><div class="small">Two-tailed, α = 0.05. Standard errors clustered by province (G = 69).</div>`;
+  typeset();
+ }
+}
 function typeset(){const go=()=>{const K=window.katex;const r=(id,tex)=>{const el=document.getElementById(id);if(!el)return;equationObserver.unobserve(el);
  if(K)K.render(tex,el,{displayMode:true,throwOnError:false});
  else el.textContent=tex;
@@ -2080,8 +2170,8 @@ indicator.setAttribute('aria-hidden','true');
 st.prepend(indicator);
 function placeStepIndicator(){
  const selected=st.querySelector('button[aria-selected="true"]');
- indicator.style.left=selected.offsetLeft+'px';
- indicator.style.width=selected.offsetWidth+'px';
+ indicator.style.transform=`translateY(${selected.offsetTop}px)`;
+ indicator.style.height=selected.offsetHeight+'px';
 }
 new MutationObserver(placeStepIndicator).observe(st,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
 new ResizeObserver(placeStepIndicator).observe(st);
