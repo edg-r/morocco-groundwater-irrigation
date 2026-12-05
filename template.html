@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pumping the Desert</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,700;1,400&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --limestone:#EDEEE9; --dust:#C9B48A; --palm:#2F5D46; --irr:#4FA36B; --aquifer:#1C2740;
+  --ink:#22261F; --ink-soft:#55594F; --paper:#F7F7F3; --nodata:#9AA0A6; --flag:#B4432E;
+  --bg:var(--limestone); --fg:var(--ink); --fg-soft:var(--ink-soft); --line:rgba(34,38,31,.18);
+  --serif:"Spectral", Georgia, "Times New Roman", serif;
+  --cond:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font:18px/1.6 var(--serif);transition:background-color .9s var(--ease),color .9s var(--ease);-webkit-font-smoothing:antialiased}
+body.deep{--fg:#E9ECE6;--fg-soft:#AEB6C4;--line:rgba(233,236,230,.2)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--irr);outline-offset:3px}
+
+/* ---------- scroller ---------- */
+#deck{height:100vh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.stop{min-height:100vh;scroll-snap-align:start;padding:72px 32px 72px 132px;display:flex;align-items:center}
+.inner{width:100%;max-width:1060px;margin:0 auto}
+h1,h2{font-weight:500;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(46px,7vw,92px);line-height:.98}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;margin-bottom:18px}
+p{margin:0 0 14px;max-width:66ch}
+.lede{font-size:21px;color:var(--fg-soft);max-width:58ch}
+.small{font-size:15px;color:var(--fg-soft)}
+.num{font-family:var(--cond);font-weight:500;letter-spacing:.01em}
+
+/* ---------- well shaft rail ---------- */
+#shaft{position:fixed;left:23px;top:6vh;height:88vh;width:15px;z-index:9;pointer-events:none;border-left:1.5px solid var(--line);border-right:1.5px solid var(--line);transform-origin:top;animation:sink 1.4s var(--ease) .15s both}
+#shaft .water{position:absolute;left:3px;right:3px;top:0;height:0;background:var(--irr);opacity:.55;border-radius:0 0 2px 2px;transition:height .8s var(--ease)}
+@keyframes sink{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+#stops{position:absolute;left:18px;top:6vh;height:88vh;width:96px;pointer-events:auto}
+#stops button{position:absolute;left:0;transform:translateY(-50%);display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 6px;cursor:pointer;color:var(--fg-soft);font-family:var(--cond);font-size:14px;letter-spacing:.02em}
+#stops button i{display:block;width:13px;height:13px;border-radius:50%;border:1.5px solid currentColor;background:var(--bg);transition:background .4s,transform .4s var(--ease)}
+#stops button span{opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s;white-space:nowrap}
+#stops button:hover span,#stops button:focus-visible span,#stops button.on span{opacity:1;transform:none}
+#stops button.on{color:var(--fg)}
+#stops button.on i{background:var(--irr);border-color:var(--irr);transform:scale(1.25)}
+#depth{position:fixed;left:18px;bottom:18px;font-family:var(--cond);font-size:13px;color:var(--fg-soft);z-index:11}
+#navbtns{position:fixed;right:20px;bottom:18px;display:flex;gap:8px;z-index:11}
+#navbtns button{border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,transparent);border-radius:999px;padding:6px 14px;cursor:pointer;font-family:var(--cond);font-size:15px}
+#navbtns button:hover{border-color:var(--fg)}
+
+/* opening: shaft draws in */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.intro > *{animation:rise .9s var(--ease) both}
+.intro > *:nth-child(2){animation-delay:.25s}.intro > *:nth-child(3){animation-delay:.45s}.intro > *:nth-child(4){animation-delay:.65s}
+
+/* ---------- surface ---------- */
+.surface{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.photo{margin:0}
+.photo img{width:100%;display:block;border-radius:3px}
+.photo figcaption{font-size:14px;color:var(--fg-soft);margin-top:8px}
+.photo-pair{position:relative}
+.photo-pair img.alt{position:absolute;inset:0 0 auto 0;opacity:0;transition:opacity .8s var(--ease)}
+.photo-pair.flip img.alt{opacity:1}
+.pill{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:999px;padding:3px;margin:10px 0 0}
+.pill button{border:0;background:none;border-radius:999px;padding:5px 14px;cursor:pointer;font-family:var(--cond);font-size:15px;color:var(--fg-soft);transition:background .3s,color .3s}
+.pill button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.kicker{font-family:var(--cond);font-size:17px;color:var(--fg-soft);margin-bottom:16px}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;margin:28px 0 22px;height:64px}
+.tl .base{position:absolute;left:0;right:0;top:31px;height:2px;background:var(--line)}
+.tl .fill{position:absolute;left:0;top:31px;height:2px;background:var(--palm);transition:width .7s var(--ease)}
+.tl button{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--fg-soft)}
+.tl button b{font-family:var(--cond);font-weight:500;font-size:16px}
+.tl button i{width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--palm);transition:transform .35s var(--ease),background .35s}
+.tl button[aria-selected="true"]{color:var(--fg)}
+.tl button[aria-selected="true"] i{background:var(--palm);transform:scale(1.35)}
+.tl button.policy i{border-color:var(--flag)}
+.tl button.policy[aria-selected="true"] i{background:var(--flag)}
+.card{min-height:170px;display:grid;grid-template-columns:150px 1fr;gap:24px;border-top:1px solid var(--line);padding-top:20px}
+.card .when{font-family:var(--cond);font-size:34px;line-height:1;color:var(--palm)}
+.card.policy .when{color:var(--flag)}
+.card h3{margin:0 0 6px;font-size:23px;font-weight:500}
+.card p{margin-bottom:6px}
+.card .src{font-size:14px;color:var(--fg-soft)}
+.swap{animation:rise .45s var(--ease) both}
+
+/* ---------- data / nesting ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.two.wide{grid-template-columns:1.25fr .75fr}
+.nest{width:100%;max-width:440px;aspect-ratio:1;display:block}
+.nest rect{transition:opacity .5s var(--ease),stroke-width .4s}
+.layers{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.layers button{display:grid;grid-template-columns:70px 1fr;gap:14px;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:10px 12px;cursor:pointer;transition:border-color .3s,background .3s}
+.layers button .num{font-size:22px;color:var(--fg-soft)}
+.layers button[aria-pressed="true"]{border-left-color:var(--irr);background:color-mix(in srgb,var(--fg) 5%,transparent)}
+.layers button[aria-pressed="true"] .num{color:var(--fg)}
+.layers strong{display:block;font-weight:500}
+.layers span.d{font-size:15px;color:var(--fg-soft)}
+
+/* ---------- steps ---------- */
+.steps{display:flex;gap:6px;margin:22px 0 18px;flex-wrap:wrap}
+.steps button{flex:1 1 120px;text-align:left;background:none;border:0;border-top:3px solid var(--line);padding:10px 4px 4px;cursor:pointer;color:var(--fg-soft);transition:border-color .35s,color .35s}
+.steps button .num{display:block;font-size:14px}
+.steps button[aria-selected="true"]{border-top-color:var(--palm);color:var(--fg)}
+.stepbody{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;min-height:300px}
+.tool{font-family:var(--cond);font-size:16px;color:var(--palm);margin-bottom:8px}
+.thumb{width:100%;border-radius:3px;cursor:zoom-in;display:block;border:1px solid var(--line)}
+
+/* ---------- compare slider ---------- */
+.compare{position:relative;width:100%;max-width:820px;aspect-ratio:1440/1181;margin:8px 0 10px;user-select:none;touch-action:none;border-radius:3px;overflow:hidden;background:var(--paper)}
+.compare img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.compare .top{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:var(--aquifer);transform:translateX(-1px)}
+.compare .knob{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--paper);border:2px solid var(--aquifer);cursor:ew-resize;display:grid;place-items:center;font-family:var(--cond);font-size:14px;color:var(--aquifer)}
+.compare .tag{position:absolute;top:12px;font-family:var(--cond);font-size:15px;background:rgba(247,247,243,.92);color:var(--ink);padding:3px 9px;border-radius:3px}
+.compare .tag.l{left:12px}.compare .tag.r{right:12px}
+.compare .pl{position:absolute;font-family:var(--cond);font-size:18px;color:var(--aquifer);transform:translate(-50%,-50%);text-shadow:0 0 4px #fff,0 0 4px #fff}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--fg-soft)}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin-right:5px;border-radius:2px}
+.stat-row{display:flex;gap:36px;margin:16px 0 4px;flex-wrap:wrap}
+.stat-row div{min-width:150px}
+.stat-row .num{font-size:40px;line-height:1}
+.stat-row span{display:block;font-size:14px;color:var(--fg-soft)}
+
+/* ---------- chart ---------- */
+.chartwrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+svg.chart{width:100%;height:auto;overflow:visible}
+svg.chart text{fill:var(--fg);font-family:var(--cond);font-size:15px}
+svg.chart .ax{stroke:var(--line)}
+svg.chart .lnA{stroke:var(--dust);stroke-width:4;fill:none}
+svg.chart .lnB{stroke:var(--irr);stroke-width:4;fill:none}
+svg.chart circle.A{fill:var(--dust)}svg.chart circle.B{fill:var(--irr)}
+.readout .num{font-size:64px;line-height:1}
+.readout .p{font-family:var(--cond);font-size:22px;margin:4px 0 12px}
+.sig{color:var(--irr)}.nsig{color:var(--dust)}
+.controls{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:18px}
+
+/* ---------- ranking ---------- */
+.rank{list-style:none;margin:14px 0 0;padding:0;max-width:760px}
+.rank li{display:grid;grid-template-columns:30px 220px 1fr 70px;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);transition:transform .5s var(--ease)}
+.rank li .r{font-family:var(--cond);color:var(--fg-soft)}
+.rank li .barw{display:block}
+.rank li .bar{display:block;height:12px;border-radius:2px;background:var(--fg-soft);opacity:.55;transform-origin:left;transition:width .7s var(--ease)}
+.rank li.acted .bar{background:var(--flag);opacity:1}
+.rank li.acted .pn{color:var(--flag)}
+.rank li .v{font-family:var(--cond);text-align:right}
+.rank li .why{grid-column:2/5;font-size:14px;color:var(--fg-soft);margin-top:-2px}
+.keyline{font-size:15px;color:var(--fg-soft);margin-top:10px}
+.keyline i{display:inline-block;width:12px;height:12px;background:var(--flag);border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* ---------- questions ---------- */
+.qs{columns:2;column-gap:36px}
+.q{break-inside:avoid;margin:0 0 18px}
+.q h3{font-size:18px;font-weight:700;margin:0 0 4px}
+.q p{font-size:16px;margin:0 0 6px}
+.q textarea{width:100%;min-height:38px;resize:vertical;font:15px/1.4 var(--serif);color:var(--fg);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:3px;padding:6px 8px}
+.q textarea::placeholder{color:var(--fg-soft)}
+.actions{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.actions button{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 16px;cursor:pointer;font-family:var(--cond);font-size:16px}
+.actions button:hover{border-color:var(--fg)}
+#toast{font-family:var(--cond);font-size:15px;color:var(--irr);min-height:22px}
+
+/* ---------- lightbox ---------- */
+dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:#fff;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,26,40,.72)}
+dialog img{display:block;max-width:96vw;max-height:88vh}
+dialog form{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-family:var(--cond);color:#22261F}
+dialog button{border:1px solid #ccc;background:#fff;border-radius:999px;padding:4px 14px;cursor:pointer;font-family:var(--cond)}
+dialog[open]{animation:rise .35s var(--ease)}
+.mapbtn{border:1px solid var(--line);background:none;border-radius:999px;padding:5px 14px;cursor:pointer;font-family:var(--cond);font-size:15px;margin-top:6px}
+.mapbtn:hover{border-color:var(--fg)}
+
+@media (max-width:860px){
+  .stop{padding:60px 18px 70px 70px}
+  #shaft{left:11px}#stops{left:6px}
+  #stops button span{display:none}
+  .surface,.two,.two.wide,.stepbody,.chartwrap{grid-template-columns:1fr}
+  .qs{columns:1}
+  .card{grid-template-columns:1fr}
+  .rank li{grid-template-columns:26px 1fr 60px}.rank li .barw{display:none}.rank li .why{grid-column:2/4}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #deck{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="shaft" aria-hidden="true"><div class="water"></div></div>
+<nav id="stops" aria-label="Sections"></nav>
+<div id="depth" aria-live="polite"></div>
+<div id="navbtns"><button id="prev" aria-label="Previous section">Up</button><button id="next" aria-label="Next section">Down</button></div>
+
+<main id="deck">
+
+<!-- 0 -->
+<section class="stop" data-name="Question" data-bg="#EDEEE9">
+ <div class="inner surface intro">
+  <div>
+   <div class="kicker">GPEC 443: GIS &amp; Spatial Data Analysis, final paper</div>
+   <h1>Pumping the Desert</h1>
+   <p class="lede" style="margin-top:22px">Where in Morocco is irrigated land sitting in arid zones far from rivers and canals, and so likely running on groundwater? And do the provinces that restricted watermelon stand out?</p>
+   <p class="small">1 km grid, 408,615 cells, 2023/24 season, after the 2022 restrictions. Use the arrow keys, the rail on the left, or the buttons at the bottom right.</p>
+  </div>
+  <figure class="photo">
+   <div class="photo-pair" id="pp">
+    <img src="__IMG_photo_dying__" alt="Dying date palms with brown crowns in front of a desert escarpment">
+    <img class="alt" src="__IMG_photo_living__" alt="A green oasis valley with palms and fields below a mud-brick village">
+   </div>
+   <div class="pill" role="group" aria-label="Photo"><button aria-pressed="true" data-ph="0">Near Foum Zguid, Tata</button><button aria-pressed="false" data-ph="1">A living oasis</button></div>
+   <figcaption id="phcap">Dying palm grove near Foum Zguid, Tata Province. Road trip, summer 2024.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<!-- 1 -->
+<section class="stop" data-name="Story" data-bg="#E9E7DE">
+ <div class="inner">
+  <h2>Cheap water moved farms away from rivers</h2>
+  <p class="lede">Drip subsidies came first. Solar subsidies were announced and held back. Farmers went solar anyway, and the desert watermelon boom followed.</p>
+  <div class="tl" id="tl" role="tablist" aria-label="Timeline"><div class="base"></div><div class="fill" id="tlfill"></div></div>
+  <div id="tlcard" class="card" role="tabpanel" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 2 -->
+<section class="stop" data-name="Data" data-bg="#E5E0D2">
+ <div class="inner two">
+  <div>
+   <h2>Three pixel sizes, one row per cell</h2>
+   <p>Every variable is brought onto the same 1 km grid. Small pixels are counted up into the cell; the large climate tile is copied down to the 16 cells beneath it; distance is measured from each cell's center.</p>
+   <div class="layers" role="group" aria-label="Data layers">
+    <button aria-pressed="false" data-l="px"><span class="num">30 m</span><span><strong>Irrigation, GMIA-NEXT (2023/24)</strong><span class="d">Global Map of Irrigation Areas, next generation. 1,369 pixels per cell, irrigated if probability is 50% or more.</span></span></button>
+    <button aria-pressed="true" data-l="cell"><span class="num">1 km</span><span><strong>The grid cell</strong><span class="d">408,615 cells, Lambert azimuthal equal-area projection. The unit of analysis.</span></span></button>
+    <button aria-pressed="false" data-l="tile"><span class="num">~4 km</span><span><strong>Aridity, TerraClimate (2000 to 2024)</strong><span class="d">Rain divided by potential evaporation. Hyper-arid below 0.05, arid below 0.20.</span></span></button>
+    <button aria-pressed="false" data-l="line"><span class="num">lines</span><span><strong>Rivers (ArcAtlas) and canals (OpenStreetMap)</strong><span class="d">Distance from cell center to the nearest one; 5 and 10 km buffers.</span></span></button>
+   </div>
+  </div>
+  <div><svg class="nest" viewBox="0 0 400 400" role="img" aria-label="Nested squares: a 4 km aridity tile containing 16 one-kilometre cells, one of which contains 30 metre pixels">
+   <g id="nTile"><rect x="10" y="10" width="380" height="380" fill="#E3C58E" stroke="#22261F" stroke-width="3"/></g>
+   <g id="nCells" stroke="#22261F" stroke-opacity=".35" fill="none"></g>
+   <g id="nPx"></g>
+   <rect id="nSel" x="200" y="105" width="95" height="95" fill="none" stroke="#B4432E" stroke-width="4"/>
+   <path id="nRiver" d="M-5 330 C 80 300, 120 360, 190 330 S 330 280, 405 310" fill="none" stroke="#2B6CB0" stroke-width="6" opacity=".25"/>
+   <line id="nDist" x1="247.5" y1="152.5" x2="247" y2="300" stroke="#2B6CB0" stroke-width="2.5" stroke-dasharray="6 5" opacity=".25"/>
+   <circle cx="247.5" cy="152.5" r="5" fill="#B4432E"/>
+  </svg>
+  <p class="small" style="margin-top:12px;max-width:440px">Large square: one ~4 km aridity tile. Thin grid: its 16 cells of 1 km. Red: one cell, filled with 30 m pixels (green = irrigated). Blue: a river, with the distance measured from the cell center. Click a layer to bring it forward.</p></div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="stop" data-name="Method" data-bg="#DCD8CD">
+ <div class="inner">
+  <h2>Five GIS steps, run in QGIS and R</h2>
+  <p class="lede">The grid was built with QGIS Processing algorithms and the regressions run in R. A first pass in Python matched to within rounding: 24,680.36 km² of irrigation in both.</p>
+  <div class="steps" role="tablist" aria-label="Method steps" id="steps"></div>
+  <div class="stepbody" id="stepbody" role="tabpanel" aria-live="polite"></div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="stop" data-name="Blind spot" data-bg="#CBD0CC">
+ <div class="inner two wide">
+  <div>
+   <div class="compare" id="cmp" style="--pos:55%">
+    <img src="__IMG_se_lc__" alt="Land cover crops and trees in southeast Morocco, many patches inside Tata and Zagora">
+    <img class="top" src="__IMG_se_gmia__" alt="GMIA-NEXT irrigation for the same area, almost entirely without data in Tata and Zagora">
+    <span class="tag l">GMIA-NEXT 2023/24</span><span class="tag r">10 m land cover 2023</span>
+    <div class="bar"></div>
+    <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Compare the two maps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55">&#8596;</div>
+    <span class="pl" id="plT">Tata</span><span class="pl" id="plZ">Zagora</span>
+   </div>
+   <div class="legend"><span><i style="background:#9AA0A6"></i>No GMIA-NEXT estimate</span><span><i style="background:#E7DCC3"></i>Land, no irrigation</span><span><i style="background:#7FB77E"></i>Under 5%</span><span><i style="background:#2F6B45"></i>5 to 25%</span><span><i style="background:#123B26"></i>25% or more of the cell</span></div>
+  </div>
+  <div>
+   <h2>The newest irrigation map cannot see the banned farms</h2>
+   <p>GMIA-NEXT only scores land it first maps as cropland. Drag the handle: across the southeast oasis belt it has no estimate at all.</p>
+   <div class="stat-row"><div><span class="num">0</span><span>valid pixels in Tata</span></div><div><span class="num">0.067%</span><span>of Zagora covered</span></div></div>
+   <p class="small">On the right, the stand-in: in hyper-arid land rain cannot grow crops, so crop and tree cover there must be irrigated. Where both maps exist, they agree at r = 0.62 (338 hyper-arid cells).</p>
+   <button class="mapbtn" data-map="fig1">Open the full coverage map</button>
+  </div>
+ </div>
+</section>
+
+<!-- 5 -->
+<section class="stop" data-name="The test" data-bg="#2B3A4A">
+ <div class="inner">
+  <h2>In dry land, irrigation does not thin out away from water</h2>
+  <div class="chartwrap">
+   <svg class="chart" id="chart" viewBox="0 0 560 360" role="img" aria-label="Predicted irrigated share near and far from water, for arid and non-arid cells"></svg>
+   <div>
+    <div class="controls">
+     <div class="pill" role="group" aria-label="Water layer"><button aria-pressed="true" data-w="canal">Rivers and canals</button><button aria-pressed="false" data-w="river">Rivers only</button></div>
+     <div class="pill" role="group" aria-label="Cutoff"><button aria-pressed="true" data-c="5">5 km</button><button aria-pressed="false" data-c="10">10 km</button></div>
+    </div>
+    <div class="readout"><div class="small">Arid × far interaction (H1, two-tailed)</div><div class="num" id="est"></div><div class="p" id="pv"></div><p class="small" id="fitnote"></p></div>
+   </div>
+  </div>
+  <p class="small" style="margin-top:12px">Ordinary least squares on 408,531 cells; standard errors clustered by province (69). Lines show predicted irrigated share from the interaction model. Continuous version (aridity × log distance): p &lt; 0.001.</p>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="stop" data-name="Provinces" data-bg="#22304A">
+ <div class="inner">
+  <h2>The proxy finds the provinces that acted</h2>
+  <div class="pill" role="group" aria-label="Ranking"><button aria-pressed="true" data-r="h10">Hyper-arid, 10 m land cover, beyond 10 km</button><button aria-pressed="false" data-r="g5">Arid, GMIA-NEXT, beyond 5 km</button></div>
+  <p class="small" id="rankcap" style="margin-top:10px"></p>
+  <ol class="rank" id="rank"></ol>
+  <div class="keyline"><i></i>Province with a watermelon restriction, 2022 to 2023. <button class="mapbtn" data-map="fig6" style="margin-left:10px">Open the ranking map</button></div>
+ </div>
+</section>
+
+<!-- 7 -->
+<section class="stop" data-name="Questions" data-bg="#1C2740">
+ <div class="inner">
+  <h2>Questions for the TA</h2>
+  <p class="small">Type notes during the call. They stay in this browser; copy or download them at the end.</p>
+  <div class="qs" id="qs"></div>
+  <div class="actions"><button id="copy">Copy notes</button><button id="dl">Download notes</button><button id="clear">Clear notes</button></div>
+  <div id="toast" aria-live="polite"></div>
+ </div>
+</section>
+
+</main>
+
+<dialog id="lb"><form method="dialog"><span id="lbcap"></span><button>Close</button></form><img id="lbimg" alt=""></dialog>
+
+<script>
+const MAPS={fig1:["__IMG_fig1_gmia_coverage__","GMIA-NEXT coverage"],fig2:["__IMG_fig2_irrigated_share__","Irrigated share, 1 km"],fig3:["__IMG_fig3_aridity_rivers__","Aridity classes and rivers"],fig4:["__IMG_fig4_distance_water__","Distance to rivers and canals"],fig5:["__IMG_fig5_tata_zagora__","Tata and Zagora, 10 m land cover"],fig6:["__IMG_fig6_province_ranking__","Ranking by province"]};
+const DATA=__DATA__;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- deck navigation ---------- */
+const deck=document.getElementById('deck'),secs=[...document.querySelectorAll('.stop')],stops=document.getElementById('stops');
+let cur=0;
+secs.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<i></i><span>${s.dataset.name}</span>`;b.style.top=(i/(secs.length-1)*100)+'%';b.setAttribute('aria-label','Go to '+s.dataset.name);b.onclick=()=>go(i);stops.appendChild(b)});
+function go(i){i=Math.max(0,Math.min(secs.length-1,i));secs[i].scrollIntoView({behavior:reduce?'auto':'smooth'})}
+function setActive(i){cur=i;document.body.style.backgroundColor=secs[i].dataset.bg;document.body.classList.toggle('deep',i>=5);
+ [...stops.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+ document.querySelector('#shaft .water').style.height=(100*i/(secs.length-1))+'%';document.body.style.setProperty('--bg',secs[i].dataset.bg);
+ document.getElementById('depth').textContent=(i+1)+' of '+secs.length+': '+secs[i].dataset.name;
+ if(i===5)drawChart(true);}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.55)setActive(secs.indexOf(e.target))}),{root:deck,threshold:[.55]});
+secs.forEach(s=>io.observe(s));
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.closest('textarea,input,[role=slider]'))return;
+ if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)){e.preventDefault();go(cur+1)}
+ else if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(cur-1)}
+ else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(secs.length-1)}});
+
+/* pill helper */
+function pill(group,attr,fn){const bs=[...group.querySelectorAll('button')];bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr])})}
+
+/* ---------- photos ---------- */
+const caps=["Dying palm grove near Foum Zguid, Tata Province. Road trip, summer 2024.","A living oasis on the same trip, for contrast. The old oases and the new farms draw on the same aquifer."];
+pill(document.querySelector('.surface .pill'),'ph',v=>{document.getElementById('pp').classList.toggle('flip',v==='1');document.getElementById('phcap').textContent=caps[+v]});
+
+/* ---------- timeline ---------- */
+const TL=[
+ {y:"2008",x:0,t:"Drip subsidies begin",b:"The Green Morocco Plan and the national irrigation water-saving program pay 100% of drip equipment for holdings under 5 ha and 80% for others, up from 60%.",s:"World Bank (2015, p. 50)"},
+ {y:"2013",x:.2,t:"Solar subsidy announced, then held back",b:"April 23, Meknès: the National Solar Pumping Program promises up to 50% of installation cost, capped at MAD 75,000. The grant never became active; one reason cited was fear that near-zero running costs would raise pumping.",s:"Maghreb Arabe Presse (2013); Bencheikh & Hssaine (2022, pp. 53, 55); Zinecker et al. (2018, p. 17)"},
+ {y:"2014–19",x:.42,t:"The Feija boom",b:"Irrigated area on the Feija plain near Zagora grows from 1,358 ha to 3,055 ha, 81% watermelon. Watermelon's share of groundwater extraction rises from 48% to 64%.",s:"Bossenbroek et al. (2023, p. 95); MIPA (2025, p. 29)"},
+ {y:"2022",x:.6,t:"Farmers went solar anyway",b:"By January 2022, 2,809 solar pumping projects (23.2 MWp) were traced, financed by banks and cheaper panels. In the Elfeija watershed, 2022 pumping (5.85 to 6.79 million m³) exceeds recharge (4.70 million m³).",s:"Bencheikh & Hssaine (2022, p. 53); Amiha et al. (2026, p. 4)"},
+ {y:"Oct–Nov 2022",x:.78,t:"Zagora caps, Tata bans",p:1,b:"Red watermelon loses drip subsidies nationally (from July 2022). Zagora caps watermelon at 0.5 to 1 ha per holding; Tata bans it outside oasis zones.",s:"Chaabi (2022); Younsi (2022); Portail Sud Maroc (2022)"},
+ {y:"2023",x:1,t:"More provinces follow",p:1,b:"Guelmim (January), Errachidia (February) and Tinghir (December) ban watermelon planting. Zagora's watermelon area falls from 2,300 ha (2021–22) to 1,270 ha (2022–23).",s:"Asmlal (2023); Al-Kouch (2024); Benadad (2023); El Zaar (2023)"}];
+const tl=document.getElementById('tl');
+TL.forEach((d,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.style.left=(d.x*100)+'%';if(d.p)b.classList.add('policy');b.innerHTML=`<b>${d.y}</b><i></i>`;b.onclick=()=>showTL(i);tl.appendChild(b)});
+function showTL(i){const d=TL[i];[...tl.querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-selected',j===i));document.getElementById('tlfill').style.width=(d.x*100)+'%';
+ const c=document.getElementById('tlcard');c.className='card'+(d.p?' policy':'');c.innerHTML=`<div class="when swap">${d.y}</div><div class="swap"><h3>${d.t}</h3><p>${d.b}</p><div class="src">${d.s}</div></div>`}
+showTL(0);
+tl.addEventListener('keydown',e=>{const i=[...tl.querySelectorAll('button')].findIndex(b=>b.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'&&i<TL.length-1){e.stopPropagation();e.preventDefault();showTL(i+1);tl.querySelectorAll('button')[i+1].focus()}if(e.key==='ArrowLeft'&&i>0){e.stopPropagation();e.preventDefault();showTL(i-1);tl.querySelectorAll('button')[i-1].focus()}},true);
+
+/* ---------- nesting diagram ---------- */
+const cells=document.getElementById('nCells');
+for(let k=1;k<4;k++){cells.insertAdjacentHTML('beforeend',`<line x1="${10+k*95}" y1="10" x2="${10+k*95}" y2="390"/><line x1="10" y1="${10+k*95}" x2="390" y2="${10+k*95}"/>`)}
+const px=document.getElementById('nPx');let s='';const n=19,w=95/n;
+for(let j=0;j<n;j++)for(let i=0;i<n;i++){const xx=200+i*w,yy=105+j*w;const irr=(Math.hypot(i-5,j-13)<5.2)||(i>12&&j<5);s+=`<rect x="${xx.toFixed(2)}" y="${yy.toFixed(2)}" width="${(w-.4).toFixed(2)}" height="${(w-.4).toFixed(2)}" fill="${irr?'#2F6B45':'#EFE6D2'}"/>`}
+px.innerHTML=s;
+const L={px:{tile:.25,cells:.3,px:1,river:.15},cell:{tile:.55,cells:1,px:.85,river:.25},tile:{tile:1,cells:.5,px:.35,river:.15},line:{tile:.35,cells:.45,px:.45,river:1}};
+function layer(k){const v=L[k];document.getElementById('nTile').style.opacity=v.tile;cells.style.opacity=v.cells;px.style.opacity=v.px;document.getElementById('nRiver').style.opacity=v.river;document.getElementById('nDist').style.opacity=v.river;}
+[...document.querySelectorAll('.nest rect,.nest g,.nest path,.nest line')].forEach(e=>e.style.transition='opacity .5s cubic-bezier(.22,.7,.2,1)');
+pill(document.querySelector('.layers'),'l',layer);layer('cell');
+
+/* ---------- method steps ---------- */
+const ST=[
+ {t:"Projection",tool:"QGIS: native:reprojectlayer, gdal:warpreproject",b:"Every layer moves to a Lambert azimuthal equal-area projection centered at 31.5°N, 7°W, so cell areas and distances are true in kilometers.",m:"fig2"},
+ {t:"Grid and zonal statistics",tool:"QGIS: native:creategrid, native:zonalhistogram",b:"A 1 km grid of 408,615 cells. Irrigated 30 m pixels are counted per cell to give percent irrigated. The 10 m land-cover counts (about 2.8 billion pixels) were done in Python and spot-checked in QGIS.",m:"fig2"},
+ {t:"Reclassification",tool:"QGIS: native:reclassifybytable, raster calculator",b:"Aridity index (precipitation ÷ potential evapotranspiration, 2000 to 2024) into hyper-arid, arid, semi-arid, dry subhumid and humid. GMIA-NEXT probability of 50 or more counts as irrigated.",m:"fig3"},
+ {t:"Distance and buffers",tool:"QGIS: native:shortestline, native:buffer",b:"Straight-line distance from each cell center to the nearest river or canal, with 5 and 10 km buffers. Both cutoffs are tested, as McCord suggested. Adding canals keeps canal-fed schemes like Doukkala from looking like groundwater farms.",m:"fig4"},
+ {t:"OLS regression",tool:"R: lm, sandwich::vcovCL, stargazer",b:"Irrigated share on arid, far, and arid × far, with standard errors clustered by province. R reproduces the Python estimates to within 0.0001.",m:null}];
+const sb=document.getElementById('steps');
+ST.forEach((d,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<span class="num">Step ${i+1}</span>${d.t}`;b.onclick=()=>showStep(i);sb.appendChild(b)});
+function showStep(i){const d=ST[i];[...sb.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ document.getElementById('stepbody').innerHTML=`<div class="swap"><div class="tool">${d.tool}</div><p>${d.b}</p></div>`+(d.m?`<div class="swap"><img class="thumb" src="${MAPS[d.m][0]}" alt="${MAPS[d.m][1]}" data-map="${d.m}"><div class="small" style="margin-top:6px">${MAPS[d.m][1]}. Click to enlarge.</div></div>`:`<div class="swap"><pre style="font:15px/1.5 var(--cond);margin:0;color:var(--fg)">irr_pct = b0 + b1·arid + b2·far
+        + b3·(arid × far) + e
+
+H0: b3 = 0   (two-tailed, α = 0.05)
+69 province clusters</pre></div>`)}
+showStep(0);
+
+/* ---------- compare slider ---------- */
+const cmp=document.getElementById('cmp'),knob=document.getElementById('knob');
+DATA.labels.forEach(l=>{const el=document.getElementById(l.name==='Tata'?'plT':'plZ');el.style.left=(l.fx*100)+'%';el.style.top=(l.fy*100)+'%'});
+function setPos(p){p=Math.max(0,Math.min(100,p));cmp.style.setProperty('--pos',p+'%');knob.setAttribute('aria-valuenow',Math.round(p))}
+let drag=false;
+cmp.addEventListener('pointerdown',e=>{drag=true;cmp.setPointerCapture(e.pointerId);move(e)});
+cmp.addEventListener('pointermove',e=>{if(drag)move(e)});addEventListener('pointerup',()=>drag=false);
+function move(e){const r=cmp.getBoundingClientRect();setPos((e.clientX-r.left)/r.width*100)}
+knob.addEventListener('keydown',e=>{const v=+knob.getAttribute('aria-valuenow');if(e.key==='ArrowLeft'){setPos(v-5);e.preventDefault()}if(e.key==='ArrowRight'){setPos(v+5);e.preventDefault()}});
+
+/* ---------- chart ---------- */
+const M={canal5:{n:[29.90,13.57],a:[4.07,0.66],est:12.92,p:0.0097,ci:"3.2 to 22.6"},canal10:{n:[24.62,12.25],a:[2.97,0.43],est:9.82,p:0.0170,ci:"1.8 to 17.8"},
+ river5:{n:[24.59,15.41],a:[1.28,1.17],est:9.08,p:0.0498,ci:"0.0 to 18.1"},river10:{n:[22.66,14.65],a:[1.28,1.16],est:7.90,p:0.0898,ci:"−1.3 to 17.1"}};
+let wsel='canal',csel='5',shown=null;
+const ch=document.getElementById('chart'),X0=110,X1=430,Y0=310,Y1=30,ymax=32;
+const yv=v=>Y0-(v/ymax)*(Y0-Y1);
+ch.innerHTML=`<line class="ax" x1="${X0-40}" y1="${Y0}" x2="${X1+40}" y2="${Y0}"/>`+[0,10,20,30].map(t=>`<line class="ax" x1="${X0-40}" x2="${X1+40}" y1="${yv(t)}" y2="${yv(t)}" stroke-dasharray="2 5"/><text x="${X0-48}" y="${yv(t)+5}" text-anchor="end">${t}%</text>`).join('')+
+ `<text x="${X0}" y="${Y0+28}" text-anchor="middle">near water</text><text x="${X1}" y="${Y0+28}" text-anchor="middle" id="farlab">beyond 5 km</text>
+ <path class="lnA" id="lnA"/><path class="lnB" id="lnB"/><circle class="A" r="6" id="a0"/><circle class="A" r="6" id="a1"/><circle class="B" r="6" id="b0"/><circle class="B" r="6" id="b1"/>
+ <text id="tA" x="${X1+14}">Wetter cells</text><text id="tB" x="${X1+14}">Arid cells</text>`;
+function render(v){const set=(id,x,y)=>{const e=document.getElementById(id);e.setAttribute('cx',x);e.setAttribute('cy',y)};
+ document.getElementById('lnA').setAttribute('d',`M${X0} ${yv(v.n[0])} L${X1} ${yv(v.n[1])}`);document.getElementById('lnB').setAttribute('d',`M${X0} ${yv(v.a[0])} L${X1} ${yv(v.a[1])}`);
+ set('a0',X0,yv(v.n[0]));set('a1',X1,yv(v.n[1]));set('b0',X0,yv(v.a[0]));set('b1',X1,yv(v.a[1]));
+ document.getElementById('tA').setAttribute('y',yv(v.n[1])+5);document.getElementById('tB').setAttribute('y',Math.min(yv(v.a[1])+5,Y0-6));}
+function drawChart(fromZero){const t=M[wsel+csel];document.getElementById('farlab').textContent='beyond '+csel+' km';
+ const from=shown||(fromZero?{n:[0,0],a:[0,0]}:t);const t0=performance.now(),dur=reduce?0:700;
+ (function step(now){const k=dur?Math.min(1,(now-t0)/dur):1,e=1-Math.pow(1-k,3),lerp=(a,b)=>a+(b-a)*e;
+  render({n:[lerp(from.n[0],t.n[0]),lerp(from.n[1],t.n[1])],a:[lerp(from.a[0],t.a[0]),lerp(from.a[1],t.a[1])]});if(k<1)requestAnimationFrame(step);else shown={n:[...t.n],a:[...t.a]}})(t0);
+ document.getElementById('est').textContent='+'+t.est.toFixed(1)+' pp';
+ const pv=document.getElementById('pv');pv.textContent='p = '+t.p.toFixed(3)+(t.p<.05?', significant':', not significant at 0.05');pv.className='p '+(t.p<.05?'sig':'nsig');
+ document.getElementById('fitnote').textContent=(wsel==='canal'?'With canals, the 5 km cutoff fits better (higher R², lower AIC and BIC).':'With rivers only, the 10 km cutoff fits better.')+' 95% interval: '+t.ci+' pp. Wetter cells lose irrigation away from water; arid cells barely change.'}
+pill(document.querySelector('[aria-label="Water layer"]'),'w',v=>{wsel=v;drawChart()});
+pill(document.querySelector('[aria-label="Cutoff"]'),'c',v=>{csel=v;drawChart()});
+drawChart();
+
+/* ---------- ranking ---------- */
+const ACT={"Zagora":"Cap of 0.5 to 1 ha per holding, October 2022","Tata":"Ban outside oasis zones, November 2022","Guelmim":"Planting ban, January 2023","Errachidia":"Planting ban, February 2023","Tinghir":"Planting ban, December 2023","Chichaoua":"Cap of 5 ha per well, February 2022"};
+const clean=p=>p.replace(/^(Province|Prefecture) (de |d |of )?/,'').replace(/ (Province|Prefecture)$/,'').replace('Fes','Fès');
+const CAP={h10:"Crop and tree cover (km²) in hyper-arid cells more than 10 km from any river or canal. Only nine provinces have hyper-arid land.",g5:"GMIA-NEXT irrigated area (km²) in arid cells more than 5 km from any river or canal. Tata has no estimate."};
+function rank(key){const rows=DATA.prov.filter(d=>d[key]!=null&&d[key]>0).sort((a,b)=>b[key]-a[key]).slice(0,10);const mx=rows[0][key];
+ document.getElementById('rankcap').textContent=CAP[key];
+ document.getElementById('rank').innerHTML=rows.map((d,i)=>{const nm=clean(d.p);const a=ACT[nm];return `<li class="${a?'acted':''}"><span class="r">${i+1}</span><span class="pn">${nm}</span><span class="barw"><span class="bar" style="width:0" data-w="${(d[key]/mx*100).toFixed(1)}%"></span></span><span class="v">${d[key]>=10?d[key].toFixed(0):d[key]>=1?d[key].toFixed(1):d[key].toFixed(2)}</span>${a?`<span class="why">${a}</span>`:''}</li>`}).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#rank .bar').forEach(b=>b.style.width=b.dataset.w)))}
+pill(document.querySelector('[aria-label="Ranking"]'),'r',rank);rank('h10');
+
+/* ---------- questions ---------- */
+const QS=[
+ ["Two outcome sources","GMIA-NEXT nationally; 10 m crop and tree cover in hyper-arid cells, where rain cannot grow crops (r = 0.62 where both exist). Acceptable, and how should I frame it?"],
+ ["Tata and Zagora sample size","The case side has one or two province clusters, and the sign of the difference flips between the hyper-arid and arid rules. Is a descriptive comparison (means and ranks) enough?"],
+ ["Grid resolution","Aridity (~4 km) is copied onto about 16 cells of 1 km each. Keep 1 km, or aggregate to 5 km?"],
+ ["Spatial autocorrelation","Province-clustered standard errors only; Moran's I on residuals was left out to limit scope. Fine as a stated limitation?"],
+ ["Cutoff choice","5 km fits better with canals, 10 km with rivers only. Lead with 5 km and report 10 km as a robustness check?"],
+ ["Python steps","The grid was rebuilt in QGIS and the regressions in R, matching the Python run. Only the 10 m land-cover counts (about 2.8 billion pixels) stayed in Python. Acceptable if documented?"],
+ ["Page budget","Eight figures and three tables in 10 pages. Does an appendix count toward the limit? Which figure would you cut first?"],
+ ["GRACE","Gravity Recovery and Climate Experiment data are out because of their ~300 km resolution. Is one future-work paragraph enough?"],
+ ["Framing","A 2023/24 cross-section after the restrictions, with no causal claim about solar pumps or the bans. Does the two-tailed hypothesis framing read right?"]];
+document.getElementById('qs').innerHTML=QS.map((q,i)=>`<div class="q"><h3>${i+1}. ${q[0]}</h3><p>${q[1]}</p><textarea data-i="${i}" aria-label="Notes for question ${i+1}" placeholder="Notes">${(store.get('ta-note-'+i)||'').replace(/</g,'&lt;')}</textarea></div>`).join('');
+document.querySelectorAll('.q textarea').forEach(t=>t.addEventListener('input',()=>store.set('ta-note-'+t.dataset.i,t.value)));
+const notesText=()=>QS.map((q,i)=>`${i+1}. ${q[0]}\n${document.querySelector(`.q textarea[data-i="${i}"]`).value.trim()||'(no notes)'}`).join('\n\n');
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;setTimeout(()=>t.textContent='',2500)};
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(notesText());toast('Notes copied.')}catch(e){toast('Copy failed. Use Download notes instead.')}};
+document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([notesText()],{type:'text/plain'}));a.download='TA meeting notes.txt';a.click();toast('Notes downloaded.')};
+document.getElementById('clear').onclick=()=>{if(!confirm('Clear all notes?'))return;document.querySelectorAll('.q textarea').forEach(t=>{t.value='';store.set('ta-note-'+t.dataset.i,'')});toast('Notes cleared.')};
+
+/* ---------- lightbox ---------- */
+const lb=document.getElementById('lb');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-map]');if(!t)return;const m=MAPS[t.dataset.map];document.getElementById('lbimg').src=m[0];document.getElementById('lbimg').alt=m[1];document.getElementById('lbcap').textContent=m[1];lb.showModal()});
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+setActive(0);
+const hs=/^#s(\d+)$/.exec(location.hash);if(hs){const k=+hs[1];requestAnimationFrame(()=>{deck.style.scrollBehavior='auto';secs[k]&&secs[k].scrollIntoView();setActive(k);deck.style.scrollBehavior=''})}
+</script>
+</body>
+</html>
