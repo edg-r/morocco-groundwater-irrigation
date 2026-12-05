@@ -395,8 +395,9 @@ svg.chart .lnB{stroke-dasharray:8 5}
 .cell-legend li{display:flex;align-items:center;gap:5px}
 .cell-legend i{width:10px;height:10px;border:1px solid #756e5f;border-radius:1px}
 .layer-figure figcaption{font-size:14px;line-height:1.38;color:var(--fg-soft)}
-.cell-row{display:grid;grid-template-columns:.65fr 1.4fr .72fr 1fr 1.25fr 1.06fr;gap:6px 12px;margin:12px 0 0;padding:8px 10px;border-block:1px solid var(--control-border);background:#f2eee3}
-.cell-row dt{margin:0 0 2px;font:14px/1.16 var(--cond);color:var(--fg-soft)}
+.cell-row{display:grid;grid-template-columns:.65fr 1.4fr .72fr 1fr 1.25fr 1.06fr;gap:6px 12px;margin:12px 0 0;padding:8px 10px;border-block:1px solid var(--control-border);background:#f2eee3;color:var(--ink)}
+/* The card stays light, so its text keeps the light-theme inks after the deck turns dark. */
+.cell-row dt{margin:0 0 2px;font:14px/1.16 var(--cond);color:var(--ink-soft)}
 .cell-row dd{margin:0;font:500 16px/1.12 var(--cond);font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:no-preference){
  .stop.in:not(.focus-revealed) .pixel-ink>*{animation:cell-pixels-in .45s var(--ease) 110ms both}
@@ -1807,12 +1808,14 @@ function runReveal(){
   revealFrame=requestAnimationFrame(step);
  },2000);
 }
+/* The map starts the reveal and the whole slide re-arms it. On phones the slide is taller than the screen,
+   so the slide itself may never be mostly visible. */
 new IntersectionObserver(entries=>{
- for(const entry of entries){
-  if(entry.intersectionRatio>=.85&&revealArmed){revealArmed=false;runReveal()}
-  else if(entry.intersectionRatio<.15){revealArmed=true;stopReveal();setPos(100)}
- }
-},{threshold:[0,.15,.85,1]}).observe(cmp.closest('.stop'));
+ for(const entry of entries)if(entry.intersectionRatio>=.85&&revealArmed){revealArmed=false;runReveal()}
+},{threshold:.85}).observe(cmp);
+new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.intersectionRatio<.15){revealArmed=true;stopReveal();setPos(100)}
+},{threshold:[0,.15]}).observe(cmp.closest('.stop'));
 new ResizeObserver(placeCoverageTags).observe(cmp);
 document.fonts.ready.then(placeCoverageTags);
 let drag;
