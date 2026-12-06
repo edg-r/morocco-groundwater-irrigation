@@ -1976,8 +1976,9 @@ const QS=[
  ["GRACE","Gravity Recovery and Climate Experiment data are out because of their ~300 km resolution. Is one future-work paragraph enough?"],
  ["Framing","The national analysis describes geographic associations in the 2023/24 season after Tata and Zagora’s 2022 measures. The tests are two-tailed. Does the framing make the descriptive design clear?"],
  ["How should I report coverage sensitivity?","With rivers and canals, the cutoff interaction shrinks and loses significance at 0.05 when I keep only provinces with at least 1% coverage. The continuous interaction holds. Should both samples go in the main table?"],
- ["Which scale should lead the result?","With rivers and canals, arid cells drop by fewer percentage points but lose a larger fraction of their near-water share. Should I add a log or fractional model, or keep percentage points and state this limit?"]];
-const agenda=[0,10,9,6];
+ ["Which scale should lead the result?","With rivers and canals, arid cells drop by fewer percentage points but lose a larger fraction of their near-water share. Should I add a log or fractional model, or keep percentage points and state this limit?"],
+ ["Is a causal design worth it?","Both data sources fall after the 2022 measures (Tata ban, national subsidy cut, Zagora caps), so the paper describes what persists after the restrictions, not their effect. Should I attempt a before-and-after comparison of Tata and Zagora against peer provinces with the 2017 to 2024 land-cover maps, or keep the descriptive snapshot and leave causality to future work?"]];
+const agenda=[0,11,10,9,6];
 /* Numbers follow display order; each note keeps its saved key. */
 const order=[...agenda,...QS.map((_,i)=>i).filter(i=>!agenda.includes(i))];
 function question(i){
