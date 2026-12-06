@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pumping the Desert</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231C2740'/%3E%3Cpath d='M16 4.5C20.8 11 24 15.2 24 19.5a8 8 0 0 1-16 0C8 15.2 11.2 11 16 4.5Z' fill='%234FA36B'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F2E8D3'/%3E%3Cg fill='none' stroke='%237A5C30' stroke-width='1.6'%3E%3Cellipse cx='16' cy='14' rx='11' ry='7'/%3E%3Cellipse cx='16' cy='13.5' rx='6' ry='3.6'/%3E%3C/g%3E%3Cpath d='M4 25c5-2 19-2 24 0' fill='none' stroke='%232C7A80' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Sofia+Sans+Semi+Condensed:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root{
   --limestone:#EDEEE9; --dust:#C9B48A; --palm:#2F5D46; --irr:#4FA36B; --aquifer:#1C2740;
@@ -948,6 +948,232 @@ h2{font-weight:400;letter-spacing:-.015em}
 #stops button{font-size:14.5px}
 @media (max-width:430px){.tl button b{height:58px;font-size:15px}.tl .base,.tl .fill{top:67px}}
 </style>
+<style id="contour-theme">
+/* ===== Contour: sunlit sand, isolines, translucent layers ===== */
+:root{
+  --sand:#F2E8D3; --umber:#3B3226; --umber-soft:#655843; --iso:#A07A45; --ochre:#7A5C30;
+  --teal:#2C7A80; --teal-ink:#1E6066; --irrigated:#2F6545; --restrict:#9E3346;
+  --limestone:var(--sand); --dust:var(--ochre); --palm:var(--irrigated); --irr:var(--irrigated); --aquifer:var(--umber);
+  --ink:var(--umber); --ink-soft:var(--umber-soft); --paper:#FBF7EE; --flag:var(--restrict);
+  --fg:var(--umber); --fg-soft:var(--umber-soft); --line:rgba(122,92,48,.22); --control-border:rgba(59,50,38,.55);
+  --focus:var(--umber); --restriction:var(--restrict); --stat:var(--ochre); --fine:var(--umber-soft);
+  --glass:rgba(255,252,244,.58); --glass-line:rgba(122,92,48,.26);
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --cond:"Sofia Sans Semi Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+}
+body,body.deep{--fg:var(--umber);--fg-soft:var(--umber-soft);--line:rgba(122,92,48,.22);--control-border:rgba(59,50,38,.55);--focus:var(--umber);--fine:var(--umber-soft)}
+body{font-size:18.5px;line-height:1.58;font-optical-sizing:auto;font-feature-settings:"onum" 0}
+dialog{--focus:var(--umber);--control-border:rgba(59,50,38,.55)}
+:focus-visible{outline:2px solid var(--umber);outline-offset:3px}
+
+/* Sections are transparent sheets over the body colour, each carrying its slice of the contour field. */
+/* Figures sit on frosted paper so no survey line can be mistaken for data. */
+.chart-panel,.rank-list{background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--glass-line);border-radius:6px}
+.chart-panel{padding:10px 14px 6px}
+.rank-list{padding:8px 14px 4px}
+.rank li:last-child{border-bottom:0}
+@media (max-width:600px){.chart-panel{padding:8px 8px 4px}.rank-list{padding:6px 10px 2px}}
+.steps button{grid-template-columns:52px 1fr}
+.steps button .num{font-size:15px;white-space:nowrap}
+#field path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+#field .c-major{stroke:var(--iso);stroke-width:1.35;stroke-opacity:.58}
+#field .c-minor{stroke:var(--iso);stroke-width:.85;stroke-opacity:.36}
+#field .c-half{stroke:var(--iso);stroke-width:.6;stroke-opacity:.15;stroke-dasharray:2 5}
+
+/* Type */
+h1,h2{font-family:var(--serif);font-weight:350;letter-spacing:-.018em}
+h1{font-weight:300;font-size:clamp(52px,7.6vw,108px);line-height:.94;letter-spacing:-.03em}
+h2{font-size:clamp(32px,3.6vw,48px);line-height:1.06}
+.lede{color:var(--umber-soft);font-weight:380}
+.kicker{font:500 17px/1.3 var(--cond);letter-spacing:.01em;color:var(--ochre)}
+.num{font-family:var(--cond);font-weight:500;font-variant-numeric:tabular-nums lining-nums}
+.small{color:var(--umber-soft)}
+
+/* Rail: one hairline with elevation ticks */
+#shaft{left:30px;width:0;border:0;border-left:1px solid var(--line)}
+#shaft .water{left:-1px;right:auto;width:1.5px;background:var(--umber);opacity:.55;border-radius:0}
+#stops button{color:var(--umber-soft);font:500 15px var(--cond);gap:10px}
+#stops button i{width:9px;height:1px;border:0;border-radius:0;background:var(--umber-soft);opacity:.7;margin-left:3px;transform:none;animation:none!important}
+#stops button:hover i{transform:scaleX(1.6)}
+#stops button.on{color:var(--umber)}
+#stops button.on i{width:18px;height:1.5px;opacity:1;background:var(--umber);transform:none;margin-left:3px}
+#stops button.on span{font-weight:600}
+#depth{font:500 14px var(--cond);color:var(--umber-soft);left:22px}
+
+/* Controls: hairline outlines on frosted sand */
+#navbtns button,.actions button,.mapbtn,.test-links .go-next,.result-downloads>summary{background:rgba(255,252,244,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid var(--control-border);font-family:var(--cond);font-weight:500;color:var(--umber)}
+#navbtns button:hover,.actions button:hover,.mapbtn:hover,.test-links .go-next:hover{border-color:var(--umber);background:rgba(255,252,244,.85)}
+.mapbtn:hover,.actions button:hover,#navbtns button:hover{transform:none}
+.shortcut-cue{font-family:var(--cond);color:var(--umber-soft)}
+.pill{border:1px solid var(--control-border);background:rgba(255,252,244,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pill button{font:500 16px var(--cond);color:var(--umber-soft)}
+.pill button[aria-pressed="true"]{background:rgba(255,252,244,.95);color:var(--umber);font-weight:650;box-shadow:inset 0 0 0 1px rgba(59,50,38,.35)}
+.pill .pill-indicator{background:var(--umber);height:2px;bottom:4px}
+.coverage-map .actions button[aria-pressed="true"]{background:var(--umber);color:var(--paper)}
+
+/* Glass panels: translucent paper, one hairline, no shadow */
+.photo img,.photo-pair{border-radius:4px}
+.photo-pair{box-shadow:0 0 0 1px var(--glass-line)}
+.photo figcaption{font-style:italic}
+.card{border-top:1px solid var(--line)}
+.card .when{font:300 40px/1 var(--serif);letter-spacing:-.02em;color:var(--irrigated)}
+.card.policy .when{color:var(--restrict)}
+.card h3{font-weight:450}
+.eqbox{background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--glass-line);border-left:1px solid var(--glass-line);border-radius:6px}
+.eqterms .hl{color:var(--irrigated)}
+
+/* Timeline as a traverse line */
+.tl .base{height:1px;background:var(--iso);opacity:.55}
+.tl .fill{height:1.5px;background:var(--umber)}
+.tl button b{font:500 18px var(--cond)}
+.tl button i{width:11px;height:11px;border:1.25px solid var(--irrigated);background:var(--sand)}
+.tl button.policy i{border-color:var(--restrict)}
+.tl button[aria-selected="true"] i{background:var(--irrigated)}
+
+/* Data cell explorer */
+.layers button{border:1px solid var(--control-border);border-left-width:1px;border-radius:4px;background:rgba(255,252,244,.4);color:var(--umber);font:500 17px var(--cond)}
+.layers button[aria-pressed="true"]{background:rgba(255,252,244,.9);border-color:var(--umber);box-shadow:inset 3px 0 var(--umber)}
+.cell-view{border:1px solid var(--glass-line);background:rgba(251,247,238,.72);border-radius:6px}
+.cell-view-title{background:transparent;border-bottom:1px solid var(--glass-line);font:500 15px/1.24 var(--cond)}
+.cell-map,.cell-pixels{background:transparent}
+.cell-map .map-text{stroke:#f6f0e2}
+.layer-figure[data-layer="px"] .pixel-view{border-color:var(--irrigated);box-shadow:inset 0 0 0 .5px var(--irrigated)}
+.layer-figure[data-layer="px"] .pixel-view .cell-view-title{background:rgba(47,101,69,.08);color:var(--irrigated)}
+.layer-figure[data-layer="tile"] .overview-view .cell-view-title{background:rgba(160,122,69,.1)}
+.layer-figure[data-layer="line"] .overview-view .cell-view-title{background:rgba(44,122,128,.1);color:var(--teal-ink)}
+.water-shapes{fill:var(--teal-ink);color:var(--teal)}
+.distance-text{fill:var(--teal-ink)}
+.cell-row{background:var(--glass);border:1px solid var(--glass-line);border-radius:6px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cell-row dd{font-weight:600}
+
+/* Method */
+.steps button{color:var(--umber-soft);border-radius:0 4px 4px 0}
+.steps button:hover,.steps button[aria-selected="true"]{background:rgba(255,252,244,.55)}
+#steps .ind{width:1.5px;background:var(--umber)}
+.method-map{border:1px solid var(--glass-line);border-radius:6px;box-shadow:none;background:#fff}
+.method-map-label{background:rgba(255,252,244,.85);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border-color:var(--control-border)}
+.tool,.ops code{color:var(--ochre)}
+.method-text::-webkit-scrollbar-thumb{background:rgba(122,92,48,.35)}
+
+/* Coverage slider: map plate with a hairline frame */
+.compare-raster{border-radius:6px;box-shadow:0 0 0 1px var(--glass-line)}
+.compare .bar{width:1.5px;background:var(--umber);box-shadow:none}
+.compare .knob{background:rgba(251,247,238,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1px solid var(--umber);color:var(--umber);font-family:var(--cond)}
+.compare .knob:hover,.compare.dragging .knob{box-shadow:0 0 0 6px rgba(59,50,38,.12)}
+.compare .tag{background:rgba(251,247,238,.86);font:500 15px var(--cond);border-radius:4px}
+.compare .pl{color:var(--umber);background:rgba(251,247,238,.82);font:italic 400 19px var(--serif)}
+.stat-row .num{font:300 46px/1 var(--serif);letter-spacing:-.02em;color:var(--umber)}
+.legend i{border-color:rgba(59,50,38,.4)}
+
+/* The test */
+svg.chart text{fill:var(--umber);font-family:var(--cond)}
+svg.chart text.A{fill:var(--ochre)}
+svg.chart text.B{fill:var(--irrigated)}
+svg.chart .ax{stroke:var(--iso);stroke-opacity:.45}
+svg.chart .lnA{stroke:var(--ochre);stroke-width:2}
+svg.chart .lnB{stroke:var(--irrigated);stroke-width:2;stroke-dasharray:7 5}
+svg.chart circle.A{fill:var(--sand);stroke:var(--ochre);stroke-width:1.75}
+svg.chart circle.B{fill:var(--sand);stroke:var(--irrigated);stroke-width:1.75}
+.chart-key span::before{border-top:2px solid var(--ochre)}
+.chart-key span+span::before{border-top:2px dashed var(--irrigated)}
+.effect strong{font-weight:300;font-size:56px;letter-spacing:-.025em}
+.sig,#toast{color:var(--irrigated)}
+.nsig{color:var(--ochre)}
+.test-more p{background:rgba(251,247,238,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--glass-line);box-shadow:0 8px 24px rgba(59,50,38,.12)}
+
+/* Full results */
+.results .rowhead{background:var(--bg)}
+.results thead{border-block:1px solid rgba(59,50,38,.5)}
+.results tbody{border-bottom:1px solid rgba(59,50,38,.5)}
+.results tbody tr.result-focal>*,.results tbody tr.result-preferred>*{background:color-mix(in srgb,var(--iso) 12%,var(--bg))}
+.results tbody tr.result-focal>*{border-top:1px solid rgba(160,122,69,.6);border-bottom:1px solid rgba(160,122,69,.6)}
+.result-tabs button[aria-selected="true"]{border-color:var(--umber)}
+.result-tabs button{border-bottom-width:1.5px}
+.result-menu{background:rgba(251,247,238,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:var(--glass-line)}
+.result-filters select{background:rgba(255,252,244,.6)}
+
+/* Provinces: bars become drawn lines */
+.rank li{border-bottom:1px solid var(--line)}
+.rank li .bar{height:3px;border-radius:2px;background:rgba(59,50,38,.45)}
+.rank li.acted .bar,.keyline i{background:var(--restrict)}
+.rank li .pn{font-weight:450}
+.keyline i{height:3px;width:16px;vertical-align:4px}
+
+/* Questions */
+.q h3{font-weight:600}
+.q textarea{font-family:var(--serif);border-bottom-color:rgba(59,50,38,.55)}
+.q textarea:focus{border-bottom:2px solid var(--umber);background:rgba(255,252,244,.55)}
+
+/* Story chart: a light survey plate, water tinted only inside the wells */
+.well-chart{background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--glass-line);border-radius:6px}
+.well-chart h4{font-weight:450}
+.well-strata{background:none;border-bottom:1px solid rgba(59,50,38,.45)}
+.well-grid{border-top:1px dashed rgba(160,122,69,.38)}
+.well-column{--water:rgba(44,122,128,.42);--depth:rgba(30,96,102,.62);--rim:rgba(255,255,255,.75)}
+.well-column.after-cap{--water:rgba(44,122,128,.2);--depth:rgba(30,96,102,.32);--rim:rgba(255,255,255,.6)}
+.well-shaft{border:1px solid rgba(30,96,102,.4);border-bottom:0;background:rgba(255,255,255,.25)}
+.well-liquid{background:linear-gradient(0deg,var(--depth),var(--water))}
+.well-value{color:var(--teal-ink)}
+.well-column.after-cap .well-value{color:#3E6A70}
+.well-cap span{color:var(--restrict)}
+
+/* Lightbox */
+dialog{background:var(--paper);box-shadow:0 24px 60px rgba(59,50,38,.28)}
+dialog::backdrop{background:rgba(59,50,38,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.zoom-modes button[aria-pressed="true"]{background:var(--umber);color:var(--paper)}
+dialog form{font-family:var(--cond)}
+#lbcap{font-family:var(--serif);font-weight:450}
+
+@media (max-width:860px){
+  #shaft{left:18px}
+}
+@media (max-width:600px){
+  #navbtns{background:rgba(242,232,211,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  #section-picker{background:rgba(255,252,244,.6);font-family:var(--cond)}
+  h1{font-size:56px}
+  .effect strong{font-size:44px}
+}
+@media (min-width:861px) and (max-height:700px){
+  #navbtns{background:rgba(242,232,211,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+}
+</style>
+<style id="ad-deck">
+/* ===== Contour deck: A's sunlit survey under D's live lines ===== */
+:root,body.deep{--sand-line:#8A6536;--water-line:#2C7A80}
+/* the passive survey: one fixed field, strongest in the margins, quiet behind content */
+#field{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;transition:opacity .9s var(--ease);
+  -webkit-mask-image:linear-gradient(90deg,#000 0 9%,rgba(0,0,0,.4) 26% 74%,#000 92%);
+          mask-image:linear-gradient(90deg,#000 0 9%,rgba(0,0,0,.4) 26% 74%,#000 92%)}
+#field.quiet{opacity:.55}
+#field svg{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;overflow:visible}
+@media (prefers-reduced-motion:no-preference){
+  #field .drawing path:not(.c-half){animation:iso-draw 2.2s cubic-bezier(.3,.6,.2,1) both;animation-delay:calc(var(--k,0) * 90ms)}
+  #field .drawing .c-half{animation:iso-fade 1.6s ease 1.4s both}
+  @keyframes iso-fade{from{stroke-opacity:0}}
+  @keyframes iso-draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+}
+/* the live layer: heavier, darker strokes than any isoline */
+#lines{z-index:0}
+#lines .l0{stroke:var(--sand-line);stroke-width:2}
+#lines .l1{stroke:var(--water-line);stroke-width:1.8}
+#lines .l2{stroke:var(--sand-line);stroke-width:1.5}
+#lines .l3{stroke:var(--water-line);stroke-width:1.5}
+#lines .l4{stroke:var(--sand-line);stroke-width:1.5}
+#lines .dot{stroke-width:1.75;fill:var(--paper)}
+#lines .dA{stroke:var(--ochre)}
+#lines .dB{stroke:var(--irrigated)}
+/* while the slider becomes the chart, the drawn model lines wait for the live ones to land */
+.bridging #chart :is(.lnA,.lnB,circle){opacity:0}
+/* rail ticks follow A: hairline shaft, elevation ticks, umber for the current stop */
+#stops button.on i{background:var(--umber);transform:none}
+/* pressed states stay light: paper fill, a 2px umber underline */
+.coverage-map .actions button[aria-pressed="true"],.zoom-modes button[aria-pressed="true"]{background:rgba(255,252,244,.95);color:var(--umber);font-weight:650;box-shadow:inset 0 -2px 0 var(--umber),inset 0 0 0 1px rgba(59,50,38,.35)}
+.pill button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px rgba(59,50,38,.35)}
+#navbtns button{background:rgba(255,252,244,.5);border-color:var(--control-border)}
+#navbtns button:hover{background:rgba(255,252,244,.85)}
+@media (max-width:860px){#field{-webkit-mask-image:none;mask-image:none;opacity:.7}#field.quiet{opacity:.42}}
+@media (max-width:600px){#navbtns{background:rgba(242,232,211,.88)}}
+</style>
 </head>
 <body>
 
@@ -959,7 +1185,7 @@ h2{font-weight:400;letter-spacing:-.015em}
 <main id="deck">
 
 <!-- 0 -->
-<section class="stop" data-name="Question" data-bg="#ECEBE5">
+<section class="stop" data-name="Question" data-bg="#F3E9D3">
  <div class="inner surface intro">
   <div>
    <div class="kicker">GPEC 443: GIS &amp; Spatial Data Analysis, final paper</div>
@@ -980,7 +1206,7 @@ h2{font-weight:400;letter-spacing:-.015em}
 </section>
 
 <!-- 1 -->
-<section class="stop" data-name="Story" data-bg="#E9E6DD">
+<section class="stop" data-name="Story" data-bg="#F2E8D4">
  <div class="inner">
   <h2>Irrigation policy and the watermelon boom</h2>
   <p class="lede">Morocco expanded drip subsidies in 2008 and announced a solar-pumping grant in 2013. Farmers adopted solar pumps while the grant remained inactive. Watermelon acreage grew in Zagora. In 2022 Morocco cut irrigation subsidies for watermelon, and provinces began restricting planting.</p>
@@ -990,7 +1216,7 @@ h2{font-weight:400;letter-spacing:-.015em}
 </section>
 
 <!-- 2 -->
-<section class="stop" data-name="Data" data-bg="#E6E1D5">
+<section class="stop" data-name="Data" data-bg="#F0E8D6">
  <div class="inner">
   <h2>Three pixel sizes, one row per cell</h2>
   <div class="two data-grid">
@@ -1076,7 +1302,7 @@ h2{font-weight:400;letter-spacing:-.015em}
 </section>
 
 <!-- 3 -->
-<section class="stop method" data-name="Method" data-bg="#E2DDD1">
+<section class="stop method" data-name="Method" data-bg="#EFE7D8">
  <div class="inner">
   <header>
    <h2>Building the analysis grid and fitting the models</h2>
@@ -1100,7 +1326,7 @@ h2{font-weight:400;letter-spacing:-.015em}
 </section>
 
 <!-- 4 -->
-<section class="stop" data-name="Blind spot" data-bg="#DADDD8">
+<section class="stop" data-name="Blind spot" data-bg="#EDE7DA">
  <div class="inner coverage-grid">
   <h2>The irrigation map has a coverage gap in Tata and Zagora</h2>
   <div class="stat-row"><div><span class="num">0</span><span>Valid irrigation-probability pixels in Tata</span></div><div><span class="num">0.067%</span><span>Share of Zagora’s land with a valid irrigation probability</span></div></div>
@@ -1144,7 +1370,7 @@ h2{font-weight:400;letter-spacing:-.015em}
 </section>
 
 <!-- 5 -->
-<section class="stop" data-name="The test" data-bg="#22323F">
+<section class="stop" data-name="The test" data-bg="#EBE7DC">
  <div class="inner">
   <h2>A smaller percentage-point drop in arid cells</h2>
   <p class="small season">2023/24 post-restriction season</p>
@@ -1181,7 +1407,7 @@ h2{font-weight:400;letter-spacing:-.015em}
 </section>
 
 <!-- 6 -->
-<section class="stop results" data-name="Full results" data-bg="#1F2E3C">
+<section class="stop results" data-name="Full results" data-bg="#EAE7DE">
  <div class="inner">
   <div class="result-head">
    <h2>Full results</h2>
@@ -1225,7 +1451,7 @@ h2{font-weight:400;letter-spacing:-.015em}
 </section>
 
 <!-- 7 -->
-<section class="stop" data-name="Provinces" data-bg="#1C2A38">
+<section class="stop" data-name="Provinces" data-bg="#E9E7DF">
  <div class="inner">
   <h2>Province rankings depend on the mapping rule</h2>
   <div class="pill" role="group" aria-label="Ranking"><button aria-pressed="true" data-r="h10">10 m land-cover proxy</button><button aria-pressed="false" data-r="g5">National irrigation map</button></div>
@@ -1251,7 +1477,7 @@ h2{font-weight:400;letter-spacing:-.015em}
 </section>
 
 <!-- 8 -->
-<section class="stop" data-name="Questions" data-bg="#192634">
+<section class="stop" data-name="Questions" data-bg="#E8E6E0">
  <div class="inner">
   <div class="agenda-header"><h2>Questions for the TA</h2>
   <p class="small">Type notes during the call. They stay in this browser; copy or download them at the end.</p>
@@ -1336,14 +1562,14 @@ function setActive(i){
  if(i===cur)return;
  cur=i;
  const section=secs[i];
- const crossingTheme=document.body.classList.contains('deep')!==(i>=5);
+ const crossingTheme=false;
  document.body.style.transitionProperty=crossingTheme?'none':'background-color';
  if(crossingTheme){
   navbar.classList.add('retheme');
   requestAnimationFrame(()=>requestAnimationFrame(()=>navbar.classList.remove('retheme')));
  }
  document.body.style.setProperty('--bg',section.dataset.bg);
- document.body.classList.toggle('deep',i>=5);
+ document.body.classList.remove('deep');
  section.classList.add('in');
  [...stops.children].forEach((button,j)=>{
   button.classList.toggle('on',j===i);
@@ -2223,6 +2449,137 @@ placeStepIndicator();
 })();
 </script>
 <script>
+/* ===== Contour field: one continuous elevation surface behind the stage.
+   Dunes near the top relax into evenly spaced water-table isolines lower down.
+   Each slide looks at its own window of the field, and the window slides with the deck. ===== */
+const FIELD=(()=>{
+const NS='http://www.w3.org/2000/svg',FW=1440,FH=900,X0=-180,XW=1800,STEP=18,SPACING=165;
+const secs=[...document.querySelectorAll('.stop')],S=secs.length;
+const DUNES=[ // x, global y, sx, sy, height in contour intervals, rotation
+ [1250,120,420,230,7.4,-.38],[1330,640,260,150,2.4,.3],[150,840,380,210,4.6,.22],
+ [1120,1380,500,250,3.2,-.2],[360,1850,540,240,2.4,.1],[1060,2650,640,280,1.5,-.1]];
+function field(x,Y){
+ const fade=Math.max(0,1-Y/3900);
+ let d=0;
+ for(const [cx,cy,sx,sy,h,r] of DUNES){
+  const dx=x-cx,dy=Y-cy,c=Math.cos(r),s=Math.sin(r);
+  const u=(dx*c+dy*s)/sx,v=(-dx*s+dy*c)/sy;
+  d+=h*Math.exp(-(u*u+v*v)/2);
+ }
+ // Up high the ripple drifts with depth; lower down every line shares one swell, so spacing stays even.
+ const drift=Math.sin(x/240+Y/610)*.32+Math.sin(x/97-Y/330)*.05;
+ const swell=Math.sin(x/330+.8)*.36+Math.sin(x/150)*.05;
+ return d*fade+Y/SPACING+drift*fade+swell*(1-fade);
+}
+/* Marching squares over one slide's band, then chain segments into polylines through shared cell edges. */
+function isolines(band,level,grid){
+ const nx=Math.ceil(XW/STEP),ny=Math.ceil(FH/STEP),v=[];
+ for(let j=0;j<=ny;j++){v[j]=[];for(let i=0;i<=nx;i++)v[j][i]=grid[j][i]-level}
+ const point=(a,b,pa,pb)=>{const t=a/(a-b);return [pa[0]+(pb[0]-pa[0])*t,pa[1]+(pb[1]-pa[1])*t]};
+ const segs=[];
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+  const a=v[j][i],b=v[j][i+1],c=v[j+1][i+1],d=v[j+1][i];
+  if((a<0)===(b<0)&&(b<0)===(c<0)&&(c<0)===(d<0))continue;
+  const P=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([x,y])=>[X0+x*STEP,band*FH+y*STEP]);
+  const E=[['h'+j+'_'+i,a,b,P[0],P[1]],['v'+j+'_'+(i+1),b,c,P[1],P[2]],
+   ['h'+(j+1)+'_'+i,d,c,P[3],P[2]],['v'+j+'_'+i,a,d,P[0],P[3]]];
+  const hit=E.filter(([,p,q])=>(p<0)!==(q<0)).map(([k,p,q,pp,pq])=>({k,p:point(p,q,pp,pq)}));
+  if(hit.length===2)segs.push(hit);
+  else if(hit.length===4){const m=(a+b+c+d)/4;
+   if((m<0)===(a<0)){segs.push([hit[0],hit[1]]);segs.push([hit[2],hit[3]])}
+   else{segs.push([hit[0],hit[3]]);segs.push([hit[1],hit[2]])}}
+ }
+ const byKey=new Map();
+ segs.forEach((s,n)=>s.forEach(e=>{(byKey.get(e.k)||byKey.set(e.k,[]).get(e.k)).push(n)}));
+ const used=new Set(),lines=[];
+ for(let n=0;n<segs.length;n++){
+  if(used.has(n))continue;used.add(n);
+  let line=[segs[n][0],segs[n][1]];
+  for(const dir of [1,0]){
+   for(;;){
+    const end=dir?line[line.length-1]:line[0];
+    const next=(byKey.get(end.k)||[]).find(m=>!used.has(m));
+    if(next===undefined)break;used.add(next);
+    const s=segs[next],other=s[0].k===end.k?s[1]:s[0];
+    dir?line.push(other):line.unshift(other);
+   }
+  }
+  if(line.length>4)lines.push(line.map(e=>e.p));
+ }
+ return lines;
+}
+function smooth(pts){ // Catmull-Rom to cubic Bezier
+ let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+ for(let i=0;i<pts.length-1;i++){
+  const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+  const c1=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6],c2=[p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];
+  d+=`C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+ }
+ return d;
+}
+const wrap=document.createElement('div');wrap.id='field';wrap.setAttribute('aria-hidden','true');
+const svg=document.createElementNS(NS,'svg');
+svg.setAttribute('viewBox',`${X0} 0 ${XW} ${S*FH}`);svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('focusable','false');
+wrap.append(svg);document.body.insertBefore(wrap,document.getElementById('deck'));
+const lo=Math.floor(field(0,0))-8,hi=Math.ceil((S*FH)/SPACING)+10;
+const bands=[];
+for(let b=0;b<S;b++){
+ const grid=[],nx=Math.ceil(XW/STEP),ny=Math.ceil(FH/STEP);
+ for(let j=0;j<=ny;j++){grid[j]=[];for(let i=0;i<=nx;i++)grid[j][i]=field(X0+i*STEP,b*FH+j*STEP)}
+ const gb=document.createElementNS(NS,'g');
+ let k=0,min=Infinity,max=-Infinity;
+ grid.forEach(r=>r.forEach(v=>{if(v<min)min=v;if(v>max)max=v}));
+ for(let level=Math.max(lo,Math.floor(min*2)/2);level<=Math.min(hi,max);level+=.5){
+  const whole=Number.isInteger(level);
+  const cls=!whole?'c-half':(((level%5)+5)%5===0?'c-major':'c-minor');
+  for(const pts of isolines(b,level,grid)){
+   const p=document.createElementNS(NS,'path');
+   p.setAttribute('d',smooth(pts));p.setAttribute('class',cls);
+   p.style.setProperty('--k',k);
+   gb.appendChild(p);
+  }
+  if(whole)k++;
+ }
+ svg.append(gb);bands.push(gb);
+}
+/* Each slide's window: its own band, nudged sideways so consecutive slides drift on a diagonal. */
+const DRIFT=[0,-60,50,-90,40,-40,80,-70,20];
+const QUIET=new Set(['Method','The test','Full results','Provinces','Questions']);
+let fx=0,fy=0,scale=1,from={x:0,y:0},dip=0;
+const poseOf=i=>({x:DRIFT[i%DRIFT.length],y:i*FH});
+function place(){
+ const W=innerWidth,H=innerHeight;
+ scale=Math.max(W/FW,H/FH);
+ svg.style.width=(XW*scale)+'px';svg.style.height=(S*FH*scale)+'px';
+ const tx=W/2-(FW/2+fx-X0)*scale,ty=H/2-(fy+FH/2)*scale;
+ svg.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0)`;
+ svg.style.opacity=(1-dip).toFixed(3);
+}
+addEventListener('resize',place);
+let target={x:0,y:0},span=1;
+return {
+ /* Start a move toward slide i; step(t) with eased t in 0..1 drives it. */
+ begin(i){
+  from={x:fx,y:fy};target=poseOf(i);span=Math.abs(target.y-fy)/FH;
+  wrap.classList.toggle('quiet',QUIET.has(secs[i].dataset.name));
+ },
+ step(t){
+  fx=from.x+(target.x-from.x)*t;fy=from.y+(target.y-from.y)*t;
+  // Long jumps would sweep through several screens of lines, so the field dips out and back instead.
+  dip=span>1.2?.85*Math.sin(Math.PI*t):0;
+  place();
+ },
+ jump(i){const p=poseOf(i);fx=p.x;fy=p.y;dip=0;wrap.classList.toggle('quiet',QUIET.has(secs[i].dataset.name));place()},
+ /* The opening survey: the visible band draws itself in. */
+ drawIn(i){
+  const gb=bands[i];if(!gb)return;
+  gb.querySelectorAll('path:not(.c-half)').forEach(p=>{const len=Math.ceil(p.getTotalLength());p.style.strokeDasharray=len;p.style.setProperty('--len',len)});
+  wrap.classList.add('drawing');gb.classList.add('drawing');
+  setTimeout(()=>{wrap.classList.remove('drawing');gb.classList.remove('drawing');gb.querySelectorAll('path').forEach(p=>{if(!p.classList.contains('c-half'))p.style.strokeDasharray=''})},4200);
+ }
+};
+})();
+
 /* ===== Line layer: five persistent lines that morph into each slide's structure ===== */
 (()=>{
 const NS='http://www.w3.org/2000/svg',K=33,N=5;
@@ -2231,10 +2588,13 @@ const svg=document.createElementNS(NS,'svg');
 svg.id='lines';svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
 const g=document.createElementNS(NS,'g');svg.append(g);
 const paths=Array.from({length:N},(_,n)=>{const p=document.createElementNS(NS,'path');p.setAttribute('class','l'+n);g.append(p);return p});
+/* Travelling data points for the Blind spot to The test bridge. */
+const dots=Array.from({length:4},(_,n)=>{const c=document.createElementNS(NS,'circle');c.setAttribute('r','5');c.setAttribute('class','dot '+(n<2?'dA':'dB'));c.style.opacity=0;g.append(c);return c});
 document.body.insertBefore(svg,deckEl);
 const phone=matchMedia('(max-width:600px)');
 const lerp=(a,b,t)=>a+(b-a)*t,clamp=t=>t<0?0:t>1?1:t;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,easeOut=t=>1-Math.pow(1-t,3);
+const calm=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const W=()=>innerWidth,H=()=>innerHeight;
 
 /* ---- shapes, always K points so any shape can become any other ---- */
@@ -2249,8 +2609,9 @@ const under=(r,dy=0,x1=r.left,x2=r.right)=>seg(x1,r.bottom+dy,x2,r.bottom+dy);
 const over=(r,dy=0)=>seg(r.left,r.top+dy,r.right,r.top+dy);
 function svgLine(el){ // a chart path or line in screen coordinates
  const m=el.getScreenCTM(),len=el.getTotalLength();
- return Array.from({length:K},(_,k)=>{const p=new DOMPoint(...Object.values((({x,y})=>({x,y}))(el.getPointAtLength(len*k/(K-1))))).matrixTransform(m);return [p.x,p.y]});
+ return Array.from({length:K},(_,k)=>{const q=el.getPointAtLength(len*k/(K-1));const p=new DOMPoint(q.x,q.y).matrixTransform(m);return [p.x,p.y]});
 }
+const sliderPos=()=>parseFloat(document.getElementById('cmp').style.getPropertyValue('--pos'))||0;
 
 /* ---- one pose per slide: [points, landing opacity, resting opacity]; missing lines fold into line 0 ---- */
 const POSES=[
@@ -2274,14 +2635,16 @@ const POSES=[
    [seg(m.left-8,m.top-56,m.left-8,H()+20),.5,.18],[seg(m.right+8,m.top-56,m.right+8,H()+20),.5,.18]];
  },
  s=>{ // Blind spot: a frame around the comparison and a divider that follows the slider
-  const c=rect(s.querySelector('.compare-raster')),pos=parseFloat(document.getElementById('cmp').style.getPropertyValue('--pos'))||0;
-  const x=c.left+c.width*pos/100;
+  const c=rect(s.querySelector('.compare-raster')),x=c.left+c.width*sliderPos()/100;
   return [[box(c,8),.9,.42],[seg(x,c.top-34,x,c.bottom+34),1,.6]];
  },
- s=>{ // The test: the lines settle into the two model lines, their scale and the headline number
-  const ch=s.querySelector('#chart'),ax=[...ch.querySelectorAll('.ax')],e=rect(s.querySelector('.effect strong'));
-  return [[svgLine(ch.querySelector('.lnA')),1,0],[svgLine(ch.querySelector('.lnB')),1,0],
-   ax[0]&&[svgLine(ax[0]),.7,0],ax[3]&&[svgLine(ax.at(-1)),.6,0],e&&[under(e,6,e.left,e.right),.9,.5]];
+ s=>{ // The test: the 0% and 30% gridlines, the two model lines and the headline number's underline
+  const ch=s.querySelector('#chart');
+  // A chart drawn while its slide was hidden has the wrong width; redraw it before measuring.
+  if(ch.viewBox.baseVal&&Math.abs(ch.viewBox.baseVal.width-Math.max(240,ch.clientWidth))>1)renderPlot(M[wsel+csel]);
+  const ax=[...ch.querySelectorAll('.ax')],e=rect(s.querySelector('.effect strong'));
+  return [ax[0]&&[svgLine(ax[0]),.7,0],[svgLine(ch.querySelector('.lnA')),1,0],ax.length>1&&[svgLine(ax.at(-1)),.6,0],
+   [svgLine(ch.querySelector('.lnB')),1,0],e&&[under(e,6,e.left,e.right),.9,.5]];
  },
  s=>{ // Full results: the chart lines flatten into table rules
   const t=[...s.querySelectorAll('table')].find(x=>x.offsetParent),r=rect(t),hd=rect(t?.tHead),tb=rect(t?.tBodies[0]);
@@ -2316,7 +2679,7 @@ function draw(){
  }
 }
 function bakeScroll(){
- if(shift)pts.forEach(line=>line.forEach(p=>{p[1]-=shift}));
+ if(shift){pts.forEach(line=>line.forEach(p=>{p[1]-=shift}));dots.forEach(d=>d.setAttribute('cy',+d.getAttribute('cy')-shift))}
  shift=0;g.removeAttribute('transform');
 }
 /* Points travel on gentle arcs, the leading end first, so lines appear to flow past each other. */
@@ -2328,26 +2691,133 @@ function fadeOut(list,el){
  list.forEach(L=>{L.s.style.opacity=(L.o*(1-clamp(el))).toFixed(3)});
 }
 function hide(list){list.forEach(L=>{L.s.classList.remove('shown');L.s.style.opacity='';L.s.style.transform=''})}
+const panel=document.querySelector('#chart')?.closest('.chart-panel');
+function clearBridge(){
+ dots.forEach(d=>{d.style.opacity=0});
+ paths.forEach(p=>{p.style.stroke='';p.style.strokeWidth=''});
+ panel?.classList.remove('bridging');
+}
+
+/* ---- Blind spot to The test: the slider becomes the regression chart ----
+   The map frame folds flat into the 0% and 30% gridlines, the divider tilts into the steep less-arid line
+   while a second line splits off and settles lower and flatter as the arid line, and a bracket between the
+   two slopes slides down into the underline of the headline estimate. p runs 0 (Blind spot) to 1 (The test). */
+function bridgeGeometry(){
+ const c=rect(secs[4].querySelector('.compare-raster')),t=measure(5);
+ if(!c||!t)return null;
+ const B={l:c.left-8,r:c.right+8,t:c.top-8,b:c.bottom+8};
+ const x=c.left+c.width*sliderPos()/100;
+ const rig=(a,b)=>({cx:(a[0]+b[0])/2,cy:(a[1]+b[1])/2,len:Math.hypot(b[0]-a[0],b[1]-a[1]),ang:Math.atan2(b[1]-a[1],b[0]-a[0])});
+ const div=rig([x,c.top-34],[x,c.bottom+34]);
+ const A=t.P[1],Bn=t.P[3];
+ return {B,frame:box(c,8),div,lnA:rig(A[0],A[K-1]),lnB:rig(Bn[0],Bn[K-1]),ax0:t.P[0],ax30:t.P[2],under:t.P[4],T:t,
+  colA:getComputedStyle(document.body).getPropertyValue('--ochre').trim()||'#7A5C30',colB:getComputedStyle(document.body).getPropertyValue('--irrigated').trim()||'#2F6545'};
+}
+const lerpRig=(a,b,t,angT=t)=>({cx:lerp(a.cx,b.cx,t),cy:lerp(a.cy,b.cy,t),len:lerp(a.len,b.len,t),ang:lerp(a.ang,b.ang,angT)});
+const rigPts=r=>Array.from({length:K},(_,k)=>{const f=k/(K-1)-.5;return [r.cx+Math.cos(r.ang)*r.len*f,r.cy+Math.sin(r.ang)*r.len*f]});
+/* The frame folds flat: every point keeps its place along the frame's width and drops onto the rule.
+   lead=1 lets the top edge move first, lead=-1 the bottom edge. */
+function fold(frame,B,rule,u,lead){
+ const x1=rule[0][0],x2=rule[K-1][0],y=rule[0][1];
+ return frame.map(([px,py])=>{
+  const fy=(py-B.t)/(B.b-B.t),delay=.32*(lead>0?fy:1-fy);
+  const v=calm(clamp((u-delay)/(1-.32)));
+  return [lerp(px,x1+(px-B.l)/(B.r-B.l)*(x2-x1),v),lerp(py,y,v)];
+ });
+}
+const hex=c=>{const m=c.replace('#','');return [0,2,4].map(i=>parseInt(m.slice(i,i+2),16))};
+const mixCol=(a,b,t)=>{const A=hex(a),B=hex(b);return 'rgb('+A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(',')+')'};
+const win=(p,a,b)=>clamp((p-a)/(b-a));
+function bridgeAt(G,p,simple){
+ const P=[],O=[],extra={};
+ // frame into gridlines
+ const u0=win(p,0,.62),u2=win(p,.06,.68);
+ P[0]=fold(G.frame,G.B,G.ax0,u0,-1);O[0]=lerp(.9,.7,u0);
+ P[2]=fold(G.frame,G.B,G.ax30,u2,1);O[2]=.6*easeOut(win(p,.06,.26));
+ // divider tilts into the less arid line; the tilt leads the travel
+ const u1=win(p,.1,.82),r1=lerpRig(G.div,G.lnA,calm(u1),calm(clamp(u1*1.3)));
+ P[1]=rigPts(r1);O[1]=1;
+ // the arid line splits off the divider, then settles lower and flatter
+ const u3=win(p,.22,.94),r3=lerpRig(r1,G.lnB,calm(u3));
+ P[3]=rigPts(r3);O[3]=easeOut(win(p,.2,.36));
+ extra.col1=mixCol(G.colTeal,G.colA,calm(u1));extra.col3=mixCol(G.colTeal,G.colB,calm(u3));
+ // data points ride the line ends
+ extra.dots=[[P[1][0],O[1]*easeOut(win(p,.12,.3))],[P[1][K-1],O[1]*easeOut(win(p,.12,.3))],[P[3][0],O[3]],[P[3][K-1],O[3]]];
+ // bracket between the slopes hands off to the estimate's underline
+ const und=G.under;
+ if(simple){
+  const ub=calm(win(p,.5,1));P[4]=G.ax30.map((a,k)=>morphPoint(a,und[k],ub,.08));O[4]=.9*easeOut(win(p,.5,.7));
+ }else{
+  const ua=win(p,.55,.8),ub=calm(win(p,.78,1));
+  const m=Math.floor(K/2),xa=P[1][m][0],ya=P[1][m][1],yb=P[3][m][1],tick=7,grow=easeOut(ua);
+  const cy=(ya+yb)/2,h=(yb-ya)/2*grow;
+  const br=Array.from({length:K},(_,k)=>k<4?[xa+tick*(1-k/3),cy-h]:k>K-5?[xa+tick*((k-(K-4))/3),cy+h]:[xa,lerp(cy-h,cy+h,(k-3)/(K-7))]);
+  P[4]=br.map((a,k)=>morphPoint(a,und[k],ub,-.12));
+  O[4]=.9*easeOut(clamp(ua*2));
+ }
+ return {P,O,extra};
+}
+function runBridge(id,dir,target,leaving,o0){
+ const G=bridgeGeometry();
+ if(!G)return false;
+ G.colTeal=getComputedStyle(document.body).getPropertyValue('--water-line').trim()||'#2C7A80';
+ const simple=phone.matches,T=simple?1150:1500,contentAt=dir>0?T*.7:T*.62,contentDur=460,outDur=260,restDur=560;
+ const goalR=dir>0?G.T.R:measure(4).R,p0=dir>0?0:1;
+ // Interrupt-safe: whatever the lines show now eases into the bridge path over its first part.
+ const start=bridgeAt(G,p0,simple),dP=pts.map((l,n)=>op[n]>.02?l.map((q,k)=>[q[0]-start.P[n][k][0],q[1]-start.P[n][k][1]]):null),dO=op.map((o,n)=>o-start.O[n]);
+ if(dir>0)panel?.classList.add('bridging');
+ let gone=false,wells=false;const t0=performance.now();
+ const frame=now=>{
+  if(id!==token)return;
+  const el=now-t0,lin=clamp(el/T),p=dir>0?lin:1-lin,fix=1-easeOut(clamp(lin/.4));
+  const B=bridgeAt(G,p,simple);
+  for(let n=0;n<N;n++){
+   pts[n]=B.P[n].map((q,k)=>dP[n]?[q[0]+dP[n][k][0]*fix,q[1]+dP[n][k][1]*fix]:q);
+   const landed=clamp((el-T)/restDur);
+   op[n]=landed>0?lerp(B.O[n],goalR[n],easeOut(landed)):clamp(B.O[n]+dO[n]*fix);
+  }
+  paths[1].style.stroke=B.extra.col1;paths[3].style.stroke=B.extra.col3;
+  paths[1].style.strokeWidth=paths[3].style.strokeWidth='2';
+  const landed=clamp((el-T)/restDur);
+  B.extra.dots.forEach(([q,o],i)=>{const d=dots[i];d.setAttribute('cx',q[0].toFixed(1));d.setAttribute('cy',q[1].toFixed(1));d.style.opacity=(simple?0:o*(1-landed)).toFixed(3)});
+  // Landed exactly on the drawn chart: reveal it at once under the live lines, which then fade.
+  if(el>=T)panel?.classList.remove('bridging');
+  draw();
+  FIELD.step(calm(lin));
+  if(!gone){fadeOut(leaving,el/outDur);if(el>=outDur){hide(leaving);gone=true}}
+  const c=easeOut(clamp((el-contentAt)/contentDur));
+  target.style.opacity=lerp(o0,1,c).toFixed(3);
+  target.style.transform=c<1?`translateY(${((1-c)*14).toFixed(1)}px)`:'';
+  if(el<T+restDur)requestAnimationFrame(frame);
+  else{target.style.opacity='';target.style.transform='';busy=false;clearBridge();settle(0)}
+ };
+ requestAnimationFrame(frame);
+ return true;
+}
 
 showSlide=(from,to)=>{
  stopIntro();
  const id=++token,target=secs[to];
- bakeScroll();
+ bakeScroll();clearBridge();
  const leaving=secs.filter(s=>s!==target&&s.classList.contains('shown')).map(s=>({s,o:+getComputedStyle(s).opacity}));
  leaving.forEach(L=>{L.s.inert=true});
  const was=target.classList.contains('shown'),o0=was?+getComputedStyle(target).opacity:0;
  target.inert=false;target.classList.add('shown');target.style.opacity=o0;target.style.transform='';target.scrollTop=0;
  base=0;
- const goal=measure(to),P0=pts.map(l=>l.map(p=>p.slice())),O0=op.slice(),dir=to>=from?1:-1;
+ FIELD.begin(to);
  if(motionPreference.matches){
-  // Reduced motion: lines cut straight to the new slide; content crossfades briefly.
-  pts=goal.P;op=goal.R.slice();draw();hide(leaving);busy=true;
+  // Reduced motion: lines and field cut straight to the new slide; content crossfades briefly.
+  const goal=measure(to);
+  pts=goal.P;op=goal.R.slice();draw();hide(leaving);busy=true;FIELD.jump(to);
   const t0=performance.now();
   const step=now=>{if(id!==token)return;const t=clamp((now-t0)/160);target.style.opacity=lerp(o0,1,t);
    if(t<1)requestAnimationFrame(step);else{target.style.opacity='';busy=false;if(cur===1)playTimelineWells()}};
   requestAnimationFrame(step);return;
  }
  busy=true;
+ // The coverage slider and the regression chart get their own bridge, in both directions.
+ if(Math.min(from,to)===4&&Math.abs(from-to)===1&&leaving.length<=1&&runBridge(id,to>from?1:-1,target,leaving,o0))return;
+ const goal=measure(to),P0=pts.map(l=>l.map(p=>p.slice())),O0=op.slice(),dir=to>=from?1:-1;
  const D=phone.matches?740:940,lag=60,contentAt=D*.74,contentDur=460,outDur=240,restDur=560;
  let wells=false,gone=false;const t0=performance.now();
  const frame=now=>{
@@ -2363,6 +2833,7 @@ showSlide=(from,to)=>{
    op[n]=landed>0?lerp(goal.O[n],goal.R[n],easeOut(landed)):lerp(O0[n],goal.O[n],easeOut(clamp(t*2.2)));
   }
   draw();
+  FIELD.step(ease(clamp(el/D)));
   if(!gone){fadeOut(leaving,el/outDur);if(el>=outDur){hide(leaving);gone=true}}
   const c=easeOut(clamp((el-contentAt)/contentDur));
   target.style.opacity=lerp(o0,1,c).toFixed(3);
@@ -2405,10 +2876,12 @@ deckEl.addEventListener('scroll',event=>{
  g.setAttribute('transform',`translate(0 ${(-shift).toFixed(1)})`);
 },true);
 
-/* First arrival: the lines draw themselves in, then the slide settles in under them. */
+/* First arrival: the survey contours and the lines draw themselves in, then the slide settles in under them. */
 const first=secs[cur],goal=measure(cur);
+FIELD.jump(cur);
 pts=goal.P;op=goal.O.slice();draw();
 if(motionPreference.matches){op=goal.R.slice();draw();if(cur===1)playTimelineWells();return}
+FIELD.drawIn(cur);
 busy=true;introOn=true;first.style.opacity=0;
 stopIntro=()=>{if(!introOn)return;introOn=false;busy=false;first.style.transform='';
  paths.forEach(p=>{p.removeAttribute('pathLength');p.style.strokeDasharray='';p.style.strokeDashoffset=''})};
