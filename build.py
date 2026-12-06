@@ -230,7 +230,7 @@ def land_cover_table(means, terms, fits, all_means):
     bodies = (group('Case provinces against peers, cells beyond the cutoff', 7, case_rows)
               + group('A different comparison: far minus near across all hyper-arid cells and provinces',
                       7, distance_rows))
-    caption = ('Crop and tree cover, 2023, as a share of each cell. Hyper-arid cells (index < 0.05), '
+    caption = ('Crop and tree cover, 2024, as a share of each cell. Hyper-arid cells (index < 0.05), '
                'distance to nearest mapped river or canal.')
     return table('land-cover', caption, headings, bodies,
                  'Descriptive comparisons of crop and tree cover. The case groups contain one or two provinces. '

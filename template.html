@@ -1018,13 +1018,13 @@ svg.chart text,.chart-key{font-weight:500}
   <div class="coverage-map">
    <div class="coverage-readout" role="group" aria-label="Map layers shown">
     <span data-coverage="irrigation">GMIA-NEXT 2023/24 <span></span></span>
-    <span data-coverage="land-cover">10 m land cover 2023 <span></span></span>
+    <span data-coverage="land-cover">10 m land cover 2024 <span></span></span>
    </div>
    <div class="compare" id="cmp" style="--pos:0%">
     <div class="compare-raster">
      <img src="__IMG_se_gmia__" alt="GMIA-NEXT irrigation for southeast Morocco, almost entirely without data in Tata and Zagora">
-     <img class="top" src="__IMG_se_lc__" alt="Land cover crops and trees for the same area, many patches inside Tata and Zagora">
-     <span class="tag l" aria-hidden="true">10 m land cover 2023</span><span class="tag r" aria-hidden="true">GMIA-NEXT 2023/24</span>
+     <img class="top" src="__IMG_se_lc__" alt="2024 crop and tree cover for the same area, with patches inside Tata and Zagora">
+     <span class="tag l" aria-hidden="true">10 m land cover 2024</span><span class="tag r" aria-hidden="true">GMIA-NEXT 2023/24</span>
      <div class="bar" aria-hidden="true"></div>
      <span class="pl" id="plT">Tata</span><span class="pl" id="plZ">Zagora</span>
     </div>
@@ -1040,14 +1040,14 @@ svg.chart text,.chart-key{font-weight:500}
    <div class="map-key" data-key="irrigation" role="group" aria-labelledby="irrigation-key"><h3 id="irrigation-key">GMIA-NEXT 2023/24 key</h3>
    <div class="legend"><span><i style="background:#9AA0A6"></i>No GMIA-NEXT estimate</span><span><i style="background:#E7DCC3"></i>0% mapped irrigation</span><span><i style="background:#7FB77E"></i>More than 0% to less than 5%</span><span><i style="background:#2F6B45"></i>5% to less than 25%</span><span><i style="background:#123B26"></i>25% or more</span></div>
    </div>
-   <div class="map-key" data-key="land-cover" role="group" aria-labelledby="land-cover-key"><h3 id="land-cover-key">Impact Observatory / Esri 10 m land cover 2023 key</h3>
+   <div class="map-key" data-key="land-cover" role="group" aria-labelledby="land-cover-key"><h3 id="land-cover-key">Impact Observatory / Esri 10 m land cover 2024 key</h3>
    <div class="legend"><span><i style="background:linear-gradient(90deg,#7FB77E 33%,#2F6B45 33% 66%,#123B26 66%)"></i>Crop and tree cover</span><span><i style="background:#E7DCC3"></i>Other land</span></div>
    </div>
   </div>
   <details class="coverage-validation" id="coverage-validation" open>
    <summary>Coverage and proxy validation</summary>
    <p class="small">In hyper-arid cells, mapped crops and trees provide a proxy for possible irrigation. Some trees grow naturally or have access to shallow water.</p>
-   <p class="small">The two measures have a Pearson correlation of 0.62 in the 338 hyper-arid cells with both data sources, about 0.39% of the analyzed hyper-arid cells.</p>
+   <p class="small">The two measures have a Pearson correlation of 0.57 in the 338 hyper-arid cells with both data sources, about 0.39% of the analyzed hyper-arid cells.</p>
    <p class="small">GMIA-NEXT only scores land it first maps as cropland. Coverage is sparse across the southeast oasis belt. The overlap is small and selected, so the correlation provides limited support for using crop and tree cover in the coverage gap.</p>
   </details>
   <button class="mapbtn coverage-more" data-map="fig1">Open the full coverage map</button>
@@ -1149,7 +1149,7 @@ svg.chart text,.chart-key{font-weight:500}
     </div>
    </div>
   </div>
-  <p class="small season rank-season">The irrigation map covers the 2023/24 season; the land-cover proxy covers calendar year 2023. Far from mapped waterways in dry cells, either measure can only suggest possible groundwater use.</p>
+  <p class="small season rank-season">The land-cover proxy covers calendar year 2024 and overlaps the 2024 portion of the irrigation map’s 2023/24 season. Far from mapped waterways in dry cells, either measure can only suggest possible groundwater use.</p>
  </div>
 </section>
 
@@ -1647,7 +1647,7 @@ const op=(name,id)=>`<b>${name}</b> <code>${id}</code>`;
 const ST=[
  {t:"Study area and inputs",tool:"QGIS Processing",m:"fig3",
   b:["<b>Boundary:</b> Humanitarian Data Exchange (HDX) national boundary, which omits most of Western Sahara.",
-  "<b>Inputs:</b> GMIA-NEXT irrigation probability, 2023/24; TerraClimate, 2000 to 2024; Impact Observatory / Esri 10 m land cover, 2023.",
+  "<b>Inputs:</b> GMIA-NEXT irrigation probability, 2023/24; TerraClimate, 2000 to 2024; Impact Observatory / Esri 10 m land cover, 2024.",
   "<b>Waterways:</b> Esri ArcAtlas rivers (course copy, 2012 file dates, release year not stated; lakes removed) and OpenStreetMap canals (December 2026 extract, which may include canals built after 2023/24).",
   `${op('Reproject Layer','native:reprojectlayer')}: boundaries and waterways to a Lambert azimuthal equal-area projection centered at 31.5°N, 7°W. Irrigation and climate rasters keep their native grids.`]},
  {t:"Grid construction and raster summaries",tool:"QGIS Processing and Python",m:"fig2",
@@ -1927,10 +1927,10 @@ new ResizeObserver(()=>renderPlot(M[wsel+csel])).observe(ch);
 /* ---------- ranking ---------- */
 const ACT={"Zagora":"Cap of 0.5 to 1 ha per holding, October 2022","Tata":"Ban outside oasis zones, November 2022","Guelmim":"Planting ban, January 2023","Errachidia":"Planting ban, February 2023","Tinghir":"Planting ban, December 2023","Chichaoua":"Cap of 5 ha per well, February 2022"};
 const clean=p=>p.replace(/^(Province|Prefecture) (de |d |of )?/,'').replace(/ (Province|Prefecture)$/,'').replace('Fes','Fès');
-const CAP={h10:"Crop and tree cover (km²) in hyper-arid cells more than 10 km from any river or canal. Only nine provinces have hyper-arid land.",g5:"GMIA-NEXT irrigated area (km²) in arid cells more than 5 km from any river or canal. Tata has no estimate."};
+const CAP={h10:"2024 crop and tree cover (km²) in hyper-arid cells more than 10 km from any river or canal. Only nine provinces have hyper-arid land.",g5:"GMIA-NEXT irrigated area (km²) in arid cells more than 5 km from any river or canal. Tata has no estimate."};
 const rankLists=Object.fromEntries([...document.querySelectorAll('[data-rank]')].map(list=>[list.dataset.rank,list]));
 for(const [key,list] of Object.entries(rankLists)){
- const rows=DATA.prov.filter(d=>d[key]!=null&&d[key]>0).sort((a,b)=>b[key]-a[key]).slice(0,10);
+ const rows=DATA.prov.filter(d=>d[key]!=null&&(key==='h10'||d[key]>0)).sort((a,b)=>b[key]-a[key]).slice(0,10);
  const max=rows[0][key];
  list.innerHTML=rows.map((d,i)=>{
   const name=clean(d.p),restriction=ACT[name],value=d[key];
@@ -1948,7 +1948,7 @@ function rank(key,announce=false){
  finding.textContent=key==='h10'
   ?'Zagora and Tata lead the land-cover ranking.'
   :'Taroudant leads the national irrigation ranking.';
- document.getElementById('casestatus').textContent=key==='g5'?NATIONAL_CASES:'';
+ document.getElementById('casestatus').textContent=key==='g5'?NATIONAL_CASES:`Zagora: rank 1, ${DATA.prov.find(d=>clean(d.p)==='Zagora').h10.toFixed(1)} km². Tata: rank 2, ${DATA.prov.find(d=>clean(d.p)==='Tata').h10.toFixed(1)} km².`;
  if(activeRank){
   activeRank.inert=true;
   activeRank.setAttribute('aria-hidden','true');
@@ -1966,8 +1966,8 @@ pill(document.querySelector('[aria-label="Ranking"]'),'r',key=>rank(key,true));r
 
 /* ---------- questions ---------- */
 const QS=[
- ["Is the land-cover proxy strong enough?","In hyper-arid cells, 10 m crop and tree cover (2023) correlates with GMIA-NEXT irrigated share (2023/24) at Pearson r = 0.62, but only across 338 cells, about 0.39% of hyper-arid cells, and only where GMIA-NEXT found cropland. Is that enough to use the proxy in Tata and Zagora? Should it be a co-equal outcome for hyper-arid cells, or stay supporting? I plan to use the 2024 map only (r = 0.57), so both sources fall after the 2022 bans and subsidy cut. Every Tata and Zagora comparison keeps its sign from 2023 to 2024."],
- ["Can I present Tata and Zagora descriptively?","I use crop and tree cover as a proxy there (r = 0.62 across 338 overlapping cells). Far from waterways, Tata and Zagora average more cover than peer provinces in hyper-arid cells and less in all arid cells."],
+ ["Is the land-cover proxy strong enough?","In the 338 hyper-arid cells where both sources have data, 2024 crop and tree cover correlates with GMIA-NEXT irrigated share at Pearson r = 0.57. Those cells make up about 0.39% of the analyzed hyper-arid cells, and GMIA-NEXT only scores mapped cropland. The prior annual map gave the same signs for the Tata and Zagora comparisons. Is the overlap enough to use the proxy in Tata and Zagora? Should it be a co-equal outcome for hyper-arid cells, or stay supporting?"],
+ ["Can I present Tata and Zagora descriptively?","I use 2024 crop and tree cover as a proxy there (r = 0.57 across 338 overlapping cells). Far from waterways, Tata and Zagora average more cover than peer provinces in hyper-arid cells and less in all arid cells."],
  ["Grid resolution","Each 1 km cell samples aridity from a climate grid with roughly 4 km pixels. Keep 1 km, or aggregate to 5 km?"],
  ["Spatial autocorrelation","Province-clustered standard errors only; Moran's I on residuals was left out to limit scope. Fine as a stated limitation?"],
  ["Cutoff choice","5 km fits better with canals, 10 km with rivers only. Lead with 5 km and report 10 km as a robustness check?"],
