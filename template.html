@@ -1966,7 +1966,7 @@ pill(document.querySelector('[aria-label="Ranking"]'),'r',key=>rank(key,true));r
 
 /* ---------- questions ---------- */
 const QS=[
- ["Two outcome sources","GMIA-NEXT is the national outcome. The case proxy for possible irrigation uses 10 m crop and tree cover in hyper-arid cells (Pearson r = 0.62 across 338 overlapping cells). How should I describe the role of this proxy next to the national outcome?"],
+ ["Is the land-cover proxy strong enough?","In hyper-arid cells, 10 m crop and tree cover (2023) correlates with GMIA-NEXT irrigated share (2023/24) at Pearson r = 0.62, but only across 338 cells, about 0.39% of hyper-arid cells, and only where GMIA-NEXT found cropland. Is that enough to use the proxy in Tata and Zagora? Should it be a co-equal outcome for hyper-arid cells, or stay supporting? I am also checking the 2024 land-cover map so both calendar years bracket the 2023/24 season."],
  ["Can I present Tata and Zagora descriptively?","I use crop and tree cover as a proxy there (r = 0.62 across 338 overlapping cells). Far from waterways, Tata and Zagora average more cover than peer provinces in hyper-arid cells and less in all arid cells."],
  ["Grid resolution","Each 1 km cell samples aridity from a climate grid with roughly 4 km pixels. Keep 1 km, or aggregate to 5 km?"],
  ["Spatial autocorrelation","Province-clustered standard errors only; Moran's I on residuals was left out to limit scope. Fine as a stated limitation?"],
@@ -1977,7 +1977,7 @@ const QS=[
  ["Framing","The national analysis describes geographic associations in the 2023/24 season after Tata and Zagora’s 2022 measures. The tests are two-tailed. Does the framing make the descriptive design clear?"],
  ["How should I report coverage sensitivity?","With rivers and canals, the cutoff interaction shrinks and loses significance at 0.05 when I keep only provinces with at least 1% coverage. The continuous interaction holds. Should both samples go in the main table?"],
  ["Which scale should lead the result?","With rivers and canals, arid cells drop by fewer percentage points but lose a larger fraction of their near-water share. Should I add a log or fractional model, or keep percentage points and state this limit?"]];
-const agenda=[10,9,1,6];
+const agenda=[0,10,9,6];
 /* Numbers follow display order; each note keeps its saved key. */
 const order=[...agenda,...QS.map((_,i)=>i).filter(i=>!agenda.includes(i))];
 function question(i){
