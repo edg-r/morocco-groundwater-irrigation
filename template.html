@@ -341,9 +341,9 @@ svg.chart .lnB{stroke-dasharray:8 5}
 .controls{margin-bottom:12px}
 
 /* Timeline, layers and method */
-.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:22px 0;height:auto;isolation:isolate}
-.tl .base,.tl .fill{top:49px;left:calc(100% / 12);right:calc(100% / 12)}
-.tl .fill{max-width:calc(100% * 5 / 6)}
+.tl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:22px 0;height:auto;isolation:isolate}
+.tl .base,.tl .fill{top:49px;left:calc(100% / 14);right:calc(100% / 14)}
+.tl .fill{max-width:calc(100% * 6 / 7)}
 .tl button{position:relative;transform:none;gap:3px;padding:0 2px 5px}
 .tl button b{height:40px;font-size:18px;line-height:1.1;display:grid;place-items:center}
 .card{min-height:210px}
@@ -932,7 +932,7 @@ svg.chart text,.chart-key{font-weight:500}
 <section class="stop" data-name="Story" data-bg="#E9E7DE">
  <div class="inner">
   <h2>Irrigation policy and the watermelon boom</h2>
-  <p class="lede">Morocco expanded drip subsidies in 2008 and announced a solar-pumping grant in 2013. Farmers adopted solar pumps while the grant remained inactive. Watermelon acreage grew in Zagora, and provinces began restricting planting in 2022.</p>
+  <p class="lede">Morocco expanded drip subsidies in 2008 and announced a solar-pumping grant in 2013. Farmers adopted solar pumps while the grant remained inactive. Watermelon acreage grew in Zagora. In 2022 Morocco cut irrigation subsidies for watermelon, and provinces began restricting planting.</p>
   <div class="tl" id="tl" role="tablist" aria-label="Timeline"><div class="base"></div><div class="fill" id="tlfill"></div></div>
   <div id="tlcard" class="card" role="tabpanel" tabindex="0" aria-live="polite"></div>
  </div>
@@ -1541,7 +1541,8 @@ const TL=[
  {y:"2013",t:"Solar subsidy announced, then held back",b:"The National Solar Pumping Program was announced on April 23 in Meknès. The proposed grant would cover up to 50% of installation cost, capped at MAD 75,000. A 2022 evaluation found the grant still inactive. One cited concern was that low running costs would increase pumping.",s:"Maghreb Arabe Presse (2013); Bencheikh & Hssaine (2022, pp. 53, 55); Zinecker et al. (2018, p. 17)"},
  {y:"2014–19",t:"The Feija boom",b:"Irrigated area on the Feija plain near Zagora grows from 1,358 ha to 3,055 ha, with watermelon dominant (81%). Watermelon's share of groundwater extraction rises from 48% to 64%.",s:"Bossenbroek et al. (2023, p. 95); MIPA (2025, p. 29)"},
  {y:"2022",t:"Solar pumping spread",b:"Through January 2022, evaluators traced 2,809 solar-pumping projects totaling 23.2 megawatts of peak capacity. Bank lending supported adoption. For 2022, two modeled pumping estimates for Elfeija were 5.85 and 6.79 million m³. Estimated annual recharge was 4.70 million m³.",s:"Bencheikh & Hssaine (2022, p. 53); Amiha et al. (2026, pp. 4, 20, 22)"},
- {y:"Oct–Nov 2022",t:"Zagora caps; Tata bans outside oases",p:1,b:"A September 2022 national decision reportedly excluded red watermelon from localized-irrigation subsidies for prior-approval applications filed from July 11, 2022. Zagora caps watermelon at 0.5 to 1 ha per holding. Tata bans it outside oasis zones.",s:"Chaabi (2022); Younsi (2022); Portail Sud Maroc (2022)"},
+ {y:"Sep 2022",t:"Subsidy cut for thirsty crops",p:1,b:"A joint decision of the agriculture and budget ministers ends localized-irrigation subsidies (wells, pumps, drip equipment) for red watermelon, avocado and new citrus plantings. It applies to prior-approval applications filed from July 11, 2022. Wells already drilled keep pumping.",s:"Chaabi (2022); Morocco World News (2022)"},
+ {y:"Oct–Nov 2022",t:"Zagora caps; Tata bans outside oases",p:1,b:"Zagora caps watermelon at 0.5 to 1 ha per holding. Tata bans it outside oasis zones.",s:"Younsi (2022); Portail Sud Maroc (2022)"},
  {y:"2023",t:"More provinces follow",p:1,b:"Guelmim (January), Errachidia (February) and Tinghir (December) ban watermelon planting. Zagora's watermelon area falls from 2,300 ha (2021–22) to 1,270 ha (2022–23).",s:"Asmlal (2023); Al-Kouch (2024); Benadad (2023); El Zaar (2023)"}];
 const tl=document.getElementById('tl');
 TL.forEach((d,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');if(d.p)b.classList.add('policy');b.innerHTML=`<b>${d.y}</b><i></i>`;tl.appendChild(b)});
