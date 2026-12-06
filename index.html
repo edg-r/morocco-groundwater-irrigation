@@ -7,14 +7,14 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231C2740'/%3E%3Cpath d='M16 4.5C20.8 11 24 15.2 24 19.5a8 8 0 0 1-16 0C8 15.2 11.2 11 16 4.5Z' fill='%234FA36B'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,700;1,400&family=Barlow+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,400&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --limestone:#EDEEE9; --dust:#C9B48A; --palm:#2F5D46; --irr:#4FA36B; --aquifer:#1C2740;
   --ink:#22261F; --ink-soft:#55594F; --paper:#F7F7F3; --nodata:#9AA0A6; --flag:#B4432E;
   --bg:var(--limestone); --fg:var(--ink); --fg-soft:var(--ink-soft); --line:rgba(34,38,31,.18);
-  --serif:"Spectral", Georgia, "Times New Roman", serif;
-  --cond:"Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --cond:"IBM Plex Sans Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
   --ease:cubic-bezier(.22,.7,.2,1); --control-border:#55594F;
 }
 *{box-sizing:border-box}
@@ -897,6 +897,57 @@ svg.chart text,.chart-key{font-weight:500}
  .well-year{font-size:14px}
 }
 </style>
+<style id="line-deck">
+/* ===== Line-morph deck: one slide on a stage, a few translucent lines that rebuild each slide ===== */
+:root{--sand-line:#A9874F;--water-line:#3A7896;--ink:#22261F}
+body.deep{--sand-line:#D9BE8E;--water-line:#8CC2D8}
+body{overflow:hidden}
+h1{font-weight:300;font-size:clamp(54px,7.4vw,104px);line-height:.96;letter-spacing:-.025em}
+h2{font-weight:400;letter-spacing:-.015em}
+.lede{line-height:1.5}
+/* stage */
+#lines{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;overflow:visible}
+#lines path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#lines .l0{stroke:var(--sand-line);stroke-width:1.6}
+#lines .l1{stroke:var(--water-line);stroke-width:1.3}
+#lines .l2{stroke:var(--sand-line);stroke-width:1.1}
+#lines .l3{stroke:var(--water-line);stroke-width:1.1}
+#lines .l4{stroke:var(--sand-line);stroke-width:1.1}
+#deck{position:relative;z-index:1;height:100vh;height:100svh;overflow:hidden;scroll-snap-type:none}
+.stop{position:absolute;inset:0;min-height:0;display:none;overflow:hidden auto;align-items:safe center;scroll-snap-align:none}
+.stop.shown{display:flex}
+/* Content arrives with the lines, so the old per-element entrance is retired. */
+.stop [data-anim]{transform:none!important;transition:none!important}
+/* rail: a hairline shaft with ticks */
+#shaft{left:30px;width:1px;border:0;background:var(--line);z-index:9}
+#shaft .water{left:-1px;right:-1px;width:auto;background:var(--water-line);opacity:.75;border-radius:0}
+#stops{z-index:10}
+#stops button{color:var(--fg-soft)}
+#stops button i{width:13px;height:1.5px;border:0;border-radius:0;background:currentColor;transform:none;animation:none!important}
+#stops button:hover i{transform:scaleX(1.4)}
+#stops button.on i{background:var(--sand-line);border:0;transform:scaleX(1.9);animation:none}
+#stops button.on{color:var(--fg)}
+#depth{z-index:11}
+/* controls: quiet, translucent */
+#navbtns{z-index:12}
+#navbtns button{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:color-mix(in srgb,var(--fg) 42%,transparent)}
+#navbtns button:hover{border-color:var(--fg)}
+/* note fields are single underlines, which the last slide's lines become */
+.q textarea{border:0;border-bottom:1px solid var(--control-border);border-radius:0;background:transparent;padding:6px 2px}
+.q textarea:focus{box-shadow:none;border-bottom-color:var(--stat);background:color-mix(in srgb,var(--fg) 5%,transparent)}
+/* framed figures read as drawn, with lighter boxes */
+.method-map{box-shadow:none}
+.photo img{border-radius:2px}
+@media (max-width:600px){
+ #deck{height:calc(100svh - 68px - env(safe-area-inset-bottom))}
+ .stop{min-height:0;align-items:flex-start}
+ #navbtns{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+}
+@media (min-width:900px){.method.stop{height:auto}}
+@media (min-width:900px){.steps button{grid-template-columns:50px 1fr}.method.stop{padding-left:136px}}
+#stops button{font-size:14.5px}
+@media (max-width:430px){.tl button b{height:58px;font-size:15px}.tl .base,.tl .fill{top:67px}}
+</style>
 </head>
 <body>
 
@@ -908,7 +959,7 @@ svg.chart text,.chart-key{font-weight:500}
 <main id="deck">
 
 <!-- 0 -->
-<section class="stop" data-name="Question" data-bg="#EDEEE9">
+<section class="stop" data-name="Question" data-bg="#ECEBE5">
  <div class="inner surface intro">
   <div>
    <div class="kicker">GPEC 443: GIS &amp; Spatial Data Analysis, final paper</div>
@@ -929,7 +980,7 @@ svg.chart text,.chart-key{font-weight:500}
 </section>
 
 <!-- 1 -->
-<section class="stop" data-name="Story" data-bg="#E9E7DE">
+<section class="stop" data-name="Story" data-bg="#E9E6DD">
  <div class="inner">
   <h2>Irrigation policy and the watermelon boom</h2>
   <p class="lede">Morocco expanded drip subsidies in 2008 and announced a solar-pumping grant in 2013. Farmers adopted solar pumps while the grant remained inactive. Watermelon acreage grew in Zagora. In 2022 Morocco cut irrigation subsidies for watermelon, and provinces began restricting planting.</p>
@@ -939,7 +990,7 @@ svg.chart text,.chart-key{font-weight:500}
 </section>
 
 <!-- 2 -->
-<section class="stop" data-name="Data" data-bg="#E5E0D2">
+<section class="stop" data-name="Data" data-bg="#E6E1D5">
  <div class="inner">
   <h2>Three pixel sizes, one row per cell</h2>
   <div class="two data-grid">
@@ -1025,7 +1076,7 @@ svg.chart text,.chart-key{font-weight:500}
 </section>
 
 <!-- 3 -->
-<section class="stop method" data-name="Method" data-bg="#DCD8CD">
+<section class="stop method" data-name="Method" data-bg="#E2DDD1">
  <div class="inner">
   <header>
    <h2>Building the analysis grid and fitting the models</h2>
@@ -1049,7 +1100,7 @@ svg.chart text,.chart-key{font-weight:500}
 </section>
 
 <!-- 4 -->
-<section class="stop" data-name="Blind spot" data-bg="#CBD0CC">
+<section class="stop" data-name="Blind spot" data-bg="#DADDD8">
  <div class="inner coverage-grid">
   <h2>The irrigation map has a coverage gap in Tata and Zagora</h2>
   <div class="stat-row"><div><span class="num">0</span><span>Valid irrigation-probability pixels in Tata</span></div><div><span class="num">0.067%</span><span>Share of Zagora’s land with a valid irrigation probability</span></div></div>
@@ -1093,7 +1144,7 @@ svg.chart text,.chart-key{font-weight:500}
 </section>
 
 <!-- 5 -->
-<section class="stop" data-name="The test" data-bg="#2B3A4A">
+<section class="stop" data-name="The test" data-bg="#22323F">
  <div class="inner">
   <h2>A smaller percentage-point drop in arid cells</h2>
   <p class="small season">2023/24 post-restriction season</p>
@@ -1130,7 +1181,7 @@ svg.chart text,.chart-key{font-weight:500}
 </section>
 
 <!-- 6 -->
-<section class="stop results" data-name="Full results" data-bg="#26354A">
+<section class="stop results" data-name="Full results" data-bg="#1F2E3C">
  <div class="inner">
   <div class="result-head">
    <h2>Full results</h2>
@@ -1174,7 +1225,7 @@ svg.chart text,.chart-key{font-weight:500}
 </section>
 
 <!-- 7 -->
-<section class="stop" data-name="Provinces" data-bg="#22304A">
+<section class="stop" data-name="Provinces" data-bg="#1C2A38">
  <div class="inner">
   <h2>Province rankings depend on the mapping rule</h2>
   <div class="pill" role="group" aria-label="Ranking"><button aria-pressed="true" data-r="h10">10 m land-cover proxy</button><button aria-pressed="false" data-r="g5">National irrigation map</button></div>
@@ -1200,7 +1251,7 @@ svg.chart text,.chart-key{font-weight:500}
 </section>
 
 <!-- 8 -->
-<section class="stop" data-name="Questions" data-bg="#1C2740">
+<section class="stop" data-name="Questions" data-bg="#192634">
  <div class="inner">
   <div class="agenda-header"><h2>Questions for the TA</h2>
   <p class="small">Type notes during the call. They stay in this browser; copy or download them at the end.</p>
@@ -1271,13 +1322,15 @@ function followFocus(from){
  if(focused.matches('textarea')&&!finePointer.matches)return;
  toHeading(secs[cur]);
 }
+/* The slide stage shows one section at a time. The line layer replaces this with an animated version. */
+let showSlide=(from,to)=>secs.forEach((section,j)=>{section.classList.toggle('shown',j===to);section.inert=j!==to});
 function go(i,focusHeading=false){
  if(i<0||i>=secs.length)return;
- const from=secs[cur];
+ const from=cur;
  setActive(i);
- secs[i].scrollIntoView({behavior:'instant'});
+ if(from!==i)showSlide(from,i);
  if(focusHeading)toHeading(secs[i]);
- else followFocus(from);
+ else followFocus(secs[from]);
 }
 function setActive(i){
  if(i===cur)return;
@@ -1304,32 +1357,13 @@ function setActive(i){
  nextBtn.disabled=i===secs.length-1;
  const anchor='#'+section.dataset.anchor;
  if(location.hash!==anchor)history.replaceState(null,'',anchor);
- if(i===1)playTimelineWells();
 }
-function syncDeck(event){
- const bounds=deck.getBoundingClientRect();
- const focused=document.activeElement;
- const section=focused.matches(':focus-visible')?focused.closest('.stop'):null;
- if(section){
-  const rect=focused.getBoundingClientRect(),middle=(rect.top+rect.bottom)/2;
-  if(middle>=bounds.top&&middle<=bounds.bottom){
-   setActive(secs.indexOf(section));
-   return;
-  }
- }
- const line=bounds.top+deck.clientHeight*.2;
- const visible=secs.findIndex(section=>section.getBoundingClientRect().bottom>line);
- if(visible===-1)return;
- const from=secs[cur];
- setActive(visible);
- if(event?.type==='scroll')followFocus(from);
-}
+/* Slides no longer scroll past each other, so nothing needs to follow the scroll position. */
+function syncDeck(){}
 function followHash(){
  const target=secs.findIndex(section=>['#'+section.id,'#'+section.dataset.anchor].includes(location.hash));
  go(Math.max(0,target));
 }
-deck.addEventListener('scroll',syncDeck,{passive:true});
-addEventListener('resize',syncDeck);
 addEventListener('hashchange',followHash);
 prevBtn.onclick=event=>go(cur-1,event.detail===0);
 nextBtn.onclick=event=>go(cur+1,event.detail===0);
@@ -1406,10 +1440,10 @@ addEventListener('keydown',event=>{
  if(target.matches('.method-text[tabindex="0"]:focus-visible')&&(key==='ArrowUp'||key==='ArrowDown'))return;
  // Inside a section taller than the window, Up and PageUp return to its top before leaving it.
  if(key==='ArrowUp'||key==='PageUp'){
-  const above=deck.getBoundingClientRect().top-secs[cur].getBoundingClientRect().top;
-  if(above>2&&secs[cur].offsetHeight>deck.clientHeight+2){
+  const above=secs[cur].scrollTop;
+  if(above>2){
    event.preventDefault();
-   deck.scrollBy({top:-Math.min(above,key==='PageUp'?deck.clientHeight*.85:80),behavior:'instant'});
+   secs[cur].scrollBy({top:-Math.min(above,key==='PageUp'?secs[cur].clientHeight*.85:80),behavior:'instant'});
    return;
   }
  }
@@ -2186,6 +2220,213 @@ new ResizeObserver(placeStepIndicator).observe(st);
 document.fonts.ready.then(placeStepIndicator);
 placeStepIndicator();
 
+})();
+</script>
+<script>
+/* ===== Line layer: five persistent lines that morph into each slide's structure ===== */
+(()=>{
+const NS='http://www.w3.org/2000/svg',K=33,N=5;
+const deckEl=document.getElementById('deck');
+const svg=document.createElementNS(NS,'svg');
+svg.id='lines';svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+const g=document.createElementNS(NS,'g');svg.append(g);
+const paths=Array.from({length:N},(_,n)=>{const p=document.createElementNS(NS,'path');p.setAttribute('class','l'+n);g.append(p);return p});
+document.body.insertBefore(svg,deckEl);
+const phone=matchMedia('(max-width:600px)');
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=t=>t<0?0:t>1?1:t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,easeOut=t=>1-Math.pow(1-t,3);
+const W=()=>innerWidth,H=()=>innerHeight;
+
+/* ---- shapes, always K points so any shape can become any other ---- */
+const seg=(x1,y1,x2,y2)=>Array.from({length:K},(_,k)=>[lerp(x1,x2,k/(K-1)),lerp(y1,y2,k/(K-1))]);
+function box(r,pad=0){
+ const c=[[r.left-pad,r.top-pad],[r.right+pad,r.top-pad],[r.right+pad,r.bottom+pad],[r.left-pad,r.bottom+pad]],out=[];
+ for(let s=0;s<4;s++)for(let k=0;k<8;k++)out.push([lerp(c[s][0],c[(s+1)%4][0],k/8),lerp(c[s][1],c[(s+1)%4][1],k/8)]);
+ out.push(c[0].slice());return out;
+}
+const rect=el=>{if(!el)return null;const r=el.getBoundingClientRect();return r.width||r.height?r:null};
+const under=(r,dy=0,x1=r.left,x2=r.right)=>seg(x1,r.bottom+dy,x2,r.bottom+dy);
+const over=(r,dy=0)=>seg(r.left,r.top+dy,r.right,r.top+dy);
+function svgLine(el){ // a chart path or line in screen coordinates
+ const m=el.getScreenCTM(),len=el.getTotalLength();
+ return Array.from({length:K},(_,k)=>{const p=new DOMPoint(...Object.values((({x,y})=>({x,y}))(el.getPointAtLength(len*k/(K-1))))).matrixTransform(m);return [p.x,p.y]});
+}
+
+/* ---- one pose per slide: [points, landing opacity, resting opacity]; missing lines fold into line 0 ---- */
+const POSES=[
+ s=>{ // Question: a horizon under the title, a drafting frame around the photo
+  const h=rect(s.querySelector('h1')),p=rect(s.querySelector('.photo-pair'));
+  return [[seg(-20,h.bottom+12,W()+20,h.bottom+12),.9,.5],p&&[box(p,10),.75,.4]];
+ },
+ s=>{ // Story: the horizon becomes the timeline axis; a rule settles on the card
+  const b=rect(s.querySelector('.tl .base')),c=rect(s.querySelector('#tlcard')),w=rect(s.querySelector('.well-chart'));
+  const y=(b.top+b.bottom)/2;
+  return [[seg(b.left,y,b.right,y),1,.0],c&&[over(c),.8,0],w&&[box(w,8),.6,.32]];
+ },
+ s=>{ // Data: the axis folds into the 1 km cell, and the data row gets its rule
+  const px=rect(s.querySelector('.pixel-view')),ov=rect(s.querySelector('.overview-view')),row=rect(s.querySelector('.cell-row'));
+  return [[box(px,7),1,.55],row&&[under(row,4),.8,.35],ov&&[box(ov,7),.55,.25]];
+ },
+ s=>{ // Method: the cell multiplies into a map frame with drafting lines
+  const el=[...s.querySelectorAll('.method-map,.eqbox')].find(e=>!e.closest('[hidden]')&&!e.hidden&&rect(e));
+  const m=rect(el)||rect(s.querySelector('.inner')),x0=Math.max(-20,m.left-56);
+  return [[box(m,8),1,.5],[seg(x0,m.top-8,W()+20,m.top-8),.6,.2],[seg(x0,m.bottom+8,W()+20,m.bottom+8),.6,.2],
+   [seg(m.left-8,m.top-56,m.left-8,H()+20),.5,.18],[seg(m.right+8,m.top-56,m.right+8,H()+20),.5,.18]];
+ },
+ s=>{ // Blind spot: a frame around the comparison and a divider that follows the slider
+  const c=rect(s.querySelector('.compare-raster')),pos=parseFloat(document.getElementById('cmp').style.getPropertyValue('--pos'))||0;
+  const x=c.left+c.width*pos/100;
+  return [[box(c,8),.9,.42],[seg(x,c.top-34,x,c.bottom+34),1,.6]];
+ },
+ s=>{ // The test: the lines settle into the two model lines, their scale and the headline number
+  const ch=s.querySelector('#chart'),ax=[...ch.querySelectorAll('.ax')],e=rect(s.querySelector('.effect strong'));
+  return [[svgLine(ch.querySelector('.lnA')),1,0],[svgLine(ch.querySelector('.lnB')),1,0],
+   ax[0]&&[svgLine(ax[0]),.7,0],ax[3]&&[svgLine(ax.at(-1)),.6,0],e&&[under(e,6,e.left,e.right),.9,.5]];
+ },
+ s=>{ // Full results: the chart lines flatten into table rules
+  const t=[...s.querySelectorAll('table')].find(x=>x.offsetParent),r=rect(t),hd=rect(t?.tHead),tb=rect(t?.tBodies[0]);
+  const cut=r=>seg(r.left,r.bottom,Math.min(r.right,W()-8),r.bottom),top=r=>seg(r.left,r.top,Math.min(r.right,W()-8),r.top);
+  const tool=rect(s.querySelector('.result-toolbar'));
+  return [hd&&[top(hd),1,0],hd&&[cut(hd),1,0],tb&&[cut(tb),.8,0],r&&[cut(r),.8,0],tool&&[under(tool),.5,0]];
+ },
+ s=>{ // Provinces: the rules shorten into the ranking bars
+  const bars=[...s.querySelectorAll('.rank:not([aria-hidden="true"]) .bar')].map(rect).filter(Boolean).slice(0,5);
+  return bars.map(b=>[seg(b.left,(b.top+b.bottom)/2,Math.max(b.right,b.left+3),(b.top+b.bottom)/2),1,0]);
+ },
+ s=>{ // Questions: the bars become note underlines, and the opening horizon returns under the heading
+  const areas=[...s.querySelectorAll('#qs textarea')].map(rect).filter(Boolean).slice(0,4),h=rect(s.querySelector('h2'));
+  return [...areas.map(a=>[under(a,0),1,0]),h&&[seg(-20,h.bottom+10,h.right+80,h.bottom+10),.9,.45]];
+ },
+];
+function measure(i){
+ let out=[];
+ try{out=POSES[i](secs[i])||[]}catch(e){out=[]}
+ const lead=out.find(Boolean)?.[0]||seg(30,H()/2,30,H()/2);
+ const P=[],O=[],R=[];
+ for(let n=0;n<N;n++){const e=out[n];P.push(e?e[0]:lead.map(p=>p.slice()));O.push(e?e[1]:0);R.push(e?e[2]:0)}
+ return {P,O,R};
+}
+
+/* ---- state and drawing ---- */
+let pts=null,op=Array(N).fill(0),token=0,busy=false,base=0,shift=0,introOn=false,stopIntro=()=>{};
+function draw(){
+ for(let n=0;n<N;n++){
+  paths[n].setAttribute('d','M'+pts[n].map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'));
+  paths[n].style.opacity=op[n].toFixed(3);
+ }
+}
+function bakeScroll(){
+ if(shift)pts.forEach(line=>line.forEach(p=>{p[1]-=shift}));
+ shift=0;g.removeAttribute('transform');
+}
+/* Points travel on gentle arcs, the leading end first, so lines appear to flow past each other. */
+function morphPoint(a,b,t,bend){
+ const mx=(a[0]+b[0])/2-(b[1]-a[1])*bend,my=(a[1]+b[1])/2+(b[0]-a[0])*bend,u=1-t;
+ return [u*u*a[0]+2*u*t*mx+t*t*b[0],u*u*a[1]+2*u*t*my+t*t*b[1]];
+}
+function fadeOut(list,el){
+ list.forEach(L=>{L.s.style.opacity=(L.o*(1-clamp(el))).toFixed(3)});
+}
+function hide(list){list.forEach(L=>{L.s.classList.remove('shown');L.s.style.opacity='';L.s.style.transform=''})}
+
+showSlide=(from,to)=>{
+ stopIntro();
+ const id=++token,target=secs[to];
+ bakeScroll();
+ const leaving=secs.filter(s=>s!==target&&s.classList.contains('shown')).map(s=>({s,o:+getComputedStyle(s).opacity}));
+ leaving.forEach(L=>{L.s.inert=true});
+ const was=target.classList.contains('shown'),o0=was?+getComputedStyle(target).opacity:0;
+ target.inert=false;target.classList.add('shown');target.style.opacity=o0;target.style.transform='';target.scrollTop=0;
+ base=0;
+ const goal=measure(to),P0=pts.map(l=>l.map(p=>p.slice())),O0=op.slice(),dir=to>=from?1:-1;
+ if(motionPreference.matches){
+  // Reduced motion: lines cut straight to the new slide; content crossfades briefly.
+  pts=goal.P;op=goal.R.slice();draw();hide(leaving);busy=true;
+  const t0=performance.now();
+  const step=now=>{if(id!==token)return;const t=clamp((now-t0)/160);target.style.opacity=lerp(o0,1,t);
+   if(t<1)requestAnimationFrame(step);else{target.style.opacity='';busy=false;if(cur===1)playTimelineWells()}};
+  requestAnimationFrame(step);return;
+ }
+ busy=true;
+ const D=phone.matches?740:940,lag=60,contentAt=D*.74,contentDur=460,outDur=240,restDur=560;
+ let wells=false,gone=false;const t0=performance.now();
+ const frame=now=>{
+  if(id!==token)return;
+  const el=now-t0;
+  for(let n=0;n<N;n++){
+   const t=clamp((el-n*lag)/(D-(N-1)*lag)),bend=(n%2?.1:-.1)*dir;
+   for(let k=0;k<K;k++){
+    const kk=dir>0?k:K-1-k,tk=ease(clamp((t-.16*kk/(K-1))/.84));
+    pts[n][k]=morphPoint(P0[n][k],goal.P[n][k],tk,bend);
+   }
+   const landed=clamp((el-D)/restDur);
+   op[n]=landed>0?lerp(goal.O[n],goal.R[n],easeOut(landed)):lerp(O0[n],goal.O[n],easeOut(clamp(t*2.2)));
+  }
+  draw();
+  if(!gone){fadeOut(leaving,el/outDur);if(el>=outDur){hide(leaving);gone=true}}
+  const c=easeOut(clamp((el-contentAt)/contentDur));
+  target.style.opacity=lerp(o0,1,c).toFixed(3);
+  target.style.transform=c<1?`translateY(${((1-c)*14).toFixed(1)}px)`:'';
+  if(!wells&&el>=contentAt){wells=true;if(cur===1)playTimelineWells()}
+  if(el<D+restDur)requestAnimationFrame(frame);
+  else{target.style.opacity='';target.style.transform='';busy=false;settle(0)}
+ };
+ requestAnimationFrame(frame);
+};
+
+/* After a tab, toggle or resize moves the structure, the resting lines glide to it. */
+function settle(dur=380){
+ if(busy||!pts)return;
+ const id=++token,s=secs[cur];
+ bakeScroll();base=s.scrollTop;
+ const goal=measure(cur),P0=pts.map(l=>l.map(p=>p.slice())),O0=op.slice();
+ if(!dur||motionPreference.matches){pts=goal.P;op=goal.R.slice();draw();return}
+ const t0=performance.now();
+ const step=now=>{
+  if(id!==token)return;
+  const t=ease(clamp((now-t0)/dur));
+  for(let n=0;n<N;n++){for(let k=0;k<K;k++)pts[n][k]=[lerp(P0[n][k][0],goal.P[n][k][0],t),lerp(P0[n][k][1],goal.P[n][k][1],t)];op[n]=lerp(O0[n],goal.R[n],t)}
+  draw();if(t<1)requestAnimationFrame(step);
+ };
+ requestAnimationFrame(step);
+}
+let settleTimer;
+const later=(ms=220,dur)=>{clearTimeout(settleTimer);settleTimer=setTimeout(()=>settle(dur),ms)};
+['click','keyup','change'].forEach(type=>document.addEventListener(type,()=>later(),true));
+document.addEventListener('toggle',()=>later(),true);
+addEventListener('resize',()=>later(120,0));
+/* The slider divider extends beyond the maps while it moves. */
+new MutationObserver(()=>{if(cur===4&&!busy){bakeScroll();base=secs[4].scrollTop;const goal=measure(4);pts[1]=goal.P[1];draw()}})
+ .observe(document.getElementById('cmp'),{attributes:true,attributeFilter:['style']});
+/* Lines scroll with a tall slide. */
+deckEl.addEventListener('scroll',event=>{
+ if(busy||event.target!==secs[cur])return;
+ shift=event.target.scrollTop-base;
+ g.setAttribute('transform',`translate(0 ${(-shift).toFixed(1)})`);
+},true);
+
+/* First arrival: the lines draw themselves in, then the slide settles in under them. */
+const first=secs[cur],goal=measure(cur);
+pts=goal.P;op=goal.O.slice();draw();
+if(motionPreference.matches){op=goal.R.slice();draw();if(cur===1)playTimelineWells();return}
+busy=true;introOn=true;first.style.opacity=0;
+stopIntro=()=>{if(!introOn)return;introOn=false;busy=false;first.style.transform='';
+ paths.forEach(p=>{p.removeAttribute('pathLength');p.style.strokeDasharray='';p.style.strokeDashoffset=''})};
+paths.forEach((p,n)=>{p.setAttribute('pathLength','1');p.style.strokeDasharray='1 1';p.style.strokeDashoffset='1'});
+const t0=performance.now();
+const intro=now=>{
+ if(!introOn)return;
+ const el=now-t0;
+ paths.forEach((p,n)=>{p.style.strokeDashoffset=(1-easeOut(clamp((el-n*140)/1300))).toFixed(4)});
+ const c=easeOut(clamp((el-650)/700));
+ first.style.opacity=c.toFixed(3);first.style.transform=c<1?`translateY(${((1-c)*14).toFixed(1)}px)`:'';
+ const r=easeOut(clamp((el-1500)/600));
+ for(let n=0;n<N;n++)op[n]=lerp(goal.O[n],goal.R[n],r);
+ paths.forEach((p,n)=>{p.style.opacity=op[n].toFixed(3)});
+ if(el<2100)requestAnimationFrame(intro);
+ else{stopIntro();first.style.opacity='';if(cur===1)playTimelineWells();settle(0)}
+};
+requestAnimationFrame(intro);
 })();
 </script>
 </body>
