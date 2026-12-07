@@ -200,8 +200,7 @@ dialog button{min-height:44px;border:1px solid var(--control-border);background:
 .result-filters label{display:flex;align-items:center;gap:8px}
 .result-filters label[aria-hidden="true"]{visibility:hidden}
 .result-model-row{display:flex;align-items:center;gap:10px;margin:0 0 8px;font:16px var(--cond)}
-.result-model-row .result-model{margin:0;padding-block-end:3px}
-.result-model-row .pill-indicator{display:none}
+.result-model-row .result-model{margin:0}
 .result-model-row:has(.result-model[aria-hidden="true"]){visibility:hidden}
 .result-filters select{min-height:44px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--control-border);border-radius:4px;padding:3px 6px}
 .result-scroll{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-bottom:1px}
@@ -270,8 +269,6 @@ dialog button{min-height:44px;border:1px solid var(--control-border);background:
 .stop.in [data-anim],.stop [data-anim]:is(:focus,:focus-within){transform:none}
 .stop.focus-revealed [data-anim],.stop [data-anim]:is(:focus,:focus-within){transition:none}
 /* The selection fill switches instantly, with the moving underline in its own lane. */
-.pill{padding-block-end:8px}
-.pill .pill-indicator{position:absolute;bottom:3px;left:0;height:3px;border-radius:2px;background:var(--focus);pointer-events:none;transition:left 180ms var(--ease),width 180ms var(--ease)}
 @keyframes slideX{from{transform:translateX(calc(var(--dir,1)*8px))}to{transform:none}}
 #tlcard .swap,.method-text .swap{animation:slideX 180ms var(--ease) both}
 #tlcard:focus-within .swap,.method-text:focus-within .swap{animation:none}
@@ -1012,7 +1009,6 @@ h2{font-size:clamp(32px,3.6vw,48px);line-height:1.06}
 .pill{border:1px solid var(--control-border);background:rgba(255,252,244,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .pill button{font:500 16px var(--cond);color:var(--umber-soft)}
 .pill button[aria-pressed="true"]{background:rgba(255,252,244,.95);color:var(--umber);font-weight:650;box-shadow:inset 0 0 0 1px rgba(59,50,38,.35)}
-.pill .pill-indicator{background:var(--umber);height:2px;bottom:4px}
 .coverage-map .actions button[aria-pressed="true"]{background:var(--umber);color:var(--paper)}
 
 /* Glass panels: translucent paper, one hairline, no shadow */
@@ -2383,22 +2379,6 @@ deck.addEventListener('focusin',event=>{
  if(!quietArrival)section.classList.add('focus-revealed');
  entryObserver.unobserve(section);
  if(event.target.matches(':focus-visible'))syncDeck();
-});
-/* The underline follows selection without animating the active label. */
-document.querySelectorAll('.pill').forEach(group=>{
- const indicator=document.createElement('span');
- indicator.className='pill-indicator';
- indicator.setAttribute('aria-hidden','true');
- group.prepend(indicator);
- const place=()=>{
-  const selected=group.querySelector('button[aria-pressed="true"]');
-  indicator.style.left=(selected.offsetLeft+14)+'px';
-  indicator.style.width=(selected.offsetWidth-28)+'px';
- };
- new MutationObserver(place).observe(group,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
- new ResizeObserver(place).observe(group);
- document.fonts.ready.then(place);
- place();
 });
 /* step indicator */
 const st=document.getElementById('steps');
