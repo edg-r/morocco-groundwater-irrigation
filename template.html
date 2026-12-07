@@ -199,6 +199,10 @@ dialog button{min-height:44px;border:1px solid var(--control-border);background:
 .result-filters{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:10px;font:16px var(--cond)}
 .result-filters label{display:flex;align-items:center;gap:8px}
 .result-filters label[aria-hidden="true"]{visibility:hidden}
+.result-model-row{display:flex;align-items:center;gap:10px;margin:0 0 8px;font:16px var(--cond)}
+.result-model-row .result-model{margin:0;padding-block-end:3px}
+.result-model-row .pill-indicator{display:none}
+.result-model-row:has(.result-model[aria-hidden="true"]){visibility:hidden}
 .result-filters select{min-height:44px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--control-border);border-radius:4px;padding:3px 6px}
 .result-scroll{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-bottom:1px}
 .result-scroll:focus-visible{outline-offset:-2px}
@@ -720,7 +724,7 @@ svg.chart text,.chart-key{font-weight:500}
  .results .snap th.colgroup{text-align:left;padding-inline:0}
  .results .snap th.colgroup span{position:sticky;left:var(--label);display:inline-block;padding-inline:8px}
 }
-@media (max-width:1039px){.result-filters label[aria-hidden="true"]{display:none}}
+@media (max-width:1039px){.result-filters label[aria-hidden="true"],.result-model-row:has(.result-model[aria-hidden="true"]){display:none}}
 @media (max-width:600px){
  .results table,.results [data-view="regression"] table{font-size:16px}
  .results .rh{width:104px;white-space:normal;line-height:1.15}
@@ -1398,6 +1402,9 @@ dialog form{font-family:var(--cond)}
     <label>Distance to <select id="result-distance">__RESULT_DISTANCES__</select></label>
    </div>
   </div>
+  <div class="result-model-row"><span class="result-model-label" aria-hidden="true">Model</span>
+   <div class="pill result-model" id="result-model" role="group" aria-label="Regression model type"><button type="button" aria-pressed="true" data-model="binary">Binary</button><button type="button" aria-pressed="false" data-model="continuous">Continuous</button></div>
+  </div>
   <div id="result-panel" role="tabpanel"></div>
   <p class="sr-only" id="results-status" role="status" aria-live="polite" aria-atomic="true"></p>
   __RESULT_TABLES__
@@ -1671,7 +1678,8 @@ function configureTabs(group,panel,select){
  const group=document.getElementById('result-tabs'),panel=document.getElementById('result-panel');
  const sample=document.getElementById('result-sample'),distance=document.getElementById('result-distance');
  const tabs=[...group.querySelectorAll('[role="tab"]')];
- let active=0, current;
+ const modelGroup=document.getElementById('result-model'),modelButtons=[...modelGroup.querySelectorAll('button')];
+ let active=0, current, model='binary';
  const status=document.getElementById('results-status');
  const updateTabs=configureTabs(group,panel,i=>renderResults(i,true));
  // Stack the views in one grid cell so its size accounts for the largest table and note.
@@ -1693,7 +1701,10 @@ function configureTabs(group,panel,select){
   distance.parentElement.setAttribute('aria-hidden',!showDistance);
   sample.disabled=!showSample;
   distance.disabled=!showDistance;
-  const id=[view,showSample?sample.value:null,showDistance?distance.value:null].filter(Boolean).join('-');
+  modelGroup.setAttribute('aria-hidden',!showDistance);
+  modelButtons.forEach(button=>button.disabled=!showDistance);
+  const id=[view,showSample?sample.value:null,showDistance?distance.value:null,
+   showDistance&&model==='continuous'?'continuous':null].filter(Boolean).join('-');
   const incoming=views.get(id);
   if(current===incoming)return;
   if(current)current.inert=true;
@@ -1705,6 +1716,11 @@ function configureTabs(group,panel,select){
   }
  }
  sample.onchange=distance.onchange=()=>renderResults(active,true);
+ modelButtons.forEach(button=>button.onclick=()=>{
+  model=button.dataset.model;
+  modelButtons.forEach(other=>other.setAttribute('aria-pressed',other===button));
+  renderResults(active,true);
+ });
  // A table region is a tab stop, and shows its cue, only while columns overflow.
  const overflow=new ResizeObserver(entries=>entries.forEach(({target})=>{
   const region=target.closest('.result-scroll');

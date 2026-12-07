@@ -144,6 +144,51 @@ def national_table(key, sample, distance, fits, terms, unmodelled):
     )
 
 
+def continuous_table(key, sample, distance, fits, terms, unmodelled):
+    rows = []
+    for term, label in [('(Intercept)', 'Intercept'), ('aridity_index', 'Aridity index'),
+                        ('log_distance', 'ln(distance, km)'), ('ai_x_log', 'Aridity × ln(distance)')]:
+        estimates = []
+        for fit in fits:
+            if term == 'ai_x_log' and fit['model'] == 'Continuous M1':
+                estimates.append(slot('–'))
+                continue
+            record = terms[model_key(fit) + (term,)]
+            p = float(record['p_cluster'])
+            stars = '*' * sum(p < threshold for threshold in (0.05, 0.01, 0.001))
+            estimates.append(
+                slot(number(record['estimate']), f'<sup>{stars}</sup>')
+                + f'<span class="result-se">{slot("(" + number(record["se_cluster"]), ")")}</span>'
+            )
+        rows.append(row(label, estimates, len(rows), 'result-focal' if term == 'ai_x_log' else ''))
+    for i, (stat, label, spec) in enumerate(FIT_STATS):
+        rows.append(row(label, [slot(number(fit[stat], spec)) for fit in fits],
+                        len(rows), 'result-rule' if i == 0 else ''))
+    assert [fit['model'] for fit in fits] == ['Continuous M1', 'Continuous M2']
+    m2 = {term: float(terms[model_key(fits[1]) + (term,)]['estimate']) for term in ('log_distance', 'ai_x_log')}
+    crossover = -m2['log_distance'] / m2['ai_x_log']
+    headings = column_headings('Term', []).replace(
+        '</tr>', ''.join(f'<th scope="col">{slot("M1 additive" if fit["model"] == "Continuous M1" else "M2 interaction")}</th>'
+                         for fit in fits) + '</tr>')
+    caption = (f'Continuous models: mapped irrigated share of land, 2023/24. {SAMPLE_CAPTIONS[sample]}, '
+               f'{WATERWAYS[distance]}.')
+    extra = (
+        f'{unmodelled} of the {GRID_CELLS:,} grid cells lack a TerraClimate aridity value and drop out of the regression. '
+        if sample == 'all' else
+        'Coverage is the area-weighted share of a province’s land with a GMIA-NEXT estimate. '
+    )
+    return table(key, caption, headings, f'<tbody>{"".join(rows)}</tbody>') + note(
+        'Same outcome and cells as the binary models, with no cutoffs. Aridity index: precipitation divided by '
+        'potential evapotranspiration, so higher values are wetter. ln(distance, km): natural log of distance, '
+        'with a 1 m floor; one unit is about a 2.7-fold increase in distance. In M2 the distance slope is '
+        f'{number(m2["log_distance"])} {"−" if m2["ai_x_log"] < 0 else "+"} {number(abs(m2["ai_x_log"]))} × aridity index '
+        'percentage points per log unit, so a negative interaction means irrigation falls faster with distance in '
+        f'wetter cells. The slope reaches zero near an index of {crossover:.3f}; below that the linear form, not '
+        'the data, drives its sign. Standard errors clustered by province (CR1) in parentheses; two-tailed t tests, '
+        f'clusters − 1 degrees of freedom. {extra}* p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001.'
+    )
+
+
 def interaction_table(key, sample, tests):
     cutoff_rows, continuous_rows = [], []
     for test in tests:
@@ -257,6 +302,10 @@ def results_markup():
             models.sort(key=lambda fit: (int(fit['cutoff_km']), fit['model']))
             key = f'regression-{sample}-{distance}'
             templates.append((key, national_table(key, sample, distance, models, terms, UNMODELLED)))
+            smooth = sorted((fit for fit in fits if fit['sample'] == sample and fit['distance'] == distance
+                             and fit['model'] in ('Continuous M1', 'Continuous M2')), key=lambda fit: fit['model'])
+            key = f'regression-{sample}-{distance}-continuous'
+            templates.append((key, continuous_table(key, sample, distance, smooth, terms, UNMODELLED)))
         key = f'interactions-{sample}'
         templates.append((key, interaction_table(key, sample, [t for t in tests if t['sample'] == sample])))
         ordered = sorted(
